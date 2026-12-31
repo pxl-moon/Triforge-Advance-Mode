@@ -1,0 +1,39 @@
+using Triforge.Api;
+
+namespace GbaContents;
+
+/// <summary>
+/// Die Voreinstellungen ganz oben im Menue: sie stellen alle Schalter der Mod auf einmal. Welche gilt, wird aus den Schaltern gelesen und nirgends gemerkt:
+/// wer danach einen umstellt, ist von selbst bei "Custom", und seine Auswahl kommt von dort auch wieder zurueck.
+/// </summary>
+internal sealed class Presets(ModContext ctx)
+{
+    internal enum Kind { New, Gba, Custom }
+
+    private readonly record struct Line(string Name, Func<int> Get, Action<int> Set, int New, int Gba);
+    private readonly List<Line> _lines = new();
+
+    /// <summary>Ein Schalter und wo er bei "Only New Content" und bei "GBA Mode" steht.</summary>
+    public Presets Add(string name, Func<bool> get, Action<bool> set, bool fresh, bool gba) => Add(name, () => get() ? 1 : 0, v => set(v != 0), fresh ? 1 : 0, gba ? 1 : 0);
+    public Presets Add(string name, Func<int> get, Action<int> set, int fresh, int gba) { _lines.Add(new Line(name, get, set, fresh, gba)); return this; }
+
+    public Kind Now => _lines.All(l => l.Get() == l.New) ? Kind.New : _lines.All(l => l.Get() == l.Gba) ? Kind.Gba : Kind.Custom;
+
+    public void Choose(Kind kind)
+    {
+        var now = Now;
+        if (kind == now) return;
+        if (now == Kind.Custom) ctx.Settings.Set("OwnChoice", string.Join(";", _lines.Select(l => $"{l.Name}={l.Get()}")));
+        var own = kind != Kind.Custom ? null : ctx.Settings.Get("OwnChoice", "").Split(';').Select(p => p.Split('=')).Where(p => p.Length == 2 && int.TryParse(p[1], out _)).ToDictionary(p => p[0], p => int.Parse(p[1]));
+        // der Reihe nach: der Schriftzug ueber den Herzen wird fuer beide Anzeigen getrennt gemerkt und kommt deshalb nach dem GBA HUD
+        foreach (var line in _lines)
+        {
+            int to = kind == Kind.New ? line.New : kind == Kind.Gba ? line.Gba : own.TryGetValue(line.Name, out int mine) ? mine : line.Get();
+            if (line.Get() != to) line.Set(to);
+        }
+        ctx.Log($"Voreinstellung {kind}, jetzt {Now}");
+    }
+
+    /// <summary>Welche Schalter anders stehen als in einer Voreinstellung.</summary>
+    public string Differs(Kind kind) => string.Join(" ", _lines.Where(l => l.Get() != (kind == Kind.Gba ? l.Gba : l.New)).Select(l => $"{l.Name}={l.Get()}"));
+}

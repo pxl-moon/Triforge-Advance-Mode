@@ -1,0 +1,18 @@
+# Build output
+bin/
+obj/
+*.tfmod
+
+# Never commit anything from the game
+*.gba
+*.sfc
+*.smc
+*.sav
+*.srm
+*.zip
+roms/
+
+# Local files
+*.log
+*.user
+.vs/

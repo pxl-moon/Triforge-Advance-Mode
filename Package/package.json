@@ -1,0 +1,12 @@
+{
+  "website": "https://github.com/pxl-moon/Triforge-Advance-Mode",
+  "license": "MIT",
+  "tags": [
+    "gba",
+    "dungeon",
+    "quest",
+    "graphics",
+    "sound"
+  ],
+  "changes": "First public release. You need your own GBA ROM of A Link to the Past & Four Swords.\n\nDeutsch: Erste öffentliche Version. Du brauchst deine eigene GBA-ROM von A Link to the Past & Four Swords."
+}
