@@ -412,6 +412,7 @@ internal sealed class Ending
         if (_time >= s.Time) { if ((_time & 3) == 0 && --_light <= 0) { Shine(0); Next(); return; } }
         else if (_time < 0x20 && (_time & 3) == 0) _light++;
         Shine(_light);
+        if (_time % 100 == 60) SelfTest.Shot($"szene{_scene:00}_{_time}");      // nur mit --GBA_BILDER
         if (_time % 200 == 100 && Game.Launch.Has("GBA_ABSPANN"))
             _ctx.Log($"ABSPANN {_scene}.{_time} Bild {m.BG2HOFS_copy2:X},{m.BG2VOFS_copy2:X} Figuren " + string.Join(" ", Enumerable.Range(0, 16).Where(k => m.sprite_type[k] != 0).Select(k => $"{k}:{m.sprite_type[k]:X2}/{m.sprite_state[k]:X}@{X(k):X},{Y(k):X},{m.sprite_ai_state[k]}"))
                 + " Bilder " + string.Join(" ", Enumerable.Range(0, 128).Select(i => 0x800 + i * 4).Where(a => m.Byte(a + 1) != 0xF0).Take(12).Select(a => $"{m.Byte(a):X2},{m.Byte(a + 1):X2}:{m.Byte(a + 2):X2}/{m.Byte(a + 3):X2}")) + $" TM {m.TM_copy:X} Blatt {m.sprite_graphics_index:X}");

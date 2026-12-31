@@ -29,8 +29,7 @@ Link's voice and revised texts.
 Advance Mode adds the new content to your game in Triforge. With one more choice in its menu, the **GBA Mode**, the rest of the game looks,
 sounds and reads like the GBA version too. The graphics, sounds, maps and texts for this come from your own GBA ROM.
 
-This is an **early version**, and its newest fixes have not been tested in the game yet. Please back up your save before you use it. The
-[changelog](CHANGELOG.md) lists what is new in each version.
+This is an **early test version**. Please back up your save before you use it. The [changelog](CHANGELOG.md) lists what is new in each version.
 
 ## What you get
 
@@ -157,22 +156,18 @@ The changed names in the inventory come from your ROM. For conversations and sig
 ## Compatibility
 
 - Needs **Triforge 1.13.0 or newer**. Older versions cannot load the mod (it needs modding API 14.42).
-- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the previous version 0.5.32 with 1.13.0.
+- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.5.48 with 1.13.0.
 - **Multiplayer** is untested.
 - Not tested yet on Linux, macOS and Android. If you try it there, please tell us how it goes in the [issues](../../issues).
 - Mostly tested with the European ROM. The US and Japanese ROMs have only been tested in parts, never through the whole quest.
 
 ## Known bugs
 
-These are the known problems of the current version, 0.5.44:
+These are the known problems of the current version, 0.5.48:
 
-- **This version is untested:** its newest fixes (see the [changelog](CHANGELOG.md)) have not been checked in the game yet. Please use a second
-  save file.
-- Palace, Blind: if one of his heads still flies out of the room, he can no longer be beaten. Use the mirror to return to the entrance and go in
-  again. You keep your swords, and beaten bosses stay beaten.
-- If the item on X has its own button in Triforge 1.13, the mod does not know that button yet. This affects the item's name in the inventory
-  and the mirror in the palace.
-- GBA sound effects do not get quieter with distance, as they do on the GBA.
+- **Early test version:** the changes were checked in separate test runs, but this version has not been played through in one go yet. Please use
+  a second save file.
+- GBA sound effects: things that happen off screen are as loud as on screen. On the GBA they get quieter there.
 
 ## Known limitations
 

@@ -4,11 +4,37 @@
 
 Was sich in jeder Version von Advance Mode geändert hat, die neueste zuerst.
 
+## 0.5.48
+
+Die Korrekturen aus 0.5.44 sind jetzt im Spiel geprüft, mit Triforge 1.13.0, und funktionieren. Es bleibt ein früher Test. 0.5.45 bis 0.5.47 sind
+hier mit drin, sie sind nicht einzeln erschienen.
+
+**Neu**
+
+- Wirbelattacke: An schrägen Wänden gleitet Link entlang wie auf dem GBA, statt hängen zu bleiben.
+- Triforge 1.13 kann dem Gegenstand auf X eine eigene Taste geben. Die Mod kennt sie jetzt, beim Namen im Inventar und beim Spiegel im
+  Palast.
+- Die vier Links nehmen ihren Zufall aus dem Spiel statt aus Windows, wie alles andere auch.
+- Hilfetext zu „Zugang zum Palast“: „Öffnung“ statt „Loch“.
+
+**Geprüft und in Ordnung**
+
+- Blind: Die Köpfe bleiben im Raum.
+- Wirbelattacke nach einem Rückstoß
+- Stürze in Löcher
+- Start und X, während der Vogel der Flöte da ist
+- Bienen, auch bei Mothula: höchstens zwei Töne gleichzeitig
+- Fallen gelassene Schilde, alle drei
+- Das Auge des Helmasaurus-Königs
+- Der ganze Abspann mit allen Überschriften und dem Spielstatus
+- Das Quest-Buch auf Deutsch und Englisch
+- Ein frischer Start nur mit der ROM: Europa, USA und Japan
+
 ## 0.5.44
 
 Erste öffentliche Version. Sie behebt, was beim Durchspielen der 0.5.32 aufgefallen ist.
 
-**Die Korrekturen sind im Code gemacht, aber noch nicht im Spiel getestet.** Rückmeldungen helfen sehr.
+Als diese Version erschien, waren ihre Korrekturen noch nicht im Spiel getestet. Das ist mit 0.5.48 nachgeholt.
 
 **Wichtig**
 

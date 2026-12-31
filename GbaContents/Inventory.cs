@@ -70,7 +70,8 @@ internal sealed class Inventory
         if (ModPage) return -1;
         // haelt man X, L oder R, zeigt das Menue den Gegenstand dieser Taste (Triforges eigene Einstellung)
         int held = (m.Byte(Features) & 2) == 0 ? 0 : m.joypad1L_last;
-        int item = m.Byte((held & 64) != 0 ? OnX : (held & 32) != 0 ? OnX + 1 : (held & 16) != 0 ? OnX + 2 : OnY);
+        // der Gegenstand auf X hat seit Triforge 1.13 auf Wunsch eine eigene Taste (Bit 8); X ist dann nur die Karte (Bit 4)
+        int item = m.Byte((held & 8) != 0 || (held & 68) == 64 ? OnX : (held & 32) != 0 ? OnX + 1 : (held & 16) != 0 ? OnX + 2 : OnY);
         int Filled(int bottle) => m.Byte(Bottles + bottle) is >= 1 and <= 8 and var what ? 24 + what - 1 : -1;
         return item switch
         {

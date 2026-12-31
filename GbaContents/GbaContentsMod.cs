@@ -215,7 +215,7 @@ public sealed class GbaContentsMod : Mod
             Swords.Frame(p);
         });
         Game.Events.Player.ItemUsing.Subscribe(e => { if ((int)e.Item == Mirror) { _mirror = 3; _counters.MirrorTaken(); } });
-        Game.Events.Input.Read.Subscribe(e => { if (Here != null && (e.Pressed & (Buttons.X | Buttons.L | Buttons.R)) != 0 && Textbox.Carries(e.Pressed, Mirror)) _mirror = 3; });
+        Game.Events.Input.Read.Subscribe(e => { if (Here != null && Textbox.Carries(e, Mirror)) _mirror = 3; });
         Game.Events.Game.Reset.Subscribe(e => Links.Leave());
         // ein geladener Spielstand springt mitten in einen Kampf, dessen Ablauf nur die Mod kennt: er beginnt neu
         Game.Events.Game.StateLoaded.Subscribe(e => { _title.Forget(); _dive.Forget(); _signs.Forget(); if (_ready) Lumberjack.Forget(); Restart(); });
@@ -227,7 +227,7 @@ public sealed class GbaContentsMod : Mod
             Game.Events.Frame.Ended.Subscribe(e => { if (Game.World.IsPlaying) Game.Memory.link_health_current = Game.Memory.link_health_capacity; });
             _ctx.Log("TESTHILFE: Link verliert keine Herzen");
         }
-        if (Game.Launch.Has("GBA_TEST") || Game.Launch.Has("GBA_LAUF") || Game.Launch.Has("GBA_TOUR") || Game.Launch.Has("GBA_TUERLOG")) new SelfTest(this, _ctx).Start();
+        if (Game.Launch.Has("GBA_TEST") || Game.Launch.Has("GBA_LAUF") || Game.Launch.Has("GBA_TASTEN") || Game.Launch.Has("GBA_TOUR") || Game.Launch.Has("GBA_TUERLOG")) new SelfTest(this, _ctx).Start();
     }
 
     // alles andere, was in der Spieldatei bleibt, steht dort sofort (Doorkeeper.Paid)
@@ -311,7 +311,7 @@ public sealed class GbaContentsMod : Mod
             Say.Two("Only New Content: der Palast, der Holzfäller, Tauchen, Maple, der Vogel, zerschlagene Schilder, die Nebenquests im Quest-Buch und im Titelbild der goldene Schriftzug mit der Jahreszeile des GBA; sonst bleibt alles wie im SNES-Spiel. GBA Mode: dazu Titelbild, alle Texte, Farben, Bilder, Anzeige, Bildgröße und Klang wie auf dem GBA. Custom: deine eigene Auswahl. Sie gilt von selbst, sobald du einen Schalter änderst.",
                 "Only New Content: the palace, the lumberjack, diving, Maple, the bird, cut signs, the side quests in the quest book and, on the title screen, the golden subtitle with the GBA's copyright line; everything else stays as in the SNES game. GBA Mode: also title screen, all texts, colors, graphics, HUD, screen size and sound as on the GBA. Custom: your own choice. It applies by itself as soon as you change a switch."));
         Group(menu, "Palast der vier Schwerter", "Palace of the Four Sword", Say.Two("Der Palast in der Schattenwelt mit seinen Gegnern und Bossen.", "The palace in the Dark World with its enemies and bosses."), m => m
-            .Toggle(Say.Two("   Zugang zum Palast", "   Access to the palace"), () => Open, v => _ctx.Settings.Set("PalaceOpen", v), Say.Two("An: Das Loch in der Pyramide führt in den Palast. Der Türsteher lässt Link erst weiter, wenn Ganon besiegt ist und die zehn Rätsel des Holzfällers gelöst sind. Aus: Das Loch ist da, führt aber nirgendwohin.", "On: the hole in the pyramid leads into the palace. The doorkeeper only lets Link pass once Ganon is beaten and the lumberjack's ten riddles are solved. Off: the hole is there but leads nowhere."))
+            .Toggle(Say.Two("   Zugang zum Palast", "   Access to the palace"), () => Open, v => _ctx.Settings.Set("PalaceOpen", v), Say.Two("An: Die Öffnung in der Pyramide führt in den Palast. Der Türsteher lässt Link erst weiter, wenn Ganon besiegt ist und die zehn Rätsel des Holzfällers gelöst sind. Aus: Die Öffnung ist da, führt aber nirgendwohin.", "On: the opening in the pyramid leads into the palace. The doorkeeper only lets Link pass once Ganon is beaten and the lumberjack's ten riddles are solved. Off: the opening is there but leads nowhere."))
             .Toggle(Say.Two("   Gegner im Palast", "   Enemies in the palace"), () => _ctx.Settings.Get("PalaceEnemies", true), PutEnemies, Say.Two("Die Gegner stehen, wo sie in deiner ROM stehen, dazu der Raubschleim des GBA. Gilt ab dem nächsten Betreten eines Raums.", "The enemies stand where your ROM puts them, including the GBA's Like Like. Takes effect the next time you enter a room."), () => _ready)
             .Toggle(Say.Two("      Treffer hellgrau", "      Hits flash light gray"), () => HitGray, v => _ctx.Settings.Set("PalaceHitGray", v), Say.Two("Getroffene Gegner im Palast werden wie auf dem GBA kurz hellgrau. Aus: Sie blitzen bunt wie im SNES-Spiel. Ohne deine Wahl gilt es nur mit GBA-Farben. Für die Bosse gibt es einen eigenen Schalter.", "Enemies hit in the palace briefly turn light gray, as on the GBA. Off: they flash in many colors, as on the SNES. Unless you choose, it is on only with GBA colors. The bosses have their own switch."))
             .Toggle(Say.Two("      Funken behalten ihre Farbe", "      Sparks keep their color"), () => SparksStay, v => _ctx.Settings.Set("PalaceSparks", v), Say.Two("Die Funken im Palast sind wie auf dem GBA türkis und bleiben es. Aus: Sie wechseln schnell die Farbe wie im SNES-Spiel. Ohne deine Wahl gilt es nur mit GBA-Farben.", "The sparks in the palace are turquoise and stay that way, as on the GBA. Off: they change color quickly, as on the SNES. Unless you choose, it is on only with GBA colors."))

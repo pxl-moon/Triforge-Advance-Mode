@@ -4,11 +4,37 @@
 
 What changed in each version of Advance Mode, newest first.
 
+## 0.5.48
+
+The fixes from 0.5.44 have now been checked in the game with Triforge 1.13.0, and they work. This is still an early test version. It includes
+0.5.45 to 0.5.47, which were not released on their own.
+
+**New**
+
+- Hurricane Spin: Link slides along slanted walls as on the GBA instead of getting stuck.
+- Triforge 1.13 can give the item on X its own button. The mod now knows it, both for the item's name in the inventory and for the mirror in
+  the palace.
+- The four Links take their randomness from the game instead of from Windows, like everything else.
+- Help text for "Access to the palace": the German text now says "opening" instead of "hole".
+
+**Checked and working**
+
+- Blind: his heads stay in the room.
+- Hurricane Spin after being knocked back
+- Falling into holes
+- Start and X while the flute's bird is around
+- Bees, also with Mothula: at most two sounds at once
+- Dropped shields, all three
+- The Helmasaur King's eye
+- The whole ending with all titles and the statistics
+- The quest book in German and English
+- A fresh start with nothing but the ROM: Europe, USA and Japan
+
 ## 0.5.44
 
 First public release. It fixes what came up while playing through 0.5.32.
 
-**The fixes are done in the code but have not been tested in the game yet.** Feedback is very welcome.
+When this version came out, its fixes had not been tested in the game yet. That was done for 0.5.48.
 
 **Important**
 

@@ -31,8 +31,8 @@ andere Töne, Links Stimme und überarbeitete Texte.
 Advance Mode fügt die neuen Inhalte in dein Spiel in Triforge ein. Wählst du im Menü der Mod den **GBA Mode**, sieht auch der Rest des Spiels
 aus wie auf dem GBA, klingt so und hat dessen Texte. Grafik, Töne, Karten und Texte dafür kommen aus deiner eigenen GBA-ROM.
 
-Das ist eine **frühe Fassung**, und ihre neuesten Korrekturen sind noch nicht im Spiel getestet. Sichere bitte deinen Spielstand, bevor du
-sie benutzt. Die [Änderungen](CHANGELOG.de.md) zeigen, was in jeder Version neu ist.
+Das ist ein **früher Test**. Sichere bitte deinen Spielstand, bevor du die Mod benutzt. Die [Änderungen](CHANGELOG.de.md) zeigen, was in jeder
+Version neu ist.
 
 ## Was steckt drin?
 
@@ -161,7 +161,7 @@ Die geänderten Namen im Inventar kommen aus deiner ROM. Für Gespräche und Sch
 ## Verträglichkeit
 
 - Braucht **Triforge 1.13.0 oder neuer**. Ältere Fassungen können die Mod nicht laden (sie braucht die Mod-Schnittstelle 14.42).
-- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die vorige Version 0.5.32 mit 1.13.0.
+- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.5.48 mit 1.13.0.
 - Der **Multiplayer** ist ungetestet.
 - Unter Linux, macOS und Android noch nicht getestet. Wenn du sie dort ausprobierst, schreib bitte bei den [Issues](../../issues), wie es
   läuft.
@@ -169,15 +169,11 @@ Die geänderten Namen im Inventar kommen aus deiner ROM. Für Gespräche und Sch
 
 ## Bekannte Fehler
 
-Das sind die bekannten Probleme der aktuellen Version 0.5.44:
+Das sind die bekannten Probleme der aktuellen Version 0.5.48:
 
-- **Diese Version ist ungetestet:** Ihre neuesten Korrekturen (siehe [Änderungen](CHANGELOG.de.md)) sind noch nicht im Spiel geprüft. Nimm bitte
-  einen zweiten Spielstand.
-- Palast, Blind: Sollte doch noch ein Kopf aus dem Raum fliegen, lässt er sich nicht mehr besiegen. Geh dann mit dem Spiegel zum Eingang und
-  noch einmal hinein. Deine Schwerter behältst du, und besiegte Bosse bleiben besiegt.
-- Liegt der Gegenstand von X in Triforge 1.13 auf einer eigenen Taste, kennt die Mod diese Taste noch nicht. Das betrifft den Namen im
-  Inventar und den Spiegel im Palast.
-- GBA-Geräusche werden mit der Entfernung noch nicht leiser wie auf dem GBA.
+- **Früher Test:** Geprüft sind die Änderungen in einzelnen Testläufen, aber diese Version wurde noch nicht am Stück durchgespielt. Nimm bitte einen
+  zweiten Spielstand.
+- GBA-Geräusche: Was außerhalb des Bilds passiert, ist so laut wie im Bild. Auf dem GBA wird es dort leiser.
 
 ## Bekannte Lücken
 

@@ -116,9 +116,13 @@ internal sealed class Textbox
     }
 
     /// <summary>Welchen Gegenstand L, R oder X tragen (Triforges zusaetzliche Knoepfe).</summary>
-    internal static bool Carries(Buttons pressed, int item)
+    internal static bool Carries(InputArgs e, int item)
     {
+        var pressed = e.Pressed;
+        // hat der Gegenstand auf X eine eigene Taste (Bit 4096), ist X nur die Karte
+        if (((int)pressed & 4096) != 0) pressed |= Buttons.X; else if ((e.MapButton & Buttons.X) != 0) pressed &= ~Buttons.X;
         if (Field(s_game?.GetType("Triforge.ZeldaGame.Ram"), null, "g_ram") is not byte[] ram) return false;
+        if ((ram[1612] & 2) == 0) return false;
         return (pressed & Buttons.X) != 0 && ram[1622] == item || (pressed & Buttons.L) != 0 && ram[1623] == item || (pressed & Buttons.R) != 0 && ram[1624] == item;
     }
 }

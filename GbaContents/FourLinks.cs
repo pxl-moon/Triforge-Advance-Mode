@@ -724,7 +724,7 @@ internal sealed class FourLinks : ModSpriteType
         int slot = 9;
         while (slot > 0 && Game.Memory.ancilla_type[slot] != 0) slot--;
         if (slot == 0) return;
-        int r = System.Random.Shared.Next(256), sx = _x0 + (int)x + 2 + (r >> 5), sy = _y0 + (int)y - 2 - (int)z + (r & 15);
+        int r = Random(256), sx = _x0 + (int)x + 2 + (r >> 5), sy = _y0 + (int)y - 2 - (int)z + (r & 15);
         Game.Memory.ancilla_type[slot] = 0x3C;
         Game.Memory.ancilla_floor[slot] = Game.Memory.link_is_on_lower_level;
         Game.Memory.ancilla_item_to_link[slot] = 0;

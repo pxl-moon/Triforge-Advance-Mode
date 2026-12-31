@@ -1,3 +1,4 @@
+using System.Reflection;
 using Triforge.Api;
 
 namespace GbaContents;
@@ -36,10 +37,21 @@ internal sealed class Hurricane
         {
             if (!Game.World.IsPlaying) return;
             const Buttons cross = Buttons.Up | Buttons.Down | Buttons.Left | Buttons.Right;
-            if (_whirls && (e.Held & cross) == 0) e.Held |= ((_way & 8) != 0 ? Buttons.Up : 0) | ((_way & 4) != 0 ? Buttons.Down : 0) | ((_way & 2) != 0 ? Buttons.Left : 0) | ((_way & 1) != 0 ? Buttons.Right : 0);
+            if (_whirls && (e.Held & cross) == 0) e.Held |= Cross(_way);
+            // ROM 9D786 (943DC): an schraegen Waenden gleitet er entlang wie beim Gehen. Triforge laesst diese Pruefung beim Drehen aus
+            if (_whirls && s_slopes != null && Game.Memory.link_incapacitated_timer == 0)
+            {
+                Game.Memory.link_direction = (byte)(((e.Held & Buttons.Up) != 0 ? 8 : (e.Held & Buttons.Down) != 0 ? 4 : 0) | ((e.Held & Buttons.Left) != 0 ? 2 : (e.Held & Buttons.Right) != 0 ? 1 : 0));
+                s_slopes();
+                e.Held = e.Held & ~cross | Cross(Game.Memory.link_direction);
+            }
             if (_follows) Follow(e.Held);
         });
     }
+
+    private static readonly Action s_slopes = Type.GetType("Triforge.ZeldaGame.Player, Triforge.Game")
+        ?.GetMethod("Link_HandleDiagonalCollision", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public, Type.EmptyTypes)?.CreateDelegate<Action>();
+    private static Buttons Cross(int way) => ((way & 8) != 0 ? Buttons.Up : 0) | ((way & 4) != 0 ? Buttons.Down : 0) | ((way & 2) != 0 ? Buttons.Left : 0) | ((way & 1) != 0 ? Buttons.Right : 0);
 
     // ROM 9D2AC, Tabelle 1695B6 ab 1A: immer gleich schnell, 40 geradeaus und 32 je Richtung schraeg (Sechzehntel), auch im flachen Wasser und im hohen Gras.
     // Triforge nimmt den Anteil von seiner eigenen Tabelle, und die ist je nach Fassung des Spiels eine andere

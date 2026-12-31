@@ -11,7 +11,7 @@ internal sealed class SelfTest
     private readonly GbaContentsMod _mod;
     private readonly ModContext _ctx;
     private string[] _tour = Array.Empty<string>();
-    private int _step, _since, _playing, _good, _bad, _stuck, _map;
+    private int _step, _since, _playing, _good, _bad, _stuck, _map, _slope;
     private int _struck;
     private Buttons _hold;
     private List<(int X, int Y)> _path = new();
@@ -47,6 +47,16 @@ internal sealed class SelfTest
                     return $"{n:X2}={h:X8}{(rom.PitsHurt(n) ? "g" : "")}";
                 })));
             }
+        // --GBA_EILE=8: Zeitraffer wie mit Triforges Turbotaste, dieselben Spielbilder in kuerzerer Zeit
+        if (Game.Launch.Has("GBA_EILE")) try
+        {
+            const System.Reflection.BindingFlags any = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+            Type Find(string name) => AppDomain.CurrentDomain.GetAssemblies().Select(b => b.GetTypes().FirstOrDefault(x => x.Name == name)).First(x => x != null);
+            var config = Find("Config").GetFields(any).First(f => f.Name == "Instance").GetValue(null);
+            var speed = config.GetType().GetField("TurboSpeed", any); speed.SetValue(config, Convert.ChangeType(int.Parse(Game.Launch.Get("GBA_EILE")), speed.FieldType));
+            Find("InputBindings").GetField("<TurboKept>k__BackingField", any).SetValue(null, true);
+        }
+        catch (Exception e) { _ctx.Log("EILE geht nicht: " + e.Message); }
         if (Game.Launch.Has("GBA_PAKET")) Packs(Game.Launch.Get("GBA_PAKET"));
         if (Game.Launch.Has("GBA_AREA"))          // Kacheln der Pyramide
             for (int y = 0; y < 64; y++) _ctx.Log($"KACHEL {y:00} " + string.Join(" ", Enumerable.Range(0, 64).Select(x => Game.World.Areas[(AreaId)0x5B].Tile(x, y).ToString("X3"))));
@@ -65,7 +75,7 @@ internal sealed class SelfTest
         }
         if (Game.Launch.Has("GBA_TOUR")) _tour = Game.Launch.Get("GBA_TOUR").Split(',');
         // wie ein echter Spieler: die Tasten kommen vor allem anderen an und bleiben auch auf dem Weg durch eine Tuer gedrueckt
-        Game.Events.Input.Read.Subscribe(e => { if ((_tour.Length > 0 || Game.Launch.Has("GBA_HOLD") || Game.Launch.Has("GBA_LAUF") || Game.Launch.Has("GBA_RAETSEL") || Game.Launch.Has("GBA_SCHLEIM") || Game.Launch.Has("GBA_SCHWERT")) && _playing > 60 && Game.Memory.main_module_index > 5) e.Held = _mod.Plate.Waits && !Game.Launch.Has("GBA_LAUF") ? Buttons.A : Game.Memory.main_module_index == 14 && (Game.Launch.Has("GBA_RAETSEL") || Game.Launch.Has("GBA_GANON") || Game.Launch.Has("GBA_TASTE")) ? (Game.Launch.Get("GBA_TASTE") == "2" ? Game.Memory.frame_counter % 64 < 4 ? Buttons.A : Game.Memory.frame_counter % 16 is > 7 and < 12 ? Buttons.Down : 0 : Game.Memory.frame_counter % 16 < 4 ? Buttons.A : 0) : _hold; }, HandlerOrder.First);
+        Game.Events.Input.Read.Subscribe(e => { if ((_tour.Length > 0 || Game.Launch.Has("GBA_HOLD") || Game.Launch.Has("GBA_LAUF") || Game.Launch.Has("GBA_TASTEN") || Game.Launch.Has("GBA_RAETSEL") || Game.Launch.Has("GBA_SCHLEIM") || Game.Launch.Has("GBA_SCHWERT")) && _playing > 60 && Game.Memory.main_module_index > 5) e.Held = _mod.Plate.Waits && !Game.Launch.Has("GBA_LAUF") ? Buttons.A : Game.Memory.main_module_index == 14 && (Game.Launch.Has("GBA_RAETSEL") || Game.Launch.Has("GBA_GANON") || Game.Launch.Has("GBA_TASTE")) ? (Game.Launch.Get("GBA_TASTE") == "2" ? Game.Memory.frame_counter % 64 < 4 ? Buttons.A : Game.Memory.frame_counter % 16 is > 7 and < 12 ? Buttons.Down : 0 : Game.Memory.frame_counter % 16 < 4 ? Buttons.A : 0) : _hold; }, HandlerOrder.First);
         // --GBA_DREH=1: jedes Bild, in dem Link schlaegt oder zurueckspringt, mit seiner Blickrichtung (Fund des Nutzers beim Helmasaurus)
         if (Game.Launch.Has("GBA_DREH")) Game.Events.Frame.Ended.Subscribe(e =>
         {
@@ -79,7 +89,7 @@ internal sealed class SelfTest
     // --GBA_PAKET=Ordner: jede ROM darin wie ein Spieler auswaehlen, dann ihr Paket von der Festplatte gegen die ROM selbst vergleichen
     private void Packs(string folder)
     {
-        string first = _mod.Pack.Sha1, spare = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "gba-paket-test");
+        string first = _mod.Pack?.Sha1, spare = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "gba-paket-test");
         foreach (var path in Directory.GetFiles(folder, "*.gba"))
         {
             var file = File.ReadAllBytes(path);
@@ -113,7 +123,7 @@ internal sealed class SelfTest
             Same("Ziffern", disk.Digits().SelectMany(d => d), rom.Digits().SelectMany(d => d)); Same("Farben", disk.FigureColors().Dark, rom.FigureColors().Dark);
             _ctx.Log($"TEST PAKET {_mod.Pack.Region}: {good} Teile gleich, {bad} anders, Toene {string.Join(" ", Tones.Files.Select(f => new FileInfo(disk.Sound(f)).Length))}");
         }
-        _mod.Switch(first);
+        if (first != null) _mod.Switch(first);
         _ctx.Log("TEST PAKET FERTIG, wieder " + _mod.Status);
     }
 
@@ -130,16 +140,23 @@ internal sealed class SelfTest
         // ein Spieler haelt das Steuerkreuz durch die Tuer hindurch fest, auch waehrend sich das Bild schliesst und oeffnet
         var kept = _hold & (Buttons.Up | Buttons.Down | Buttons.Left | Buttons.Right);
         _hold = 0;
-        if (Game.Launch.Has("GBA_KARTE") && Game.Memory.main_module_index == 14) { _hold = ++_map % 200 > 194 ? Buttons.X : 0; return; }       // Testschalter: die Karte nach einer Weile wieder zu
+        if (Game.Launch.Has("GBA_TASTEN") && (Game.Memory.main_module_index is 7 or 9 or 14) && Keys()) return;
+        if (Game.Launch.Get("GBA_KARTE") == "Laden" && Game.Memory.main_module_index == 14) { if (++_map % 40 == 39) Slot(1); return; }       // aus einem Menue mit dem gesicherten Augenblick weiter
+        if (Game.Launch.Has("GBA_KARTE") && Game.Memory.main_module_index == 14) { _hold = Game.Launch.Get("GBA_KARTE") is { } key && key != "1" ? (++_map % 70 > 65 ? Enum.Parse<Buttons>(key) : 0) : ++_map % 200 > 194 ? Buttons.X : 0; return; }       // Testschalter: die Karte nach einer Weile wieder zu, oder mit der genannten Taste
         if (!Game.World.IsPlaying && !(_story && Game.Memory.main_module_index == 14)) { if (Game.Memory.main_module_index is 6 or 7) _hold = kept; return; }        // 14: Textfeld
         if (_tour.Length > 0 && _mod.Arrival.Walking) { _hold = kept; return; }
         if (Game.Launch.Has("GBA_STORY") && frame < 540) return;          // immer gleicher Zeitpunkt, damit die Bilder treffen
         if (++_playing == 60 && (!Game.Launch.Has("GBA_LAUF") && !Game.Launch.Has("GBA_TUERLOG") || Game.Launch.Has("GBA_TEST") || Game.Launch.Has("GBA_TOUR"))) Begin(frame);
+        // --GBA_RASTER=1: die Kachelarten des Raums (beide Haelften des Bodens), 64 x 64
+        if (_playing == 150 && Game.Launch.Has("GBA_RASTER")) for (int y = 0; y < 64; y++) _ctx.Log($"RASTER {y:00} " + string.Join(" ", Enumerable.Range(0, 64).Select(x => Game.Memory.Get_dung_bg2_attr_table(y * 64 + x).ToString("X2"))));
         if (_playing == 1 && Game.Launch.Has("GBA_BESIEGT")) foreach (var boss in Palace.BossRooms) _mod.Bosses.Beat(boss);       // alle Bosse schon besiegt
+        // --GBA_FERTIG=1: ein Spielstand, in dem alle Bosse des Spiels besiegt sind (Merker wie im Spielstand des Nutzers)
+        if (_playing == 1 && Game.Launch.Has("GBA_FERTIG")) foreach (int r in new[] { 0xC8, 0x33, 7, 0x5A, 6, 0x29, 0xAC, 0xDE, 0x90, 0xA4, 0xD, 0x20 }) Game.Memory.Set_save_dung_info(r, (ushort)(Game.Memory.Get_save_dung_info(r) | 0x080F));
         if (_playing < 90) return;
         // --GBA_LICHTWECHSEL=300:Display.Brightness=60,400:Effects.Lights=false   Einstellungen im laufenden Spiel aendern, wie im Menue
         foreach (var turn in (Game.Launch.Get("GBA_LICHTWECHSEL") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))
             if (int.Parse(turn.Split(':')[0]) == _playing) { var way = turn.Split(':')[1].Split('.', '='); _ctx.Log($"LICHTWECHSEL {turn} Bild {frame}: {PictureSettings.Set(way[0], way[1], way[2])}"); }
+        if (Game.Launch.Has("GBA_STIMMEN")) Voices(frame);
         if (_playing % 15 == 0) _ctx.Log($"ORT {frame} {name} {Spot()}");
         if (Game.Launch.Has("GBA_LICHTWECHSEL") && _playing % 10 == 0)
         {
@@ -210,7 +227,7 @@ internal sealed class SelfTest
             {
                 if (t >= 0 && t < int.Parse(step[1]))
                 {
-                    if (step[0].Contains('.') && step[0][0] is not ('!' or '@' or '=' or '%')) (Game.Link.X, Game.Link.Y) = ((Game.Link.X & ~511) + int.Parse(step[0].Split('.')[0]), (Game.Link.Y & ~511) + int.Parse(step[0].Split('.')[1]));
+                    if (step[0].Contains('.') && step[0][0] is not ('!' or '@' or '=' or '%' or '^' or '~')) (Game.Link.X, Game.Link.Y) = ((Game.Link.X & ~511) + int.Parse(step[0].Split('.')[0]), (Game.Link.Y & ~511) + int.Parse(step[0].Split('.')[1]));
                     else if (step[0].StartsWith('#')) (Game.Memory.link_magic_power, Game.Memory.hud_cur_item, Game.Memory.current_item_y) = (step[0].Split('/') is { Length: 3 } own ? byte.Parse(own[2]) : (byte)128, byte.Parse(step[0][1..].Split('/')[0]), byte.Parse(step[0].Split('/')[1]));        // #11/9: die Lampe in die Hand, #11/9/5: mit so viel Magie
                     else if (step[0].StartsWith('%'))        // %38.39: den Krug auf dieser Kachel zerbrechen
                     {
@@ -235,9 +252,34 @@ internal sealed class SelfTest
                         int kind = Convert.ToInt32(at[0], 16);
                         if (Game.Actors.OfType<Sprite>().FirstOrDefault(s => s.Exists && (int)s.GameType == kind && (kind != 0x8D || s.AiState != 0)) is { } s) (Game.Link.X, Game.Link.Y) = name != "CDb" ? (s.X + int.Parse(at[1]), s.Y - s.Z + int.Parse(at[2])) : ((s.X & ~511) + Math.Clamp((s.X & 511) + int.Parse(at[1]), 288, 464), (s.Y & ~511) + Math.Clamp((s.Y & 511) - s.Z + int.Parse(at[2]), 304, 432));        // im Becken von CDb bleiben
                     }
+                    else if (step[0][0] == '^')             // ^Name: ein Bild des Fensters nach --GBA_BILDER=Ordner, unabhaengig davon, wie lange das Laden gedauert hat
+                    {
+                        if (t == 0) Shot(step[0][1..]);
+                    }
+                    else if (step[0][0] == '[')             // [0/10: eine schraege Wand (Lage 0..3, Kachelart hex) mitten in den Raum stellen, Link davor; % allein: nur zurueck auf den Startpunkt
+                    {
+                        if (step[0].Length > 1)
+                        {
+                            var at = step[0][1..].Split('/'); _slope = int.Parse(at[0]); byte kind = Convert.ToByte(at[1], 16);
+                            for (int v = 0; v < 24; v++) for (int u = 0; u < 24; u++)
+                            {
+                                int side = _slope switch { 0 => v - u, 1 => u - v, 2 => 23 - u - v, _ => u + v - 23 };
+                                Game.Memory.Set_dung_bg2_attr_table((28 + v) * 64 + 20 + u, side == 0 ? kind : side > 0 ? (byte)1 : (byte)0);
+                            }
+                        }
+                        var (su, sv) = _slope switch { 0 => (16, 6), 1 => (6, 16), 2 => (17, 17), _ => (5, 5) };
+                        (Game.Link.X, Game.Link.Y) = ((Game.Link.X & ~511) + (20 + su) * 8 - 8, (Game.Link.Y & ~511) + (28 + sv) * 8 - 12);
+                    }
+                    else if (step[0][0] == ']') _ctx.Log($"SCHRAEGE {step[0][1..]} {Spot()}");
+                    else if (step[0][0] == '~')             // ~x/y: ein Rueckstoss mit diesem Tempo, wie Sprite_ApplyRecoilToLink ihn setzt
+                    {
+                        var at = step[0][1..].Split('/').Select(int.Parse).ToArray(); var m = Game.Memory;
+                        (m.link_actual_vel_x, m.link_actual_vel_y, m.link_actual_vel_z, m.link_incapacitated_timer) = ((byte)at[0], (byte)at[1], 24, 16); m.link_z_coord = 0;
+                        _ctx.Log($"STOSS {frame} {Game.Link.X & 511},{Game.Link.Y & 511}");
+                    }
                     else if (step[0][0] == '&')             // &0: den Augenblick sichern, &1: ihn laden, wie F5 und F9 im Spiel (Triforge.ZeldaGame.ZeldaRtl.SaveLoadSlot), &2: nur zaehlen
                     {
-                        if (step[0] != "&2") Type.GetType("Triforge.ZeldaGame.ZeldaRtl, Triforge.Game")?.GetMethod("SaveLoadSlot", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic)?.Invoke(null, new object[] { step[0][1] - '0', 10 });
+                        if (step[0] != "&2") Slot(step[0][1] - '0');
                         var own = Game.Actors.OfType<Sprite>().Where(s => s.Exists && !s.IsInGameSlot).ToArray();
                         _ctx.Log($"STAND {step[0]} {frame}: {own.Length} eigene Figuren: {string.Join(" ", own.Select(s => $"{s.ModType?.Id ?? "Person"}@{s.X & 511},{s.Y & 511}/{s.State}"))}");
                     }
@@ -335,7 +377,7 @@ internal sealed class SelfTest
         }
         if (name == "88") _hold = Buttons.Down;            // nach dem Ende: kann Link wieder laufen?
         if (Game.Launch.Has("GBA_BUNT")) _mod.LooksOff = t / 300 % 2 == 1;      // Schalter fuer die Boss-Bilder im Kampf hin und her
-        int end = Palace.BossRooms.Contains(name) ? 4200 : name == "79b" ? 900 : 700;
+        int end = Game.Launch.Has("GBA_BLIND") ? 12000 : Palace.BossRooms.Contains(name) ? 4200 : name == "79b" ? 900 : 700;
         switch (name)
         {
             case "BDb":
@@ -408,6 +450,7 @@ internal sealed class SelfTest
                     if (t is > 80 and < 100) _hold = Buttons.Up;
                     if (t is > 110 and < 330 && t % 20 < 4) _hold = Buttons.A;
                     if (t < 400) break;
+                    if (Game.Launch.Get("GBA_BLIND") is { } where) { Blind(frame, t, where); break; }
                     var flying = Game.Actors.OfType<Sprite>().Where(s => s.Exists && (int)s.GameType == 0xCE && s.VarA == 2).ToArray();
                     if (t % 2 == 0) foreach (var h in flying) Say($"KOPF {h.Slot} {h.X & 511},{h.Y & 511} v{h.VelocityX},{h.VelocityY} d{h.HeadDirection}");
                     // haengt der erste Kopf still, schlaegt Link ihn von links; sonst fliegen sie frei und werden nur ab und zu geworfen
@@ -502,14 +545,102 @@ internal sealed class SelfTest
     }
     private int _beaten, _dies;
 
+    // --GBA_TASTEN=Start,W60,^auf,Right,^rechts,X*,^haelt,X!,=656.20   der Reihe nach, auch in Menues: Taste kurz druecken, * halten, ! loslassen, W warten, ^ Bild, = Speicher (hex) setzen,
+    // ? Speicher in den Log. Own ist die eigene Taste fuer den Gegenstand auf X (Triforge 1.13)
+    private string[] _keys;
+    private int _key, _keyTime;
+    private Buttons _kept;
+    private bool Keys()
+    {
+        if (_playing < 90) { _playing++; return true; }
+        _keys ??= Game.Launch.Get("GBA_TASTEN").Split(',', StringSplitOptions.RemoveEmptyEntries);
+        if (_key >= _keys.Length) { if (_keyTime++ == 30) _ctx.Log("TEST TASTEN FERTIG"); return true; }
+        static Buttons Of(string s) => s.Split('+').Aggregate((Buttons)0, (all, one) => all | (one == "Own" ? (Buttons)4096 : Enum.Parse<Buttons>(one)));
+        string k = _keys[_key];
+        int t = _keyTime++, end = 14;
+        switch (k[0])
+        {
+            case '^': if (t == 0) Shot(k[1..]); end = 12; break;
+            case 'W': end = int.Parse(k[1..]); break;
+            case '=': if (t == 0) { var p = k[1..].Split('.'); Game.Memory.SetByte(Convert.ToInt32(p[0], 16), (byte)Convert.ToInt32(p[1], 16)); } end = 1; break;
+            case '?': if (t == 0) _ctx.Log($"SPEICHER {k[1..]} = " + string.Join(" ", k[1..].Split('.').Select(a => Game.Memory.Byte(Convert.ToInt32(a, 16)).ToString("X2"))) + $" M{Game.Memory.main_module_index:X}/{Game.Memory.submodule_index:X}/{Game.Memory.overworld_map_state:X} {Spot()}"); end = 1; break;
+            default:
+                if (k[^1] == '*') { _kept |= Of(k[..^1]); end = 4; } else if (k[^1] == '!') { _kept &= ~Of(k[..^1]); end = 4; } else if (t < 3) _hold = Of(k);
+                break;
+        }
+        _hold |= _kept;
+        if (t + 1 >= end) { _key++; _keyTime = 0; }
+        return true;
+    }
+
+    internal static void Shot(string name)
+    {
+        if (!Game.Launch.Has("GBA_BILDER")) return;
+        string file = System.IO.Path.Combine(Game.Launch.Get("GBA_BILDER"), $"shot_{name}.png");
+        Game.Graphics.ReadWindow(copy => { using var to = System.IO.File.Create(file); copy.SavePng(to); });
+    }
+
+    private static void Slot(int what) => Type.GetType("Triforge.ZeldaGame.ZeldaRtl, Triforge.Game")?.GetMethod("SaveLoadSlot", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic)?.Invoke(null, new object[] { what, 10 });
+
+    // --GBA_STIMMEN=1: wie viele Toene der Mods gleichzeitig klingen; alle 30 Bilder der hoechste Stand
+    private static readonly System.Collections.IList s_voices = Type.GetType("Triforge.ZeldaGame.Audio, Triforge.Game")?.GetField("s_voices", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic)?.GetValue(null) as System.Collections.IList;
+    private int _most, _sum;
+    private void Voices(long frame)
+    {
+        int now = s_voices?.Count ?? -1; _most = Math.Max(_most, now); _sum += now;
+        if (_playing % 30 == 0) { _ctx.Log($"STIMMEN {frame} hoechstens {_most} im Schnitt {_sum / 30.0:0.0}"); _most = _sum = 0; }
+    }
+
+    // --GBA_BLIND=unten|oben|links|rechts|frei: Blind bekommt seine Treffer nur dort, wo er von allein hinfliegt; jeder Kopf mit Lage im Log, DRAUSSEN, wenn er den Raum verlaesst.
+    // Die Koepfe schlaegt der Test auf ihn, sobald jeder 400 Bilder lang geflogen ist
+    private int _bx0 = 999, _bx1, _by0 = 999, _by1, _blow, _air, _lost;
+    private void Blind(long frame, int t, string where)
+    {
+        var all = Game.Actors.OfType<Sprite>().Where(s => s.Exists && (int)s.GameType == 0xCE).ToArray();
+        var body = all.FirstOrDefault(s => s.VarA == 0);
+        if (body == null) return;
+        int rx = body.X & 255, ry = body.Y - ((Game.Link.Y & ~511) + 256);
+        if (_mod.Bosses.Rules.Out == 0 && body.VarC > 1) (_bx0, _bx1, _by0, _by1) = (Math.Min(_bx0, rx), Math.Max(_bx1, rx), Math.Min(_by0, ry), Math.Max(_by1, ry));
+        if (t % 100 == 0) _ctx.Log($"BLIND {frame} steht {rx},{ry} Bereich {_bx0}-{_bx1},{_by0}-{_by1} C{body.VarC} L{body.Health} Koepfe {_mod.Bosses.Rules.Out} geschlagen {_mod.Bosses.Rules.Smashed}");
+        foreach (var h in all.Where(s => s.VarA == 2))
+        {
+            int x = h.X - (Game.Link.X & ~255), y = h.Y - ((Game.Link.Y & ~511) + 256);
+            bool gone = x is < 0 or > 0xF0 || y is < 0 or > 0xE8;
+            if (gone) _lost++;
+            if (gone && _lost % 20 == 1 || _air % 25 == 0) _ctx.Log($"BLINDKOPF {frame} #{h.Slot} {x},{y} v{h.VelocityX},{h.VelocityY} Z{h.Z} L{h.Health}{(gone ? " DRAUSSEN" : "")}");
+        }
+        bool any = _mod.Bosses.Rules.Out > 0;
+        _air = any ? _air + 1 : 0;
+        if (any)
+        {
+            // erst das echte Schwert: Link tritt links neben einen Kopf und schlaegt; danach fliegen sie von allein auf Blind
+            var heads = all.Where(s => s.VarA == 2).ToArray();
+            if (_air is > 250 and <= 700)
+            {
+                var h = heads[(_air / 60) % heads.Length]; int part = _air % 60;
+                if (part is 0 or 5) { Game.Link.X = h.X - 24 + h.VelocityX / 2; Game.Link.Y = h.Y - h.Z - 6 + h.VelocityY / 2; }
+                if (part is > 0 and < 5) _hold = Buttons.Right;
+                if (part is > 5 and < 11) _hold = Buttons.B;
+            }
+            foreach (var h in all.Where(s => s.VarA == 2)) if (_air > 700 && _air % 60 == 0) _mod.Bosses.Rules.Knock(h, body.X - h.X, body.Y - h.Y);
+            return;
+        }
+        if (t < 900 || _blow > 0 && _blow-- > 0 || body.HitFlash != 0 || body.VarC is 0 or 1 or 6 or 7) return;
+        bool there = where switch { "unten" => ry >= _by1 - 1, "oben" => ry <= _by0 + 1, "links" => rx <= _bx0 + 1, "rechts" => rx >= _bx1 - 1, _ => true };
+        if (!there) return;
+        _blow = 20;
+        _ctx.Log($"BLIND {frame} Treffer bei {rx},{ry} C{body.VarC} Runde {_mod.Bosses.Rules.Rounds}");
+        body.HurtBy(8, Game.Link, 0x10);
+    }
+
     // --GBA_TODBILD=Ordner: Bilder vom Tod des Bosses, gezaehlt ab dem ersten Bild der Explosionen
     private int _snap = -1;
     private void Snap()
     {
-        if (_snap < 0 && !Game.Actors.OfType<Sprite>().Any(s => s.Exists && s.State == SpriteState.Exploding)) return;
+        if (_snap < 0 && !Game.Actors.OfType<Sprite>().Any(s => s.Exists && (s.State == SpriteState.Exploding || s.State == SpriteState.Dying && s.DiesLikeBoss) && (s.Kind == ActorKind.Boss || !Palace.BossRooms.Contains(Game.Launch.Get("GBA_TEST") ?? "")))) return;
         int n = ++_snap;
-        if (n == 270) _mod.Tell("TEST TODBILD FERTIG");
-        if (n > 260 || n > 3 && n % 13 != 0) return;
+        if (n == 530) _ctx.Log("TEST TODBILD FERTIG");
+        if (n > 520 || n > 3 && n % 13 != 0) return;
         string file = System.IO.Path.Combine(Game.Launch.Get("GBA_TODBILD"), $"shot_{n}.png");
         Game.Graphics.ReadWindow(copy => { using var to = System.IO.File.Create(file); copy.SavePng(to); });
     }
@@ -570,6 +701,8 @@ internal sealed class SelfTest
             case 4:
                 if (!kill) { if (t == 60) { Next("Ende"); _ctx.Log($"TEST {frame} FERTIG"); } break; }
                 var lost = Game.Actors.OfType<Sprite>().FirstOrDefault(s => s.Exists && s.SpriteType == Game.Sprites[SpriteId.FighterShield]);
+                if (lost != null && t is 60 or 80) (Game.Link.X, Game.Link.Y) = (lost.X + 26, lost.Y - 6);       // daneben, damit das Licht darauf faellt
+                if (lost != null && t is 70 or 100) Shot($"schild{shield}_{t}");
                 if (lost != null && t > 120) { Game.Link.X = lost.X; Game.Link.Y = lost.Y - 8; Next($"liegt da seit {t}, Unterart {lost.Subtype}"); }
                 break;
             case 5: if (Game.Memory.link_shield_type != 0) { Next("aufgehoben"); _ctx.Log($"TEST {frame} FERTIG"); } break;
@@ -629,8 +762,8 @@ internal sealed class SelfTest
             case 6 when Game.Launch.Has("GBA_SPIEGEL"):                  // weiter in die Halle, dort den Spiegel benutzen: er muss an den Eingang zurueckbringen
                 if (_hall == 0) { if (t > 60) _hold = Buttons.Up; if (name == "78" && Game.World.IsPlaying && (Game.Link.Y & 511) < 400) _hall = t; break; }
                 _mod.Keeper.Free = false;
-                if (t == _hall + 5) { Game.Memory.link_item_mirror = 2; if (Game.Launch.Get("GBA_SPIEGEL") == "L") Textbox.Carry(1623, 20); else Game.Memory.hud_cur_item = Game.Memory.current_item_y = 20; _ctx.Log($"SPIEGEL {frame} in {name}, Dungeon {Game.Memory.cur_palace_index_x2:X2} Schluessel {Game.Memory.link_num_keys:X2}"); }
-                if (t >= _hall + 6 && t < _hall + 10 && name == "78") _hold = Game.Launch.Get("GBA_SPIEGEL") == "L" ? Buttons.L : Buttons.Y;
+                if (t == _hall + 5) { Game.Memory.link_item_mirror = 2; if (Game.Launch.Get("GBA_SPIEGEL") == "L") Textbox.Carry(1623, 20); else if (Game.Launch.Get("GBA_SPIEGEL") is "Own" or "X") Textbox.Carry(1622, 20); else Game.Memory.hud_cur_item = Game.Memory.current_item_y = 20; _ctx.Log($"SPIEGEL {frame} in {name}, Dungeon {Game.Memory.cur_palace_index_x2:X2} Schluessel {Game.Memory.link_num_keys:X2}"); }
+                if (t >= _hall + 6 && t < _hall + 10 && name == "78") _hold = Game.Launch.Get("GBA_SPIEGEL") switch { "L" => Buttons.L, "Own" => (Buttons)4096, "X" => Buttons.X, _ => Buttons.Y };
                 if (t == _hall + 125) { _ctx.Log($"SPIEGEL {frame} danach in {name}, Dungeon {Game.Memory.cur_palace_index_x2:X2} Schluessel {Game.Memory.link_num_keys:X2} Tuersteher {_mod.Keeper.IsThere} {(name == "88" && _mod.Keeper.IsThere ? "GUT" : "FEHLER")}"); Next("Spiegel"); _ctx.Log("TEST 0 FERTIG"); }
                 break;
             case 6: if (t is > 60 and < 90) _hold = Buttons.Up; if (t > 100) Next("Weg frei"); break;

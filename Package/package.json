@@ -8,5 +8,5 @@
     "graphics",
     "sound"
   ],
-  "changes": "First public release, an early test version: the newest fixes have not been tested in the game yet. You need your own GBA ROM of A Link to the Past & Four Swords.\n\nDeutsch: Erste öffentliche Version, ein früher Test: Die neuesten Korrekturen sind noch nicht im Spiel getestet. Du brauchst deine eigene GBA-ROM von A Link to the Past & Four Swords."
+  "changes": "The fixes from 0.5.44 have now been checked in the game. New: the Hurricane Spin slides along slanted walls as on the GBA, and the mod knows Triforge 1.13's own button for the item on X. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords.\n\nDeutsch: Die Korrekturen aus 0.5.44 sind jetzt im Spiel geprüft. Neu: Die Wirbelattacke gleitet an schrägen Wänden entlang wie auf dem GBA, und die Mod kennt Triforges eigene Taste für den Gegenstand auf X. Es bleibt ein früher Test. Du brauchst deine eigene GBA-ROM von A Link to the Past & Four Swords."
 }
