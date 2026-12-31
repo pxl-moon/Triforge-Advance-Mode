@@ -10,6 +10,7 @@ internal sealed class Bird(ModContext ctx)
 {
     private const int Duck = 0x27, Last = 2;                                       // der Vogel, der Link traegt; sein drittes Bild
     private const int Store = 0xB540, Row = 0x200, Wide = 0x40, Tiles = 0x40E0, Below = 0x41E0;       // wo das erste Bild im Speicher liegt, und wohin es gehoert
+    private const int Room = 0x100 - 2 * (Wide + 4) - 4;                           // so weit darf der Auftragszettel gefuellt sein: dahinter (1100) liegen die Raender der Karte
     private bool _there;
     private int _seen;
 
@@ -27,7 +28,9 @@ internal sealed class Bird(ModContext ctx)
         _there = true;
         int picture = m.Get_ancilla_K(k);
         if (Test && picture != _seen) ctx.Log($"VOGEL Bild {_seen = picture}, {(On ? "drei Bilder" : "wie im SNES-Spiel")}");
-        if (!On || m.nmi_load_bg_from_vram > 1) return;
+        // Der Auftragszettel fuer den Bildspeicher liegt, wo das Startmenue und die Karten ihre Bildschirme aufbauen (1000). Kommt der Vogel ihnen dort in die Quere,
+        // liest das Spiel den Bildschirm als Auftrag und haengt. Wer Start drueckt, ist im selben Bild schon im Menue (Teil 14), also nur, solange wirklich gespielt wird
+        if (!On || m.nmi_load_bg_from_vram > 1 || m.main_module_index is not (7 or 9 or 11 or 24) || m.vram_upload_offset > Room) return;
         // im naechsten Bild beginnt der Fluegelschlag von vorn, oder der Vogel ist gerade erst da
         if (picture == Last && m.Get_ancilla_arr3(k) == 0 || news && picture == 0) Fetch(m);
     }

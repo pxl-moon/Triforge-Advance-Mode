@@ -334,6 +334,24 @@ internal sealed class BossRules
 
     private void SetHead(Sprite h, Sprite body, int wait)
     {
+        Dress(h);
+        h.X = body.X;
+        h.Y = body.Y + 0x17;
+        h.VelocityX = h.VelocityY = 0;
+        h.RecoilTimer = 0;
+        h.HitFlash = 0;
+        h.Behavior = _head;
+        var m = _head.Mine(h);
+        (m.Wait, m.State, m.Clock, m.Hold, m.Walls, m.Rest) = (wait, 0, 0, 0, 0, 0);
+        // ROM 10235E: jeder Kopf fliegt zuerst zur Mitte des Raums
+        Turn(h, body.Y);
+        (m.Fresh, m.Side, m.Down) = (true, h.VarG, h.AnimationClock);
+    }
+
+    // Einen neuen Kopf richtet das Spiel ein Bild spaeter noch einmal als Koerper ein. Die ROM macht das vorher (10228C), deshalb steht es in
+    // seinem ersten eigenen Bild noch einmal hier. Sonst flog er immer nach rechts unten, von ganz unten im Raum aus also hinaus
+    private void Dress(Sprite h)
+    {
         var g = Game.Memory;
         int k = h.Slot;
         h.VarA = 2;
@@ -345,17 +363,11 @@ internal sealed class BossRules
         g.sprite_flags[k] = 0;
         Bump(h, 6);
         g.sprite_ignore_projectile[k] = 0;
+        g.sprite_delay_aux2[k] = 0;
+        h.VarC = 0;
+        h.HeadDirection = 0;
         h.Z = 0x17;
-        h.X = body.X;
-        h.Y = body.Y + 0x17;
         h.Health = 0x80;
-        h.VelocityX = h.VelocityY = 0;
-        h.RecoilTimer = 0;
-        h.HitFlash = 0;
-        h.Behavior = _head;
-        var m = _head.Mine(h);
-        (m.Wait, m.State, m.Clock, m.Hold, m.Walls, m.Rest) = (wait, 0, 0, 0, 0, 0);
-        Turn(h, body.Y);
     }
 
     private void Turn(Sprite h, int y)
@@ -380,13 +392,19 @@ internal sealed class BossRules
 
     private sealed class BlindHead(BossRules all) : Behavior
     {
-        public sealed class Mind { public int State, Wait, Clock, Hold, Walls, Rest; }
+        public sealed class Mind { public int State, Wait, Clock, Hold, Walls, Rest, Side, Down; public bool Fresh; }
         public Mind Mine(Actor a) => Data<Mind>(a);
 
         public override void Update(Actor actor)
         {
             var s = (Sprite)actor;
             var m = Data<Mind>(s);
+            if (m.Fresh)
+            {
+                m.Fresh = false;
+                all.Dress(s);
+                (s.VarG, s.AnimationClock) = (m.Side, m.Down);
+            }
             if (m.Rest > 0) m.Rest--;
             // mit laufender Uhr zeichnet und dreht das Spiel den Kopf nur; der Flug steht hier. Weggeschlagen dreht er sich nicht
             var g = Game.Memory;
@@ -405,6 +423,10 @@ internal sealed class BossRules
             if (m.Hold > 0) { m.Hold--; return; }
             m.Clock++;
             if ((m.Clock & 0x7F) == 0 && all.Smashed == 0) { m.Hold = 0x58; return; }     // der erste bleibt stehen: die Gelegenheit
+            // die Wende kommt nur genau auf ihrer Linie; wer dahinter ist und weiter hinaus will, kehrt sofort um
+            int fx = s.X - all.Left, fy = s.Y - all.Top - 256;
+            if (fx > 0xA0 && (s.VarG & 1) == 0 || fx < 0x50 && (s.VarG & 1) == 1) s.VarG++;
+            if (fy > 0xB8 && (s.AnimationClock & 1) == 0 || fy < 0x48 && (s.AnimationClock & 1) == 1) s.AnimationClock++;
             int right = s.VarG & 1, a = s.AnimationClock & 1;
             if (s.VelocityX != (right == 0 ? 0x10 : -0x10)) s.VelocityX += right == 0 ? 1 : -1;
             if ((s.X - all.Left & 0xFE) == (right == 0 ? 0x98 : 0x58)) s.VarG++;

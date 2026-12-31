@@ -60,6 +60,7 @@ internal sealed class BossLooks
         s_palace = _mod.Here != null;
         s_colorful = !_mod.BossGray;
         Hits(Grays);
+        LastEye();
         Above();                                                    // auch in der Pause: gezeichnet wird dort weiter
     }
 
@@ -483,6 +484,32 @@ internal sealed class BossLooks
         Game.Graphics.DrawWorld(Game.Graphics.SpriteChars(EyeTile, 16, eye.Palette, false), 0, Game.Memory.BG2HOFS_copy2 + eye.X, Game.Memory.BG2VOFS_copy2 + eye.Y, new PictureStyle { InFront = true, FootY = Foot(s, eye.Y), Priority = eye.Priority });
         // seine Teile stehen schon wieder in der Liste und sind nicht mehr zu suchen; der Koenig beginnt immer an Platz 39
         s_covered.Add((eye.X, eye.Y, 16, 16, KingAt));
+    }
+
+    // Beim Explodieren zeichnet das Spiel den Koenig ohne unser Bild, also ohne Auge: es kommt dann zu dem Koerperteil, an dem es haengt, und verschwindet mit ihm.
+    // In der ROM ist es schon zu, sobald er stirbt (Aufnahme 1:48:10); bis zuletzt offen ist ein Wunsch des Nutzers
+    private void LastEye()
+    {
+        if (!s_palace) return;
+        var m = Game.Memory;
+        foreach (var s in Game.Actors.OfType<Sprite>().Where(s => s.Exists && s.State == SpriteState.Exploding && IsKing(s) && s.VarC >= 3))
+        {
+            if (!Colorful(s) && (_blasts.TryGetValue(s, out var b) ? b.Left >= LastGray : s.HitFlash >= LastGray)) continue;       // solange steht noch das graue Bild davor
+            for (int i = KingAt; i < 128; i++)
+            {
+                int at = List + i * 4, x = m.Byte(at), y = m.Byte(at + 1), flags = m.Byte(at + 3), more = m.Byte(Sizes + i), row = flags >> 1 & 7;
+                if (y == Unused || (m.Byte(at + 2) | (flags & 1) << 8) != Brow || (more & 2) == 0) continue;
+                x |= (more & 1) << 8;
+                if (x >= 384) x -= 512;
+                if (y > 0xF0) y -= 256;
+                (x, y) = (x + 8, y - 24);
+                var eye = Game.Graphics.SpriteChars(EyeTile, 16, Colorful(s) && s_brow >= 0 ? EyeRow ^ row ^ s_brow : EyeRow, false);
+                Game.Graphics.DrawWorld(eye, 0, m.BG2HOFS_copy2 + x, m.BG2VOFS_copy2 + y, new PictureStyle { InFront = true, FootY = Foot(s, y), Priority = flags >> 4 & 3 });
+                s_covered.Add((x, y, 16, 16, KingAt));       // die Explosionen liegen davor
+                if (Game.Launch.Has("GBA_TEST")) _mod.Tell($"AUGE beim Explodieren bei {x},{y} Reihe {row} Zeit {s.Timer}");
+                break;
+            }
+        }
     }
 
     // Unsere Bilder liegen vor allem, was das Spiel zeichnet. Was in seiner Zeichenliste weiter vorn steht als der Boss (Pfeile, Feuerbaelle, Funken,

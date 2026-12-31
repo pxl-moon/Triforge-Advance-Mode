@@ -13,7 +13,7 @@ internal sealed class Ending
 {
     private const int Credits = 0x1A, ListAt = 32, Outside = 9;
     private const string Key = "Abspann";                      // in der Spieldatei: welche Szene gerade laeuft, plus 1
-    private const int TextRow = 22 * 8;                        // die Ueberschrift: Kachelreihe 22 des Bilds
+    private const int TextRow = 124;                           // die Ueberschrift im Bild des GBA (240 x 160)
     private const int ListTop = 256 + 32;                      // das GBA zeigt 32 Reihen weniger ueber dem Bild als das SNES
 
     // ---------------------------------------------------------------- was vom Spiel gebraucht wird
@@ -161,10 +161,12 @@ internal sealed class Ending
         if (!s.Outdoors)
         {
             // der Lichtschacht bei Blind: das Loch im Raum darueber ist gesprengt
-            ushort hole = m.Get_save_dung_info(0x65);
+            ushort hole = m.Get_save_dung_info(0x65), beaten = m.Get_save_dung_info(s.Room);
             m.Set_save_dung_info(0x65, (ushort)(hole | 0x100));
+            // Der Panzer von Trinexx und das Eis um Kholdstare gehoeren zum Raum, und das Spiel laesst sie weg, sobald der Boss im Spielstand besiegt ist. Wer hier ankommt, hat alle besiegt
+            m.Set_save_dung_info(s.Room, (ushort)(beaten & ~0x800));
             try { Room(s); }
-            finally { m.Set_save_dung_info(0x65, hole); }
+            finally { m.Set_save_dung_info(0x65, hole); m.Set_save_dung_info(s.Room, beaten); }
         }
         else
         {
@@ -766,6 +768,9 @@ internal sealed class Ending
 
     // ---------------------------------------------------------------- zeichnen
 
+    // Im GBA steht die Ueberschrift fest im Bild. Unser Bild ist hoeher: draussen beginnt es 32 Zeilen weiter oben, in den Raeumen so weit, wie View es legt
+    private static int TitleAt(GbaRom.EndScene s) => TextRow + (s.Outdoors ? 32 : s.ScrollY - s.View(s.ScrollX, s.ScrollY).Y);
+
     /// <summary>Jedes Bild.</summary>
     public void Frame()
     {
@@ -773,7 +778,7 @@ internal sealed class Ending
         var m = Game.Memory;
         if (m.main_module_index != Credits) { Stop(); return; }
         int step = m.submodule_index;
-        if (!_listing) { if (step == 1 && _light > 0) Show(_titles, _scene, 0, TextRow, _light / 8f); return; }
+        if (!_listing) { if (step == 1 && _light > 0) Show(_titles, _scene, 0, TitleAt(_scenes[_scene]), _light / 8f); return; }
         if (step < ListAt + 2) return;
         // danach verblasst die letzte Zeile zusammen mit dem Dreieck
         float seen = step <= ListAt + 3 ? 1 : step == ListAt + 4 ? Math.Clamp(m.palette_filter_countdown / 31f, 0, 1) : 0;
@@ -782,7 +787,7 @@ internal sealed class Ending
             if (ListTop + part * 256 - _scrolled is > -256 and < 240 and var y) Show(_list, part, 0, y, seen);
         for (int i = 0; i < _rows.Length; i++)
         {
-            int y = ListTop + _rows[i] * 8 - _scrolled;
+            int y = ListTop + (_rows[i] - 1) * 8 - _scrolled;   // die Tabelle nennt die untere Haelfte der Zeile, die Zahl beginnt eine Kachel darueber (BC300)
             if (y is < -16 or > 240) continue;
             string text = i == Counters.Time ? _counters.TimeText : _counters.Of(i).ToString("D4");
             for (int n = 0; n < text.Length; n++) Show(_digits, text[n] == ':' ? 10 : text[n] - '0', ((i == Counters.Time ? 0x15 : 0x1A) + n) * 8, y, seen);

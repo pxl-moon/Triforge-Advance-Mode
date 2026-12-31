@@ -31,8 +31,8 @@ andere Töne, Links Stimme und überarbeitete Texte.
 Advance Mode fügt die neuen Inhalte in dein Spiel in Triforge ein. Wählst du im Menü der Mod den **GBA Mode**, sieht auch der Rest des Spiels
 aus wie auf dem GBA, klingt so und hat dessen Texte. Grafik, Töne, Karten und Texte dafür kommen aus deiner eigenen GBA-ROM.
 
-Das ist eine **frühe Fassung**. Bitte sichere deinen Spielstand, bevor du sie benutzt. Was in jeder Version neu ist, steht bei den
-[Änderungen](CHANGELOG.de.md).
+Das ist eine **frühe Fassung**, und ihre neuesten Korrekturen sind noch nicht im Spiel getestet. Sichere bitte deinen Spielstand, bevor du
+sie benutzt. Die [Änderungen](CHANGELOG.de.md) zeigen, was in jeder Version neu ist.
 
 ## Was steckt drin?
 
@@ -161,28 +161,23 @@ Die geänderten Namen im Inventar kommen aus deiner ROM. Für Gespräche und Sch
 ## Verträglichkeit
 
 - Braucht **Triforge 1.13.0 oder neuer**. Ältere Fassungen können die Mod nicht laden (sie braucht die Mod-Schnittstelle 14.42).
-- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, diese Version mit 1.13.0.
+- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die vorige Version 0.5.32 mit 1.13.0.
 - Der **Multiplayer** ist ungetestet.
 - Unter Linux, macOS und Android noch nicht getestet. Wenn du sie dort ausprobierst, schreib bitte bei den [Issues](../../issues), wie es
   läuft.
-- Meistens mit der Europa-ROM getestet. Die Fassungen USA und Japan sind nur in Teilen getestet.
+- Meistens mit der Europa-ROM getestet. Die Fassungen USA und Japan sind nur in Teilen getestet, nie die ganze Quest.
 
 ## Bekannte Fehler
 
-Diese Fehler stecken in der aktuellen Version 0.5.32:
+Das sind die bekannten Probleme der aktuellen Version 0.5.44:
 
-- **Das Spiel kann hängen bleiben**, wenn du Start drückst, solange der Vogel der Flöte noch zu sehen ist. Warte, bis er weg ist, oder schalte
-  im Menü der Mod unter **Neue Möglichkeiten** den **Vogel mit drei Flügelbildern** aus.
-- Wirbelattacke: Nach einem Treffer, der Link zurückstößt (zum Beispiel bei Bossen), lässt sie sich nicht mehr steuern.
-- Helmasaurus-König: Link dreht sich beim Schlag auf die Maske manchmal um.
-- Helmasaurus-König: Das Auge verschwindet kurz vor dem Boss.
-- Raubschleim: Ein fallen gelassener Schild hat das falsche Bild.
-- Neuer Abspann: Die Überschriften und die Zahlen der Liste am Ende sitzen zu tief.
-- Neuer Abspann: Trinexx fehlt der Panzer, dem Froststarrer der Eisblock.
-- GBA-Geräusche: Viele gleiche Töne auf einmal, zum Beispiel bei Bienen, liegen laut übereinander.
-- GBA-Geräusche mit der USA-ROM: Einige klingen falsch.
+- **Diese Version ist ungetestet:** Ihre neuesten Korrekturen (siehe [Änderungen](CHANGELOG.de.md)) sind noch nicht im Spiel geprüft. Nimm bitte
+  einen zweiten Spielstand.
+- Palast, Blind: Sollte doch noch ein Kopf aus dem Raum fliegen, lässt er sich nicht mehr besiegen. Geh dann mit dem Spiegel zum Eingang und
+  noch einmal hinein. Deine Schwerter behältst du, und besiegte Bosse bleiben besiegt.
 - Liegt der Gegenstand von X in Triforge 1.13 auf einer eigenen Taste, kennt die Mod diese Taste noch nicht. Das betrifft den Namen im
   Inventar und den Spiegel im Palast.
+- GBA-Geräusche werden mit der Entfernung noch nicht leiser wie auf dem GBA.
 
 ## Bekannte Lücken
 

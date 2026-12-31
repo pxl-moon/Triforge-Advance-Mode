@@ -8,5 +8,5 @@
     "graphics",
     "sound"
   ],
-  "changes": "First public release. You need your own GBA ROM of A Link to the Past & Four Swords.\n\nDeutsch: Erste öffentliche Version. Du brauchst deine eigene GBA-ROM von A Link to the Past & Four Swords."
+  "changes": "First public release, an early test version: the newest fixes have not been tested in the game yet. You need your own GBA ROM of A Link to the Past & Four Swords.\n\nDeutsch: Erste öffentliche Version, ein früher Test: Die neuesten Korrekturen sind noch nicht im Spiel getestet. Du brauchst deine eigene GBA-ROM von A Link to the Past & Four Swords."
 }

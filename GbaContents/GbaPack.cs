@@ -169,6 +169,7 @@ public sealed class GbaPack
     public byte[] FigureSheet(int sheet) => Part($"Figurenblatt{sheet:X2}", r => r.FigureSheet(sheet), Bytes, Bytes);
     public bool PitsHurt(int room) => Part($"Gruben{room:X2}", r => new[] { (byte)(r.PitsHurt(room) ? 1 : 0) }, Bytes, Bytes)[0] != 0;
     public bool SortsFigures(int room) => Part($"Sortiert{room:X2}", r => new[] { (byte)(r.SortsFigures(room) ? 1 : 0) }, Bytes, Bytes)[0] != 0;
+    public byte[] DroppedShields() => Part("Bodenschilde", r => r.DroppedShields(), Bytes, Bytes);
     public byte[] FloorLetters() => Part("Etagenschrift", r => r.FloorLetters(), Bytes, Bytes);
     public byte[] LampCones() => Part("Lichtkegel", r => r.LampCones(), Bytes, Bytes);
     public uint[] Doorkeeper() => Part("Tuersteher", r => r.Doorkeeper(), Pixels, Pixels);
@@ -266,7 +267,7 @@ public sealed class GbaPack
     public string Sound(string name) => Path.Combine(_folder, "sounds", name + ".wav");
 
     /// <summary>Die Toene fuers ganze Spiel (GbaSounds) entstehen erst, wenn jemand sie einschaltet. Aendert sich, wie sie gerechnet werden, bekommt der Ordner eine neue Nummer.</summary>
-    public string Tone(string name) => Path.Combine(_folder, "sounds", "1", name + ".wav");
+    public string Tone(string name) => Path.Combine(_folder, "sounds", Region == "USA" ? "2" : "1", name + ".wav");      // 2: bis 0.5.32 lagen unter 1 zum Teil falsche Toene der USA-Fassung
 
     public void Write(string name, short[] sound, int rate)
     {

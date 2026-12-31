@@ -66,6 +66,13 @@ internal sealed class SelfTest
         if (Game.Launch.Has("GBA_TOUR")) _tour = Game.Launch.Get("GBA_TOUR").Split(',');
         // wie ein echter Spieler: die Tasten kommen vor allem anderen an und bleiben auch auf dem Weg durch eine Tuer gedrueckt
         Game.Events.Input.Read.Subscribe(e => { if ((_tour.Length > 0 || Game.Launch.Has("GBA_HOLD") || Game.Launch.Has("GBA_LAUF") || Game.Launch.Has("GBA_RAETSEL") || Game.Launch.Has("GBA_SCHLEIM") || Game.Launch.Has("GBA_SCHWERT")) && _playing > 60 && Game.Memory.main_module_index > 5) e.Held = _mod.Plate.Waits && !Game.Launch.Has("GBA_LAUF") ? Buttons.A : Game.Memory.main_module_index == 14 && (Game.Launch.Has("GBA_RAETSEL") || Game.Launch.Has("GBA_GANON") || Game.Launch.Has("GBA_TASTE")) ? (Game.Launch.Get("GBA_TASTE") == "2" ? Game.Memory.frame_counter % 64 < 4 ? Buttons.A : Game.Memory.frame_counter % 16 is > 7 and < 12 ? Buttons.Down : 0 : Game.Memory.frame_counter % 16 < 4 ? Buttons.A : 0) : _hold; }, HandlerOrder.First);
+        // --GBA_DREH=1: jedes Bild, in dem Link schlaegt oder zurueckspringt, mit seiner Blickrichtung (Fund des Nutzers beim Helmasaurus)
+        if (Game.Launch.Has("GBA_DREH")) Game.Events.Frame.Ended.Subscribe(e =>
+        {
+            var m = Game.Memory;
+            if (m.button_b_frames != 0 || m.link_incapacitated_timer != 0 || m.link_auxiliary_state != 0)
+                _ctx.Log($"DREH {e.Frame} schaut {m.link_direction_facing} zuletzt {m.link_direction_last} fest {m.link_cant_change_direction} Zustand {m.link_player_handler_state}/{m.link_auxiliary_state} Stoss {m.link_incapacitated_timer} Hieb {m.button_b_frames}/{m.button_mask_b_y:X} rennt {m.link_is_running} Steuerkreuz {m.joypad1H_last & 15}");
+        });
         Game.Events.Frame.Ended.Subscribe(e => Frame(e.Frame));
     }
 

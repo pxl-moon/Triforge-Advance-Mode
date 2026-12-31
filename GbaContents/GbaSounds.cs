@@ -42,6 +42,7 @@ internal sealed class GbaSounds(ModContext ctx)
     private readonly HashSet<string> _asked = new();
     private readonly Dictionary<int, string> _playing = new();       // welche Stuecke gerade ersetzt sind
     private GbaPack _pack;
+    private ToneGroups _groups;
     private int _workers, _call;
     private bool _here;
 
@@ -66,6 +67,7 @@ internal sealed class GbaSounds(ModContext ctx)
         _done.Clear();
         _asked.Clear();
         _pack = pack;
+        _groups = null;
         Prepare();
     }
 
@@ -124,6 +126,17 @@ internal sealed class GbaSounds(ModContext ctx)
         string name = Voice ? Cry(tone) : null;
         if (name == null && Effects) name = Same(tone);
         if (name == null || !_done.ContainsKey(name)) return;
+        if (_groups == null)
+        {
+            _groups = new ToneGroups(GbaSound.Groups(_pack.Bytes()));
+            if (!ToneGroups.Works) ctx.LogWarning("Die GBA-Geraeusche koennen sich in dieser Fassung von Triforge nicht abloesen.");
+        }
+        if (!_groups.Begin(Convert.ToInt32(name[..2], 16), _pack.Tone(name)))
+        {
+            e.Cancel = true;
+            if (Game.Launch.Has("GBA_KLANG")) ctx.Log($"KLANG {tone:X3} -> {name} wartet nicht: ein anderer hat Vorrang");
+            return;
+        }
         if (!Game.Sound.PlayEffectAt(_pack.Tone(name), e.Side * Aside, Loud)) return;
         e.Cancel = true;
         if (Game.Launch.Has("GBA_KLANG")) ctx.Log($"KLANG {tone:X3} -> {name} M{Game.Memory.main_module_index:X} Z{Game.Memory.link_player_handler_state:X} H{Game.Memory.link_auxiliary_state:X}");

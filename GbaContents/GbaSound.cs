@@ -33,6 +33,7 @@ internal sealed class GbaSound
     {
         var me = new GbaSound(rom) { _fineness = fineness };
         uint shift = Shift(rom);
+        if (kind == Kind.Effect) number = Own(rom, number);
         me.Call(0x12AEA8 - shift);
         var all = new List<short>();
         int silent = 0;
@@ -53,6 +54,16 @@ internal sealed class GbaSound
 
     // der Treiber ist in allen Fassungen derselbe, nur ein Stueck verschoben (Kennung der ROM: AZLP, AZLE, AZLJ)
     private static uint Shift(byte[] rom) => rom[0xAF] switch { (byte)'E' => 0x1048, (byte)'J' => 0x64, _ => 0u };
+
+    /// <summary>Je Toneffekt sein Eintrag: Musikstueck des Treibers (0 bis 15), Gruppe (16 bis 23), Merker fuer Vorrang, Richtung und Reihum-Fassungen.</summary>
+    public static uint[] Groups(byte[] rom)
+    {
+        int table = (int)(BitConverter.ToUInt32(rom, (int)(0x12B3D4 - Shift(rom))) & 0x1FFFFFF);
+        return Enumerable.Range(0, 0x80).Select(n => BitConverter.ToUInt32(rom, table + 4 * Own(rom, n))).ToArray();
+    }
+
+    // Die Mod zaehlt die Toneffekte wie die Fassungen aus Europa und Japan. In der aus den USA stehen zwei Toene (78, 79) weiter vorn, alles dazwischen rueckt nach
+    private static int Own(byte[] rom, int number) => rom[0xAF] != 'E' ? number : number switch { 0x78 => 0x57, 0x79 => 0x60, >= 0x57 and <= 0x5E => number + 1, >= 0x5F and <= 0x77 => number + 2, _ => number };
 
     private void Step(uint shift) { Call(0x12AEC4 - shift); Call(0x12B7EC - shift); Call(0x12B7E0 - shift); }
 

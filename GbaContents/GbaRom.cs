@@ -174,6 +174,18 @@ public sealed partial class GbaRom
         return new ModImage(32, 16, picture, 16, 16);
     }
 
+    /// <summary>Die drei Schilde, wie sie am Boden liegen: nebeneinander, je 16 x 16, als Nummern der Farben. Der erste ist nur 8 breit (Kacheln 206, 207, 209).</summary>
+    public byte[] DroppedShields()
+    {
+        var sheet = Unpack(_at.LikeLike);
+        var marks = new byte[48 * 16];
+        foreach (var (kind, tile, wide) in new[] { (0, 6, 8), (1, 7, 16), (2, 9, 16) })
+            for (int y = 0; y < 16; y++)
+                for (int x = 0; x < wide; x++)
+                    marks[y * 48 + kind * 16 + x] = (byte)(sheet[(tile + (y >> 3) * 32 + (x >> 3)) * 32 + (y & 7) * 4 + (x & 7) / 2] >> (x & 1) * 4 & 15);
+        return marks;
+    }
+
     // Farben eines der vier Schwerter: vier Reihen zu 16 hintereinander, gruen, rot, blau, violett
     private uint SwordColor(int sword, int c)
     {

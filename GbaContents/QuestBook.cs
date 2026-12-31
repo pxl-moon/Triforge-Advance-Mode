@@ -52,11 +52,11 @@ internal sealed class QuestBook
                 Name = () =>
                 {
                     Word(palace, "Der Palast der vier Schwerter", "The Palace of the Four Sword",
-                        "Ein Loch in der Pyramide der Schattenwelt führt in einen Palast, in dem vier Schwerter warten.", "A hole in the pyramid of the Dark World leads to a palace where four swords are waiting.",
-                        ("Geh durch das Loch in der Pyramide", "Go through the hole in the pyramid"), ("Besiege die Bosse und hole die Schwerter", "Beat the bosses and take the swords"),
-                        ("Öffne die Sperre und bestehe den letzten Kampf", "Break the barrier and win the final fight"));
+                        "Eine Öffnung in der Pyramide der Schattenwelt führt in einen Palast, in dem vier Schwerter warten.", "A hole in the pyramid of the Dark World leads to a palace where four swords are waiting.",
+                        ("Geh durch die Öffnung in der Pyramide", "Go through the hole in the pyramid"), ("Besiege die Bosse und hole die Schwerter", "Beat the bosses and take the swords"),
+                        ("Öffne das Siegel und bestehe den letzten Kampf", "Break the barrier and win the final fight"));
                     palace.Steps[1].Goals[0].Text = Two("Schwerter", "Swords");
-                    foreach (var step in palace.Steps) step.Place = QuestPlace.Outdoors(CrackX, CrackY, true, Two("Loch in der Pyramide", "Hole in the pyramid"));
+                    foreach (var step in palace.Steps) step.Place = QuestPlace.Outdoors(CrackX, CrackY, true, Two("Öffnung in der Pyramide", "Hole in the pyramid"));
                 },
             },
         };

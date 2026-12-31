@@ -498,6 +498,7 @@ public sealed class GbaContentsMod : Mod
             }
             Lap("Raeume lesen");
             _likeLike.Set(rom.LikeLike(false), rom.LikeLike(true));
+            _likeLike.Lost.Set(rom);
             Links.Set(rom);
             _rom = rom;
             _cone.Set(rom.LampCones());

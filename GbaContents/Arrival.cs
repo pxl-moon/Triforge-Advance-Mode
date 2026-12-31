@@ -15,6 +15,8 @@ internal sealed class Arrival
     private Palace.Door _door;
     private (int X, int Y) _at, _to;
     private Buttons _held;
+    private const int Recover = 0x14;                                              // das Spiel setzt Link nach einem Sturz oder ohne Flossen im Wasser zurueck
+    private bool _back;
 
     public Arrival(GbaContentsMod mod)
     {
@@ -65,6 +67,11 @@ internal sealed class Arrival
 
     public void Frame()
     {
+        // Zurueckgesetzt steht Link in der Tuer, durch die er kam, das Spiel laesst ihm aber das Tempo von der Fallkante. Zeigt es zur Tuer, haelt Triforge das
+        // fuer einen Schritt hinaus und wechselt den Raum
+        bool back = Game.Memory.main_module_index == 7 && Game.Memory.submodule_index == Recover;
+        if (_back && !back) Game.Memory.link_x_vel = Game.Memory.link_y_vel = 0;
+        _back = back;
         if (!Walking || Game.Memory.main_module_index != 7 || Game.Memory.submodule_index != 0) return;        // der Kreis geht noch auf
         _at = (_at.X + 2 * Math.Sign(_to.X - _at.X), _at.Y + 2 * Math.Sign(_to.Y - _at.Y));
         (Game.Link.X, Game.Link.Y) = ((Game.Link.X & ~511) + _at.X, (Game.Link.Y & ~511) + _at.Y);

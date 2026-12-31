@@ -29,7 +29,8 @@ Link's voice and revised texts.
 Advance Mode adds the new content to your game in Triforge. With one more choice in its menu, the **GBA Mode**, the rest of the game looks,
 sounds and reads like the GBA version too. The graphics, sounds, maps and texts for this come from your own GBA ROM.
 
-This is an **early version**. Please back up your save before you use it. The [changelog](CHANGELOG.md) lists what is new in each version.
+This is an **early version**, and its newest fixes have not been tested in the game yet. Please back up your save before you use it. The
+[changelog](CHANGELOG.md) lists what is new in each version.
 
 ## What you get
 
@@ -156,27 +157,22 @@ The changed names in the inventory come from your ROM. For conversations and sig
 ## Compatibility
 
 - Needs **Triforge 1.13.0 or newer**. Older versions cannot load the mod (it needs modding API 14.42).
-- Only tested on **Windows**: during development mostly with Triforge 1.11.0, this version with 1.13.0.
+- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the previous version 0.5.32 with 1.13.0.
 - **Multiplayer** is untested.
 - Not tested yet on Linux, macOS and Android. If you try it there, please tell us how it goes in the [issues](../../issues).
-- Mostly tested with the European ROM. The US and Japanese ROMs have only been tested in parts.
+- Mostly tested with the European ROM. The US and Japanese ROMs have only been tested in parts, never through the whole quest.
 
 ## Known bugs
 
-These bugs are in the current version, 0.5.32:
+These are the known problems of the current version, 0.5.44:
 
-- **The game can freeze** if you press Start while the flute's bird is still on screen. Wait until it is gone, or turn off **Bird flaps in three
-  frames** in the mod's menu under **New abilities**.
-- Hurricane Spin: after a hit that knocks Link back, for example from a boss, you can no longer steer it.
-- Helmasaur King: Link sometimes turns around when he strikes the mask.
-- Helmasaur King: the eye disappears shortly before the boss does.
-- Like Like: a dropped shield shows the wrong picture.
-- New ending: the titles and the numbers in the list at the end sit too low.
-- New ending: Trinexx is missing his shell, and Kholdstare his block of ice.
-- GBA sound effects: many of the same sound at once, such as bees, pile up loudly.
-- GBA sound effects with the US ROM: some of them are the wrong sound.
+- **This version is untested:** its newest fixes (see the [changelog](CHANGELOG.md)) have not been checked in the game yet. Please use a second
+  save file.
+- Palace, Blind: if one of his heads still flies out of the room, he can no longer be beaten. Use the mirror to return to the entrance and go in
+  again. You keep your swords, and beaten bosses stay beaten.
 - If the item on X has its own button in Triforge 1.13, the mod does not know that button yet. This affects the item's name in the inventory
   and the mirror in the palace.
+- GBA sound effects do not get quieter with distance, as they do on the GBA.
 
 ## Known limitations
 

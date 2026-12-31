@@ -20,7 +20,7 @@ internal sealed class Hurricane
     private readonly Perk _walk;
     private readonly PerkSet _set;
     private int _charge, _way, _step, _x, _y;
-    private bool _ready, _again, _whirls, _spun, _follows, _stuckX, _stuckY;
+    private bool _ready, _again, _whirls, _spun, _follows, _stuckX, _stuckY, _pushed;
 
     public Hurricane(ModContext ctx, Func<bool> known)
     {
@@ -65,7 +65,8 @@ internal sealed class Hurricane
         if (!_set.Has(_walk)) _set.Give(_walk);
         if (m.link_player_handler_state == Spinning && m.link_auxiliary_state == 0) Spin();
         else { Stop(); Charge(); }
-        if (Test && (_whirls || _spun)) _ctx.Log($"WIRBEL {(_whirls ? "Runde" : "Drehung")} Schritt {m.step_counter_for_spin_attack} Warten {m.link_delay_timer_spin_attack} bei {Game.Link.X & 511},{Game.Link.Y & 511} Weg {_way} Magie {m.link_magic_power} Tempo {m.link_speed_setting} x {Game.Perks.SpinSpeed.Now:0.00} = {(sbyte)m.link_actual_vel_x},{(sbyte)m.link_actual_vel_y}");
+        _pushed = m.link_incapacitated_timer != 0;
+        if (Test && (_whirls || _spun)) _ctx.Log($"WIRBEL {(_whirls ? "Runde" : "Drehung")} Stoss {m.link_incapacitated_timer} Schritt {m.step_counter_for_spin_attack} Warten {m.link_delay_timer_spin_attack} bei {Game.Link.X & 511},{Game.Link.Y & 511} Weg {_way} Magie {m.link_magic_power} Tempo {m.link_speed_setting} x {Game.Perks.SpinSpeed.Now:0.00} = {(sbyte)m.link_actual_vel_x},{(sbyte)m.link_actual_vel_y}");
     }
 
     private void Stop() => _whirls = _again = _ready = _spun = false;
@@ -90,7 +91,9 @@ internal sealed class Hurricane
         // ROM 169848: in jeder Runde ein Schritt je zwei Bilder, der letzte sechs. Die deutsche SNES-Fassung hat eigene, kuerzere Zeiten; damit liefen Schwert und Funken auseinander
         if (_whirls && step != _step && step >= First) m.link_delay_timer_spin_attack = (byte)(step == Last ? Long : Short);
         _step = step;
-        if (step >= First && (m.filtered_joypad_H & 0x80) != 0) _again = true;
+        // ROM 9D73C: solange ein Treffer Link zurueckstoesst, laesst er sich nicht steuern, und das Schwert verlaengert die Drehung nicht. Beim Drehen hoert der
+        // Rueckstoss naemlich nicht von selbst auf (erst beim Gehen wieder): mit immer neuen Runden schoebe er Link bis in die naechste Ecke
+        if (step >= First && !_pushed && (m.filtered_joypad_H & 0x80) != 0) _again = true;
         if (_whirls && (m.joypad1H_last & 15) is > 0 and var held) _way = held;
         if (step != Last || m.link_delay_timer_spin_attack != 0) return;
         // im naechsten Bild waere die Drehung vorbei

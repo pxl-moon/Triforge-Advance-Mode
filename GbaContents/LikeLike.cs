@@ -27,6 +27,9 @@ internal sealed class LikeLike : ModSpriteType
         Game.Events.Frame.Ended.Subscribe(e => { Drop(); Show(); });
     }
 
+    /// <summary>Das Bild des Schilds, den er fallen laesst.</summary>
+    public DroppedShield Lost { get; } = new();
+
     public void Set(ModImage picture, ModImage struck) => (_picture, _struck) = (picture, struck);
 
     public override string Id => "LikeLike";
@@ -229,6 +232,8 @@ internal sealed class LikeLike : ModSpriteType
             if (Game.Launch.Has("GBA_TEST")) _ctx.Log($"RAUBSCHLEIM nicht mehr da, Zustand {s.State}, hatte Schild {was.Shield}, zuletzt {was.X & 511},{was.Y & 511}");
             if (was.Shield != 0) _drops.Add((was.X, was.Y, was.Floor, was.Shield, Game.World.Room, 30));      // so lange dauert die Wolke
         }
+        // nach einem geladenen Spielstand liegt er wieder da, aber ohne unser Bild; fuer den Spiegelschild hat das Spiel keins
+        foreach (var s in Game.Actors.OfType<Sprite>().Where(s => s.Exists && (int)s.GameType == DroppedShield.Figure && s.Subtype == 3 && s.Look == null)) s.Look = Lost;
         for (int i = _drops.Count - 1; i >= 0; i--)
         {
             var d = _drops[i];
@@ -238,6 +243,7 @@ internal sealed class LikeLike : ModSpriteType
             var shield = Game.Sprites[SpriteId.FighterShield].Spawn(d.X, d.Y);
             if (shield == null) { Game.Memory.link_shield_type = (byte)d.Shield; _ctx.LogWarning("Kein Platz fuer den Schild: Link hat ihn gleich wieder."); continue; }
             shield.Subtype = d.Shield;
+            shield.Look = Lost;
             shield.Floor = d.Floor;
             _ctx.Log($"Raubschleim laesst Schild {d.Shield} fallen");
         }
