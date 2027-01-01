@@ -142,6 +142,7 @@ inglese, e gli interruttori sono raggruppati allo stesso modo:
 | | Corrente nell'acqua HD (richiede l'acqua HD di Triforge) | Sì | Sì |
 | **New abilities** | Immersione con le Pinne: no, nel palazzo, ovunque | Ovunque | Ovunque |
 | | Cartelli da tagliare, pietre luccicanti, Maple nella capanna della strega, uccello con tre immagini, missioni secondarie nel libro delle missioni | Sì | Sì |
+| | Maple nel negozio di magia BS (in grigio: richiede Broadcast Mode, non ancora uscita) | – | – |
 | | Nono punto di atterraggio dell'Ocarina, conservare la pala, scavare in quattro direzioni, ritrovamenti mentre scavi | Sì | Sì |
 | | Scavare veloce come sul GBA | No | Sì |
 | | Like Like e negozio di scudi alla Piramide, nuovo negozio nel Villaggio dei Reietti | Sì | Sì |
@@ -187,8 +188,8 @@ vengono dal set su RetroAchievements.
 ## Compatibilità
 
 - Richiede **Triforge 1.13.0 o successivo**. Le versioni precedenti non possono caricare la mod (serve l'API di modding 14.42).
-- Provata solo su **Windows**: durante lo sviluppo soprattutto con Triforge 1.11.0, la versione attuale 0.10.5 con 1.13.0. La 0.10.4 è stata
-  provata brevemente anche con 1.14.0.
+- Provata solo su **Windows**: durante lo sviluppo soprattutto con Triforge 1.11.0, la versione attuale 0.10.6 con 1.13.0 e brevemente con
+  1.14.0.
 - Il **multigiocatore** non è stato provato.
 - Non ancora provata su Linux, macOS e Android. Se la provi lì, raccontaci come va nelle [issue](../../issues).
 - Provata soprattutto con la ROM europea. Le ROM americana e giapponese sono state provate solo in parte, mai per tutta l'avventura.
@@ -197,7 +198,7 @@ vengono dal set su RetroAchievements.
 
 ## Bug noti
 
-Questi sono i problemi noti della versione attuale, 0.10.5:
+Questi sono i problemi noti della versione attuale, 0.10.6:
 
 - **Versione di prova iniziale:** le modifiche sono state controllate in prove separate, ma questa versione non è ancora stata giocata
   dall'inizio alla fine. Usa un secondo salvataggio.

@@ -139,6 +139,7 @@ Das Menü der Mod ist deutsch, wenn dein Spiel deutsch ist, sonst englisch. Die 
 | | Strömung im HD-Wasser (braucht Triforges HD-Wasser) | An | An |
 | **Neue Möglichkeiten** | Tauchen mit den Flossen: aus, im Palast, überall | Überall | Überall |
 | | Schilder zerschlagen, funkelnde Steine, Maple in der Hexenhütte, Vogel mit drei Flügelbildern, Nebenquests im Quest-Buch | An | An |
+| | Maple im BS-Zauberladen (grau: braucht Broadcast Mode, der noch nicht erschienen ist) | – | – |
 | | Neunter Landeplatz der Flöte, Schaufel behalten, Graben in vier Richtungen, Funde beim Graben | An | An |
 | | Graben so schnell wie auf dem GBA | Aus | An |
 | | Raubschleime und Schildladen an der Pyramide, neuer Laden im Dorf der Verstoßenen | An | An |
@@ -184,8 +185,8 @@ vom Satz auf RetroAchievements.
 ## Verträglichkeit
 
 - Braucht **Triforge 1.13.0 oder neuer**. Ältere Fassungen können die Mod nicht laden (sie braucht die Mod-Schnittstelle 14.42).
-- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.10.5 mit 1.13.0. Die 0.10.4
-  lief kurz auch mit 1.14.0.
+- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.10.6 mit 1.13.0 und kurz mit
+  1.14.0.
 - Der **Multiplayer** ist ungetestet.
 - Unter Linux, macOS und Android noch nicht getestet. Wenn du sie dort ausprobierst, schreib bitte bei den [Issues](../../issues), wie es
   läuft.
@@ -195,7 +196,7 @@ vom Satz auf RetroAchievements.
 
 ## Bekannte Fehler
 
-Das sind die bekannten Probleme der aktuellen Version 0.10.5:
+Das sind die bekannten Probleme der aktuellen Version 0.10.6:
 
 - **Früher Test:** Geprüft sind die Änderungen in einzelnen Testläufen, aber diese Version wurde noch nicht am Stück durchgespielt. Nimm bitte einen
   zweiten Spielstand.

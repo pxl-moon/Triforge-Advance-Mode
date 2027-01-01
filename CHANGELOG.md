@@ -2,6 +2,20 @@
 
 What changed in each version of Advance Mode, newest first.
 
+## 0.10.6
+
+A small update to 0.10.5. This is still an early test version.
+
+**New**
+
+- **Maple and Broadcast Mode share switches:** The switch "Maple in the witch's hut" now also applies in the upcoming Broadcast Mode. Below
+  it is a new one, "Maple in the BS magic shop", which puts Maple in the future's magic shop too. This requires Broadcast Mode to be
+  installed; otherwise the line is gray. Without Broadcast Mode, nothing changes in the game.
+
+So far only checked in separate test runs, with Triforge 1.13.0 and 1.14.0 and with the European, USA and Japanese ROMs.
+
+Not checked yet: the BS magic shop itself with this version.
+
 ## 0.10.5
 
 A small update to 0.10.4. This is still an early test version.

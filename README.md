@@ -134,6 +134,7 @@ The mod's menu is in English, or in German if your game is in German. All switch
 | | Current in HD water (needs Triforge's HD water) | On | On |
 | **New abilities** | Diving with the flippers: off, in the palace, everywhere | Everywhere | Everywhere |
 | | Cutting signs, sparkling rocks, Maple in the witch's hut, bird with three frames, side quests in the quest book | On | On |
+| | Maple in the BS magic shop (gray: needs Broadcast Mode, which is not out yet) | – | – |
 | | Ninth flute landing place, keeping the shovel, digging in four directions, finds while digging | On | On |
 | | Digging as fast as on the GBA | Off | On |
 | | Like Likes and shield shop at the pyramid, new shop in the Village of Outcasts | On | On |
@@ -179,8 +180,8 @@ come from the set on RetroAchievements.
 ## Compatibility
 
 - Needs **Triforge 1.13.0 or newer**. Older versions cannot load the mod (it needs modding API 14.42).
-- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.10.5 with 1.13.0. 0.10.4 also ran
-  briefly with 1.14.0.
+- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.10.6 with 1.13.0 and briefly with
+  1.14.0.
 - **Multiplayer** is untested.
 - Not tested yet on Linux, macOS and Android. If you try it there, please tell us how it goes in the [issues](../../issues).
 - Mostly tested with the European ROM. The US and Japanese ROMs have only been tested in parts, never through the whole quest.
@@ -189,7 +190,7 @@ come from the set on RetroAchievements.
 
 ## Known bugs
 
-These are the known problems of the current version, 0.10.5:
+These are the known problems of the current version, 0.10.6:
 
 - **Early test version:** the changes were checked in separate test runs, but this version has not been played through in one go yet. Please use
   a second save file.

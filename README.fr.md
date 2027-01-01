@@ -144,6 +144,7 @@ dans le menu anglais, et les interrupteurs sont groupés de la même façon :
 | | Courant dans l'eau HD (nécessite l'eau HD de Triforge) | Activé | Activé |
 | **New abilities** | Plongée avec les Palmes : désactivée, dans le palais, partout | Partout | Partout |
 | | Panneaux à trancher, pierres scintillantes, Maple dans la cabane de la sorcière, oiseau en trois images, quêtes annexes dans le carnet de quêtes | Activé | Activé |
+| | Maple dans la boutique de magie BS (grisé : nécessite Broadcast Mode, pas encore sorti) | – | – |
 | | Neuvième point d'atterrissage de la Flûte, pelle conservée, creuser dans quatre directions, trouvailles en creusant | Activé | Activé |
 | | Creuser aussi vite que sur GBA | Désactivé | Activé |
 | | Like Like et boutique de boucliers à la Pyramide, nouvelle boutique au Village des Bandits | Activé | Activé |
@@ -189,8 +190,8 @@ du jeu : ils proviennent de la série sur RetroAchievements.
 ## Compatibilité
 
 - Nécessite **Triforge 1.13.0 ou plus récent**. Les versions plus anciennes ne peuvent pas charger le mod (il lui faut l'API de modding 14.42).
-- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.10.5 avec 1.13.0. La
-  0.10.4 a aussi tourné brièvement avec 1.14.0.
+- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.10.6 avec 1.13.0 et
+  brièvement avec 1.14.0.
 - Le **multijoueur** n'a pas été testé.
 - Pas encore testé sous Linux, macOS et Android. Si vous l'essayez sur ces systèmes, dites-nous dans les [issues](../../issues) comment cela se
   passe.
@@ -200,7 +201,7 @@ du jeu : ils proviennent de la série sur RetroAchievements.
 
 ## Bugs connus
 
-Voici les problèmes connus de la version actuelle, 0.10.5 :
+Voici les problèmes connus de la version actuelle, 0.10.6 :
 
 - **Version de test précoce :** les changements ont été vérifiés lors de tests séparés, mais cette version n'a pas encore été jouée d'une traite.
   Utilisez une deuxième sauvegarde.

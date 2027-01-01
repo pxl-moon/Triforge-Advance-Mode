@@ -140,6 +140,7 @@ y los interruptores están agrupados igual que allí:
 | | Corriente en el agua HD (requiere el agua HD de Triforge) | Sí | Sí |
 | **New abilities** | Buceo con las Aletas: no, en el palacio, en todas partes | En todas partes | En todas partes |
 | | Carteles que se cortan, piedras brillantes, Maple en la cabaña de la bruja, pájaro con tres imágenes, misiones secundarias en el libro de misiones | Sí | Sí |
+| | Maple en la tienda de magia BS (en gris: requiere Broadcast Mode, que aún no ha salido) | – | – |
 | | Noveno punto de aterrizaje de la Ocarina, conservar la pala, cavar en cuatro direcciones, hallazgos al cavar | Sí | Sí |
 | | Cavar tan rápido como en GBA | No | Sí |
 | | Like Like y tienda de escudos en la Pirámide, nueva tienda en el Pueblo de los Desterrados | Sí | Sí |
@@ -185,8 +186,8 @@ conjunto de RetroAchievements.
 ## Compatibilidad
 
 - Necesita **Triforge 1.13.0 o posterior**. Las versiones anteriores no pueden cargar el mod (necesita la API de mods 14.42).
-- Probado solo en **Windows**: durante el desarrollo, sobre todo con Triforge 1.11.0; la versión actual, 0.10.5, con 1.13.0. La 0.10.4
-  también se probó brevemente con 1.14.0.
+- Probado solo en **Windows**: durante el desarrollo, sobre todo con Triforge 1.11.0; la versión actual, 0.10.6, con 1.13.0 y brevemente con
+  1.14.0.
 - El **multijugador** no está probado.
 - Aún no está probado en Linux, macOS ni Android. Si lo pruebas ahí, cuéntanos qué tal va en los [issues](../../issues).
 - Probado sobre todo con la ROM europea. Las ROM estadounidense y japonesa solo se han probado en parte, nunca durante toda la aventura.
@@ -195,7 +196,7 @@ conjunto de RetroAchievements.
 
 ## Errores conocidos
 
-Estos son los problemas conocidos de la versión actual, 0.10.5:
+Estos son los problemas conocidos de la versión actual, 0.10.6:
 
 - **Versión de prueba temprana:** los cambios se han comprobado en pruebas sueltas, pero esta versión todavía no se ha jugado entera de una vez.
   Usa una segunda partida guardada.
