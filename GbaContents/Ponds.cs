@@ -24,7 +24,7 @@ internal sealed class Ponds(ModContext ctx, Func<bool> byHud)
     private static readonly bool Test = Game.Launch.Has("GBA_FEEN");                 // Testschalter: an, und die Schritte stehen im Log
 
     public bool Floats { get => Test || ctx.Settings.Get("WellFloats", byHud()); set => ctx.Settings.Set("WellFloats", value); }
-    public bool Gives { get => Test || ctx.Settings.Get("PondGift", byHud()); set => ctx.Settings.Set("PondGift", value); }
+    public bool Gives { get => Test || ctx.Settings.Get("PondGift", true); set => ctx.Settings.Set("PondGift", value); }
     public static bool CanFloat => s_places != null;
     public static bool CanGive => s_receive != null;
 

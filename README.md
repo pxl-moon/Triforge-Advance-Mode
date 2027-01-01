@@ -55,10 +55,10 @@ This is an **early test version**. Please back up your save before you use it. T
 
 **Pick what you like.** At the top of the mod's menu, a preset sets all switches at once:
 
-- **Only New Content** (default): the palace, the lumberjack's riddles, the quest book, the two shops, the Like Likes beside the pyramid, the
-  shovel with its finds, the sparkling rocks, diving, the ninth landing place, the achievements, Maple, the bird, cutting signs, and the
-  golden subtitle on the title screen, with the mod's name and version in the corner. In widescreen, the text box also moves to the middle.
-  Everything else stays as in the Super Nintendo game.
+- **Only New Content** (default): the palace, the lumberjack's riddles, the quest book, the two shops, the Like Likes beside the pyramid,
+  the shovel with its finds, the sparkling rocks, the bomb or arrow at the Pond of Happiness, diving, the ninth landing place, the
+  achievements, Maple, the bird, cutting signs, and the golden subtitle on the title screen, with the mod's name and version in the corner.
+  In widescreen, the text box also moves to the middle. Everything else stays as in the Super Nintendo game.
 - **GBA Mode**: also the title screen, texts, names, colors, graphics, small details, inventory, HUD, screen size and sound of the GBA.
 - **Custom**: your own mix. The menu switches to it by itself as soon as you change a switch.
 
@@ -140,7 +140,8 @@ The mod's menu is in English, or in German if your game is in German. All switch
 | **Sound** | Link's voice, GBA sound effects, GBA music (everywhere, or only in the palace) | Off | On |
 | **Colors and graphics** | GBA colors, GBA icons, Dark World dungeon colors, Link's bare hands | Off | On |
 | | Outside the palace: light gray flash on hit enemies, sparks that keep their color | Off | On |
-| | Floating item at the wishing well, bomb or arrow at the Pond of Happiness, Ganon's trident arm | Off | On |
+| | Bomb or arrow at the Pond of Happiness | On | On |
+| | Floating item at the wishing well, Ganon's trident arm | Off | On |
 | | Fixed staff for Ganon, only together with his trident arm | On as soon as the arm is on | Off |
 | **Title screen** | Golden subtitle with the GBA's copyright line, the mod's name and version in the lower left corner | On | On |
 | | GBA sword, "Press Start" line, red lettering and background | Off | On |
@@ -177,7 +178,8 @@ come from the set on RetroAchievements.
 ## Compatibility
 
 - Needs **Triforge 1.13.0 or newer**. Older versions cannot load the mod (it needs modding API 14.42).
-- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.10.1 with 1.13.0 and briefly with 1.14.0.
+- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.10.2 with 1.13.0. 0.10.1 also ran
+  briefly with 1.14.0.
 - **Multiplayer** is untested.
 - Not tested yet on Linux, macOS and Android. If you try it there, please tell us how it goes in the [issues](../../issues).
 - Mostly tested with the European ROM. The US and Japanese ROMs have only been tested in parts, never through the whole quest.
@@ -186,12 +188,12 @@ come from the set on RetroAchievements.
 
 ## Known bugs
 
-These are the known problems of the current version, 0.10.1:
+These are the known problems of the current version, 0.10.2:
 
 - **Early test version:** the changes were checked in separate test runs, but this version has not been played through in one go yet. Please use
   a second save file.
-- The newest parts have only been checked in those test runs, not in normal play: everything new in 0.10.0 and 0.10.1, the achievements, the Hurricane Spin
-  against the four Links, digging across the border to the next area, and the text box in the middle.
+- The newest parts have only been checked in those test runs, not in normal play: everything new since 0.10.0, the achievements, the
+  Hurricane Spin against the four Links, digging across the border to the next area, and the text box in the middle.
 - Only 22 of the 81 achievements have been unlocked in tests so far. If one does not unlock for you, please tell us.
 - Triforge cuts off ten long achievement texts in its list with "…".
 - GBA sound effects: things that happen off screen are as loud as on screen. On the GBA they get quieter there.

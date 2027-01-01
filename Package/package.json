@@ -9,5 +9,5 @@
     "sound",
     "achievements"
   ],
-  "changes": "Fixes for 0.10.0: with the picture format \"Original 240x160\", the picture and the text box now sit where they do on the GBA, and the fixed staff no longer cuts into Ganon's hand. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords."
+  "changes": "The bomb or arrow at the Pond of Happiness is now part of \"Only New Content\" too, and the help text for the presets is no longer cut off. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords."
 }

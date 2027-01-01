@@ -34,6 +34,20 @@ internal sealed class Presets(ModContext ctx)
         ctx.Log($"Voreinstellung {kind}, jetzt {Now}");
     }
 
+    /// <summary>
+    /// Ein Schalter, der erst spaeter zu "Only New Content" dazukam. Wer die Voreinstellung schon hatte, kann ihn noch als "aus" gespeichert haben (beim Wechsel aus dem
+    /// GBA Mode): er wird dann ein einziges Mal eingeschaltet. Wer sonst etwas Eigenes eingestellt hat, behaelt es, und wer ihn spaeter ausschaltet, auch.
+    /// </summary>
+    public void Joined(string name)
+    {
+        if (ctx.Settings.Get("Joined" + name, false)) return;
+        ctx.Settings.Set("Joined" + name, true);
+        var late = _lines.Find(l => l.Name == name);
+        if (late.Get() == late.New || _lines.Any(l => l.Name != name && l.Get() != l.New)) return;
+        late.Set(late.New);
+        ctx.Log($"{name} gehoert jetzt zu Only New Content und ist an");
+    }
+
     /// <summary>Welche Schalter anders stehen als in einer Voreinstellung.</summary>
     public string Differs(Kind kind) => string.Join(" ", _lines.Where(l => l.Get() != (kind == Kind.Gba ? l.Gba : l.New)).Select(l => $"{l.Name}={l.Get()}"));
 }

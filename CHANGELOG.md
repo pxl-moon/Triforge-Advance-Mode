@@ -2,6 +2,24 @@
 
 What changed in each version of Advance Mode, newest first.
 
+## 0.10.2
+
+A small update to 0.10.1. This is still an early test version.
+
+**Changed**
+
+- **Pond of Happiness:** The bomb or arrow that rises from Link after an upgrade is now part of "Only New Content" too, and on by default.
+  If you already use "Only New Content", the update turns it on for you. With "Custom" it comes on as well, unless you had set that switch
+  yourself.
+
+**Fixed**
+
+- **Help text for the presets:** It was too long and cut off at the bottom. Now all of it can be read.
+
+Checked in separate test runs with Triforge 1.13.0. This version has not been tried in normal play yet.
+
+Not checked yet: this version with Triforge 1.14.0 (0.10.1 ran there), and the arrow with "Only New Content".
+
 ## 0.10.1
 
 Fixes for 0.10.0, no new switches. This is still an early test version.

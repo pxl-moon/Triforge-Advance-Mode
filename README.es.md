@@ -57,9 +57,10 @@ muestra las novedades de cada versión.
 **Elige lo que te guste.** En la parte superior del menú del mod, un ajuste predefinido cambia todos los interruptores a la vez:
 
 - **Only New Content** (por defecto): el palacio, los acertijos del leñador, el libro de misiones, las dos tiendas, los Like Like junto a la
-  Pirámide, la pala con sus hallazgos, las piedras brillantes, el buceo, el noveno punto de aterrizaje, los logros, Maple, el pájaro, los
-  carteles que se cortan y el subtítulo dorado de la pantalla de título, con el nombre y la versión del mod en la esquina. En pantalla
-  panorámica, el cuadro de texto también se coloca en el centro. Todo lo demás queda como en el juego de Super Nintendo.
+  Pirámide, la pala con sus hallazgos, las piedras brillantes, la bomba o la flecha en el Estanque de la Felicidad, el buceo, el noveno
+  punto de aterrizaje, los logros, Maple, el pájaro, los carteles que se cortan y el subtítulo dorado de la pantalla de título, con el
+  nombre y la versión del mod en la esquina. En pantalla panorámica, el cuadro de texto también se coloca en el centro. Todo lo demás queda
+  como en el juego de Super Nintendo.
 - **GBA Mode**: además, la pantalla de título, los textos, los nombres, los colores, los gráficos, los pequeños detalles, el inventario, los
   indicadores, el tamaño de imagen y el sonido de GBA.
 - **Custom**: tu propia mezcla. El menú cambia solo a esta opción en cuanto modificas un interruptor.
@@ -145,7 +146,8 @@ y los interruptores están agrupados igual que allí:
 | **Sound** | Voz de Link, efectos de sonido de GBA, música de GBA (en todas partes o solo en el palacio) | No | Sí |
 | **Colors and graphics** | Colores de GBA, iconos de GBA, colores de las mazmorras del Mundo de las Tinieblas, manos desnudas de Link | No | Sí |
 | | Fuera del palacio: destello gris claro en los enemigos golpeados, chispas que conservan su color | No | Sí |
-| | Objeto flotante en la fuente de los deseos, bomba o flecha en el Estanque de la Felicidad, brazo de Ganon con el tridente | No | Sí |
+| | Bomba o flecha en el Estanque de la Felicidad | Sí | Sí |
+| | Objeto flotante en la fuente de los deseos, brazo de Ganon con el tridente | No | Sí |
 | | Mango corregido de Ganon, solo junto con su brazo con el tridente | Sí, en cuanto el brazo está activado | No |
 | **Title screen** | Subtítulo dorado con la línea de copyright de GBA, nombre y versión del mod abajo a la izquierda | Sí | Sí |
 | | Espada de GBA, línea «Press Start», letras rojas y fondo | No | Sí |
@@ -182,8 +184,8 @@ conjunto de RetroAchievements.
 ## Compatibilidad
 
 - Necesita **Triforge 1.13.0 o posterior**. Las versiones anteriores no pueden cargar el mod (necesita la API de mods 14.42).
-- Probado solo en **Windows**: durante el desarrollo, sobre todo con Triforge 1.11.0; la versión actual, 0.10.1, con 1.13.0 y brevemente con
-  1.14.0.
+- Probado solo en **Windows**: durante el desarrollo, sobre todo con Triforge 1.11.0; la versión actual, 0.10.2, con 1.13.0. La 0.10.1
+  también se probó brevemente con 1.14.0.
 - El **multijugador** no está probado.
 - Aún no está probado en Linux, macOS ni Android. Si lo pruebas ahí, cuéntanos qué tal va en los [issues](../../issues).
 - Probado sobre todo con la ROM europea. Las ROM estadounidense y japonesa solo se han probado en parte, nunca durante toda la aventura.
@@ -192,12 +194,12 @@ conjunto de RetroAchievements.
 
 ## Errores conocidos
 
-Estos son los problemas conocidos de la versión actual, 0.10.1:
+Estos son los problemas conocidos de la versión actual, 0.10.2:
 
 - **Versión de prueba temprana:** los cambios se han comprobado en pruebas sueltas, pero esta versión todavía no se ha jugado entera de una vez.
   Usa una segunda partida guardada.
-- Las partes más nuevas solo se han comprobado en esas pruebas, no jugando con normalidad: todo lo nuevo de la 0.10.0 y la 0.10.1, los logros, el Ataque
-  Huracán contra los cuatro Links, cavar más allá del límite con la zona vecina y el cuadro de texto en el centro.
+- Las partes más nuevas solo se han comprobado en esas pruebas, no jugando con normalidad: todo lo nuevo desde la 0.10.0, los logros, el
+  Ataque Huracán contra los cuatro Links, cavar más allá del límite con la zona vecina y el cuadro de texto en el centro.
 - Hasta ahora solo se han desbloqueado 22 de los 81 logros en las pruebas. Si alguno no se te desbloquea, avísanos.
 - Triforge corta diez textos largos de logros en su lista con «…».
 - Efectos de sonido de GBA: lo que pasa fuera de la pantalla suena tan fuerte como dentro. En GBA, allí suena más bajo.

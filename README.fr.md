@@ -59,10 +59,11 @@ anglais) indique les nouveautés de chaque version.
 
 **Choisissez ce qui vous plaît.** En haut du menu du mod, un préréglage règle tous les interrupteurs d'un coup :
 
-- **Only New Content** (par défaut) : le palais, les énigmes du bûcheron, le carnet de quêtes, les deux boutiques, les Like Like à côté de la
-  Pyramide, la pelle avec ses trouvailles, les pierres scintillantes, la plongée, le neuvième point d'atterrissage, les succès, Maple,
-  l'oiseau, les panneaux à trancher et le sous-titre doré de l'écran titre, avec le nom et la version du mod dans le coin. En écran large, la
-  zone de texte se place aussi au milieu. Tout le reste est comme dans le jeu Super Nintendo.
+- **Only New Content** (par défaut) : le palais, les énigmes du bûcheron, le carnet de quêtes, les deux boutiques, les Like Like à côté de
+  la Pyramide, la pelle avec ses trouvailles, les pierres scintillantes, la bombe ou la flèche à l'Etang du Bonheur, la plongée, le neuvième
+  point d'atterrissage, les succès, Maple, l'oiseau, les panneaux à trancher et le sous-titre doré de l'écran titre, avec le nom et la
+  version du mod dans le coin. En écran large, la zone de texte se place aussi au milieu. Tout le reste est comme dans le jeu Super
+  Nintendo.
 - **GBA Mode** : en plus, l'écran titre, les textes, les noms, les couleurs, les graphismes, les petits détails, l'inventaire, l'affichage, la
   taille d'image et le son de la GBA.
 - **Custom** : votre propre mélange. Le menu passe de lui-même sur ce choix dès que vous changez un interrupteur.
@@ -149,7 +150,8 @@ dans le menu anglais, et les interrupteurs sont groupés de la même façon :
 | **Sound** | Voix de Link, effets sonores de la GBA, musique de la GBA (partout ou seulement dans le palais) | Désactivé | Activé |
 | **Colors and graphics** | Couleurs de la GBA, icônes de la GBA, couleurs des donjons du Monde des Ténèbres, mains nues de Link | Désactivé | Activé |
 | | Hors du palais : éclair gris clair sur les ennemis touchés, étincelles qui gardent leur couleur | Désactivé | Activé |
-| | Objet flottant à la fontaine aux vœux, bombe ou flèche à l'Etang du Bonheur, bras de Ganon tenant le trident | Désactivé | Activé |
+| | Bombe ou flèche à l'Etang du Bonheur | Activé | Activé |
+| | Objet flottant à la fontaine aux vœux, bras de Ganon tenant le trident | Désactivé | Activé |
 | | Manche corrigé pour Ganon, uniquement avec son bras tenant le trident | Activé dès que le bras est activé | Désactivé |
 | **Title screen** | Sous-titre doré avec la ligne de copyright de la GBA, nom et version du mod en bas à gauche | Activé | Activé |
 | | Épée de la GBA, ligne « Press Start », lettrage rouge et arrière-plan | Désactivé | Activé |
@@ -186,8 +188,8 @@ du jeu : ils proviennent de la série sur RetroAchievements.
 ## Compatibilité
 
 - Nécessite **Triforge 1.13.0 ou plus récent**. Les versions plus anciennes ne peuvent pas charger le mod (il lui faut l'API de modding 14.42).
-- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.10.1 avec 1.13.0 et
-  brièvement avec 1.14.0.
+- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.10.2 avec 1.13.0. La
+  0.10.1 a aussi tourné brièvement avec 1.14.0.
 - Le **multijoueur** n'a pas été testé.
 - Pas encore testé sous Linux, macOS et Android. Si vous l'essayez sur ces systèmes, dites-nous dans les [issues](../../issues) comment cela se
   passe.
@@ -197,12 +199,12 @@ du jeu : ils proviennent de la série sur RetroAchievements.
 
 ## Bugs connus
 
-Voici les problèmes connus de la version actuelle, 0.10.1 :
+Voici les problèmes connus de la version actuelle, 0.10.2 :
 
 - **Version de test précoce :** les changements ont été vérifiés lors de tests séparés, mais cette version n'a pas encore été jouée d'une traite.
   Utilisez une deuxième sauvegarde.
-- Les parties les plus récentes n'ont été vérifiées que lors de ces tests, pas en jeu normal : toutes les nouveautés de la 0.10.0 et de la 0.10.1, les succès,
-  l'attaque Tourbillon contre les quatre Link, creuser au-delà de la limite de la zone voisine et la zone de texte au milieu.
+- Les parties les plus récentes n'ont été vérifiées que lors de ces tests, pas en jeu normal : toutes les nouveautés depuis la 0.10.0, les
+  succès, l'attaque Tourbillon contre les quatre Link, creuser au-delà de la limite de la zone voisine et la zone de texte au milieu.
 - Seuls 22 des 81 succès ont été débloqués lors des tests jusqu'ici. Si l'un d'eux ne se débloque pas chez vous, dites-le-nous.
 - Triforge coupe dix longs textes de succès dans sa liste avec « … ».
 - Effets sonores de la GBA : ce qui se passe hors de l'écran est aussi fort qu'à l'écran. Sur GBA, le son y est plus faible.

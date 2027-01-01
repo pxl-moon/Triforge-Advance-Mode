@@ -58,10 +58,10 @@ was in jeder Version neu ist.
 
 **Such dir aus, was du willst.** Ganz oben im Menü der Mod stellt eine Voreinstellung alle Schalter auf einmal:
 
-- **Only New Content** (ab Werk): der Palast, die Rätsel des Holzfällers, das Quest-Buch, die zwei Läden, die Raubschleime neben der Pyramide,
-  die Schaufel mit ihren Funden, die funkelnden Steine, Tauchen, der neunte Landeplatz, die Erfolge, Maple, der Vogel, Schilder zerschlagen
-  und der goldene Schriftzug im Titelbild, mit Name und Version der Mod in der Ecke. Im Breitbild rückt außerdem das Textfeld in die Mitte.
-  Alles andere bleibt wie im Super-Nintendo-Spiel.
+- **Only New Content** (ab Werk): der Palast, die Rätsel des Holzfällers, das Quest-Buch, die zwei Läden, die Raubschleime neben der
+  Pyramide, die Schaufel mit ihren Funden, die funkelnden Steine, die Bombe oder der Pfeil am Glücksteich, Tauchen, der neunte Landeplatz,
+  die Erfolge, Maple, der Vogel, Schilder zerschlagen und der goldene Schriftzug im Titelbild, mit Name und Version der Mod in der Ecke. Im
+  Breitbild rückt außerdem das Textfeld in die Mitte. Alles andere bleibt wie im Super-Nintendo-Spiel.
 - **GBA Mode**: dazu Titelbild, Texte, Namen, Farben, Grafik, Kleinigkeiten, Inventar, Anzeige, Bildgröße und Klang des GBA.
 - **Custom**: deine eigene Mischung. Das Menü wechselt von selbst dorthin, sobald du einen Schalter änderst.
 
@@ -145,7 +145,8 @@ Das Menü der Mod ist deutsch, wenn dein Spiel deutsch ist, sonst englisch. Die 
 | **Klang** | Links Stimme, GBA-Geräusche, GBA-Musik (überall oder nur im Palast) | Aus | An |
 | **Farben und Grafik** | GBA-Farben, Symbole vom GBA, Farben der Dungeons in der Schattenwelt, Links Hände hautfarben | Aus | An |
 | | Außerhalb des Palasts: getroffene Gegner hellgrau, Funken behalten ihre Farbe | Aus | An |
-| | Schwebender Gegenstand am Wunschbrunnen, Bombe oder Pfeil am Glücksteich, Ganons Arm am Dreizack | Aus | An |
+| | Bombe oder Pfeil am Glücksteich | An | An |
+| | Schwebender Gegenstand am Wunschbrunnen, Ganons Arm am Dreizack | Aus | An |
 | | Stab-Fix bei Ganon, nur zusammen mit seinem Arm am Dreizack | An, sobald der Arm an ist | Aus |
 | **Titelbild** | Goldener Schriftzug mit der Jahreszeile des GBA, Name und Version der Mod unten links | An | An |
 | | Schwert vom GBA, „Drücke Start“, rote Schrift und Hintergrund | Aus | An |
@@ -182,8 +183,8 @@ vom Satz auf RetroAchievements.
 ## Verträglichkeit
 
 - Braucht **Triforge 1.13.0 oder neuer**. Ältere Fassungen können die Mod nicht laden (sie braucht die Mod-Schnittstelle 14.42).
-- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.10.1 mit 1.13.0 und kurz mit
-  1.14.0.
+- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.10.2 mit 1.13.0. Die 0.10.1
+  lief kurz auch mit 1.14.0.
 - Der **Multiplayer** ist ungetestet.
 - Unter Linux, macOS und Android noch nicht getestet. Wenn du sie dort ausprobierst, schreib bitte bei den [Issues](../../issues), wie es
   läuft.
@@ -193,12 +194,12 @@ vom Satz auf RetroAchievements.
 
 ## Bekannte Fehler
 
-Das sind die bekannten Probleme der aktuellen Version 0.10.1:
+Das sind die bekannten Probleme der aktuellen Version 0.10.2:
 
 - **Früher Test:** Geprüft sind die Änderungen in einzelnen Testläufen, aber diese Version wurde noch nicht am Stück durchgespielt. Nimm bitte einen
   zweiten Spielstand.
-- Die neuesten Teile sind nur in diesen Testläufen geprüft, nicht beim normalen Spielen: alles Neue aus 0.10.0 und 0.10.1, die Erfolge, die Wirbelattacke
-  gegen die vier Links, das Graben über die Grenze zum nächsten Gebiet und das Textfeld in der Mitte.
+- Die neuesten Teile sind nur in diesen Testläufen geprüft, nicht beim normalen Spielen: alles Neue seit 0.10.0, die Erfolge, die
+  Wirbelattacke gegen die vier Links, das Graben über die Grenze zum nächsten Gebiet und das Textfeld in der Mitte.
 - Erst 22 der 81 Erfolge sind in Tests freigeschaltet worden. Wenn einer bei dir nicht kommt, sag bitte Bescheid.
 - Triforge kürzt zehn lange Erfolgstexte in seiner Liste mit „…“.
 - GBA-Geräusche: Was außerhalb des Bilds passiert, ist so laut wie im Bild. Auf dem GBA wird es dort leiser.

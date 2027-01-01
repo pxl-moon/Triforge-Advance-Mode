@@ -58,10 +58,11 @@ inglese) elenca le novità di ogni versione.
 
 **Scegli quello che ti piace.** In cima al menu della mod, una preimpostazione regola tutti gli interruttori in una volta:
 
-- **Only New Content** (predefinita): il palazzo, gli indovinelli del boscaiolo, il libro delle missioni, i due negozi, i Like Like accanto alla
-  Piramide, la pala con i suoi ritrovamenti, le pietre luccicanti, le immersioni, il nono punto di atterraggio, gli obiettivi, Maple, l'uccello,
-  i cartelli da tagliare e il sottotitolo dorato nella schermata del titolo, con il nome e la versione della mod nell'angolo. In widescreen anche
-  la finestra di testo si sposta al centro. Tutto il resto rimane come nel gioco per Super Nintendo.
+- **Only New Content** (predefinita): il palazzo, gli indovinelli del boscaiolo, il libro delle missioni, i due negozi, i Like Like accanto
+  alla Piramide, la pala con i suoi ritrovamenti, le pietre luccicanti, la bomba o la freccia al Pozzo della Felicità, le immersioni, il
+  nono punto di atterraggio, gli obiettivi, Maple, l'uccello, i cartelli da tagliare e il sottotitolo dorato nella schermata del titolo, con
+  il nome e la versione della mod nell'angolo. In widescreen anche la finestra di testo si sposta al centro. Tutto il resto rimane come nel
+  gioco per Super Nintendo.
 - **GBA Mode**: in più, la schermata del titolo, i testi, i nomi, i colori, la grafica, i piccoli dettagli, l'inventario, gli indicatori, le
   dimensioni dell'immagine e i suoni del GBA.
 - **Custom**: la tua combinazione personale. Il menu passa da solo a questa voce non appena cambi un interruttore.
@@ -147,7 +148,8 @@ inglese, e gli interruttori sono raggruppati allo stesso modo:
 | **Sound** | Voce di Link, effetti sonori del GBA, musica del GBA (ovunque o solo nel palazzo) | No | Sì |
 | **Colors and graphics** | Colori del GBA, icone del GBA, colori dei labirinti del Mondo delle Tenebre, mani nude di Link | No | Sì |
 | | Fuori dal palazzo: lampo grigio chiaro sui nemici colpiti, scintille che mantengono il loro colore | No | Sì |
-| | Oggetto fluttuante alla fonte dei desideri, bomba o freccia al Pozzo della Felicità, braccio di Ganon con il tridente | No | Sì |
+| | Bomba o freccia al Pozzo della Felicità | Sì | Sì |
+| | Oggetto fluttuante alla fonte dei desideri, braccio di Ganon con il tridente | No | Sì |
 | | Asta corretta di Ganon, solo insieme al braccio con il tridente | Sì, non appena il braccio è attivo | No |
 | **Title screen** | Sottotitolo dorato con la riga del copyright del GBA, nome e versione della mod in basso a sinistra | Sì | Sì |
 | | Spada del GBA, riga "Press Start", scritta rossa e sfondo | No | Sì |
@@ -184,7 +186,8 @@ vengono dal set su RetroAchievements.
 ## Compatibilità
 
 - Richiede **Triforge 1.13.0 o successivo**. Le versioni precedenti non possono caricare la mod (serve l'API di modding 14.42).
-- Provata solo su **Windows**: durante lo sviluppo soprattutto con Triforge 1.11.0, la versione attuale 0.10.1 con 1.13.0 e brevemente con 1.14.0.
+- Provata solo su **Windows**: durante lo sviluppo soprattutto con Triforge 1.11.0, la versione attuale 0.10.2 con 1.13.0. La 0.10.1 è stata
+  provata brevemente anche con 1.14.0.
 - Il **multigiocatore** non è stato provato.
 - Non ancora provata su Linux, macOS e Android. Se la provi lì, raccontaci come va nelle [issue](../../issues).
 - Provata soprattutto con la ROM europea. Le ROM americana e giapponese sono state provate solo in parte, mai per tutta l'avventura.
@@ -193,12 +196,12 @@ vengono dal set su RetroAchievements.
 
 ## Bug noti
 
-Questi sono i problemi noti della versione attuale, 0.10.1:
+Questi sono i problemi noti della versione attuale, 0.10.2:
 
 - **Versione di prova iniziale:** le modifiche sono state controllate in prove separate, ma questa versione non è ancora stata giocata
   dall'inizio alla fine. Usa un secondo salvataggio.
-- Le parti più nuove sono state controllate solo in quelle prove, non giocando normalmente: tutte le novità della 0.10.0 e della 0.10.1, gli obiettivi, la
-  Giravolta Tornado contro i quattro Link, scavare oltre il confine con l'area vicina e la finestra di testo al centro.
+- Le parti più nuove sono state controllate solo in quelle prove, non giocando normalmente: tutte le novità dalla 0.10.0 in poi, gli
+  obiettivi, la Giravolta Tornado contro i quattro Link, scavare oltre il confine con l'area vicina e la finestra di testo al centro.
 - Finora solo 22 degli 81 obiettivi sono stati sbloccati nelle prove. Se uno non si sblocca, faccelo sapere.
 - Triforge taglia dieci testi lunghi degli obiettivi nel suo elenco con "…".
 - Effetti sonori del GBA: ciò che accade fuori dallo schermo è forte quanto ciò che accade sullo schermo. Sul GBA lì il volume si abbassa.
