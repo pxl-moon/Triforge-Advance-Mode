@@ -31,8 +31,8 @@ andere Töne, Links Stimme und überarbeitete Texte.
 Advance Mode fügt die neuen Inhalte in dein Spiel in Triforge ein. Wählst du im Menü der Mod den **GBA Mode**, sieht auch der Rest des Spiels
 aus wie auf dem GBA, klingt so und hat dessen Texte. Grafik, Töne, Karten und Texte dafür kommen aus deiner eigenen GBA-ROM.
 
-Das ist ein **früher Test**. Sichere bitte deinen Spielstand, bevor du die Mod benutzt. Die [Änderungen](CHANGELOG.de.md) zeigen, was in jeder
-Version neu ist.
+Das ist ein **früher Test**. Sichere bitte deinen Spielstand, bevor du die Mod benutzt. Der [Changelog](CHANGELOG.md) (auf Englisch) zeigt,
+was in jeder Version neu ist.
 
 ## Was steckt drin?
 

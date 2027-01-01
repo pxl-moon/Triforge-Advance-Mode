@@ -1,7 +1,5 @@
 # Changelog
 
-**English** · [Deutsch](CHANGELOG.de.md)
-
 What changed in each version of Advance Mode, newest first.
 
 ## 0.10.0
