@@ -49,7 +49,7 @@ anglais) indique les nouveautés de chaque version.
 | **Carnet de quêtes** | Les énigmes et le palais sous forme de deux quêtes annexes dans le carnet de quêtes de Triforge, avec votre progression et la prochaine étape. C'est un ajout de ce mod, la version GBA n'a rien de tel. |
 | **Succès** | Les 62 succès de la version GBA sur RetroAchievements, recréés dans la propre liste de succès de Triforge, avec les mêmes titres et les mêmes textes. Si vous le souhaitez, il existe aussi une série bonus de 19 succès difficiles. Ce n'est pas une série officielle, et elle ne rapporte aucun point RetroAchievements. |
 | **Son** | La voix de Link, les effets sonores et la musique de la GBA. |
-| **Graphismes** | Les couleurs, les icônes, les chiffres, la disposition de l'affichage, les noms des donjons et la taille d'image de la GBA. |
+| **Graphismes** | Les couleurs, les icônes, les chiffres, la disposition de l'affichage, les noms des donjons et la taille d'image de la GBA. En 240 x 160, l'image reste fixe pendant la plupart des combats de boss, comme sur GBA. |
 | **Petits détails** | L'objet de la fontaine aux vœux flotte de haut en bas, les fées des fontaines apparaissent un peu plus bas, une bombe ou une flèche s'élève de Link à l'Etang du Bonheur, et la main et l'avant-bras de Ganon sont dessinés comme sur GBA quand il tient son trident. Le manche peut aussi passer devant son épaule, ce qui est un ajout de ce mod. |
 | **Inventaire** | Le menu d'objets de la GBA : crochets verts, les quatre flacons à la fois, la pelle et la Flûte à des places séparées, et les quatre épées quand vous êtes dans le palais. |
 | **Écran titre** | Le sous-titre doré avec la ligne de copyright de la GBA, l'épée bleue, le lettrage rouge avec son arrière-plan et la ligne clignotante « Press Start ». |
@@ -188,8 +188,8 @@ du jeu : ils proviennent de la série sur RetroAchievements.
 ## Compatibilité
 
 - Nécessite **Triforge 1.13.0 ou plus récent**. Les versions plus anciennes ne peuvent pas charger le mod (il lui faut l'API de modding 14.42).
-- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.10.3 avec 1.13.0. La
-  0.10.1 a aussi tourné brièvement avec 1.14.0.
+- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.10.4 avec 1.13.0 et
+  brièvement avec 1.14.0.
 - Le **multijoueur** n'a pas été testé.
 - Pas encore testé sous Linux, macOS et Android. Si vous l'essayez sur ces systèmes, dites-nous dans les [issues](../../issues) comment cela se
   passe.
@@ -199,7 +199,7 @@ du jeu : ils proviennent de la série sur RetroAchievements.
 
 ## Bugs connus
 
-Voici les problèmes connus de la version actuelle, 0.10.3 :
+Voici les problèmes connus de la version actuelle, 0.10.4 :
 
 - **Version de test précoce :** les changements ont été vérifiés lors de tests séparés, mais cette version n'a pas encore été jouée d'une traite.
   Utilisez une deuxième sauvegarde.

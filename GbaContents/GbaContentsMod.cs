@@ -106,7 +106,7 @@ public sealed class GbaContentsMod : Mod
         Latch();
         Keeper = new Doorkeeper(ctx, _plate = new Nameplate(ctx));
         _plate.InPalace = () => Here != null;
-        _camera = new GbaCamera(ctx) { Original = n => _shops?.IsEntrance(n) == true ? 0x88 : Here != null ? 0x85 : n < GbaCamera.Added ? n : -1 };
+        _camera = new GbaCamera(ctx) { Original = n => _shops?.IsEntrance(n) == true ? 0x88 : Here != null ? 0x85 : n < GbaCamera.Added ? n : -1, Here = () => Here?.Part.Room ?? Game.Memory.dungeon_room_index };
         _text = new Textbox(ctx, _camera);
         _sign = new FloorSign();
         _hud = new Hud(ctx, _camera);
@@ -252,7 +252,7 @@ public sealed class GbaContentsMod : Mod
         Game.Events.Input.Read.Subscribe(e => { if (Here != null && Textbox.Carries(e, Mirror)) _mirror = 3; });
         Game.Events.Game.Reset.Subscribe(e => Links.Leave());
         // ein geladener Spielstand springt mitten in einen Kampf, dessen Ablauf nur die Mod kennt: er beginnt neu
-        Game.Events.Game.StateLoaded.Subscribe(e => { _title.Forget(); _dive.Forget(); _signs.Forget(); _rocks.Forget(); _ponds.Forget(); if (_ready) Lumberjack.Forget(); Restart(); });
+        Game.Events.Game.StateLoaded.Subscribe(e => { _title.Forget(); _dive.Forget(); _signs.Forget(); _rocks.Forget(); _ponds.Forget(); _camera.Forget(); if (_ready) Lumberjack.Forget(); Restart(); });
         // --GBA_HERZEN=1: zum entspannten Ausprobieren, Link verliert keine Herzen (Treffer, Stuerze und was am Leben direkt zieht)
         if (Game.Launch.Has("GBA_HERZEN"))
         {

@@ -9,5 +9,5 @@
     "sound",
     "achievements"
   ],
-  "changes": "In GBA Mode, the fairies at the ponds and in the pyramid now appear 10 pixels lower, as on the GBA. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords."
+  "changes": "With the picture format \"Original 240x160\", the picture now stands still during most boss fights, as on the GBA. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords."
 }

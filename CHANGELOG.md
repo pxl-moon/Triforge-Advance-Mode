@@ -2,6 +2,21 @@
 
 What changed in each version of Advance Mode, newest first.
 
+## 0.10.4
+
+A small update to 0.10.3, no new switches. This is still an early test version.
+
+**Fixed**
+
+- **Camera in boss fights:** With the picture format "Original 240x160", the picture now stands still during a boss fight, as on the GBA.
+  Once the boss music starts, it slowly moves into place, and it follows Link again when the fight is over. With Moldorm in the Tower of
+  Hera and with Trinexx it keeps following him, which is also how the GBA does it. This includes the bosses in the Palace of the Four Sword.
+  With the other picture sizes, nothing changes.
+
+So far only checked in separate test runs, with Triforge 1.13.0 and, for the boss camera, 1.14.0.
+
+Not checked yet: loading a save state in the middle of a boss fight, and the camera in the second fight against Agahnim in Ganon's Tower.
+
 ## 0.10.3
 
 A small update to 0.10.2. This is still an early test version.

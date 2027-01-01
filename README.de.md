@@ -48,7 +48,7 @@ was in jeder Version neu ist.
 | **Quest-Buch** | Die Rätsel und der Palast als zwei Nebenquests in Triforges Quest-Buch, mit deinem Stand und dem nächsten Schritt. Das ist eine Zugabe dieser Mod, auf dem GBA gibt es so etwas nicht. |
 | **Erfolge** | Die 62 Erfolge der GBA-Fassung auf RetroAchievements, nachgebaut in Triforges eigener Erfolgsliste, mit denselben Titeln und Texten. Auf Wunsch gibt es dazu einen Bonus-Satz mit 19 schweren. Das ist kein offizieller Satz, und es gibt keine Punkte bei RetroAchievements. |
 | **Klang** | Links Stimme, die Geräusche und die Musik des GBA. |
-| **Grafik** | Farben, Symbole, Zahlen, Anordnung der Anzeige, Dungeon-Namen und Bildgröße des GBA. |
+| **Grafik** | Farben, Symbole, Zahlen, Anordnung der Anzeige, Dungeon-Namen und Bildgröße des GBA. Bei 240 x 160 steht das Bild in den meisten Bosskämpfen still, wie auf dem GBA. |
 | **Kleinigkeiten** | Am Wunschbrunnen schwebt der Gegenstand auf und ab, die Feen am Wasser erscheinen etwas tiefer, am Glücksteich steigt eine Bombe oder ein Pfeil aus Link auf, und hält Ganon seinen Dreizack, sind Hand und Unterarm wie auf dem GBA gezeichnet. Auf Wunsch läuft der Stab dabei vor seiner Schulter durch, das ist eine Zugabe dieser Mod. |
 | **Inventar** | Das Gegenstandsmenü des GBA: grüne Klammern, alle vier Flaschen auf einmal, Schaufel und Flöte auf eigenen Plätzen und im Palast die vier Schwerter. |
 | **Titelbild** | Der goldene Schriftzug mit der Jahreszeile des GBA, das blaue Schwert, die rote Schrift mit ihrem Hintergrund und die blinkende Zeile „Drücke Start“. |
@@ -183,8 +183,8 @@ vom Satz auf RetroAchievements.
 ## Verträglichkeit
 
 - Braucht **Triforge 1.13.0 oder neuer**. Ältere Fassungen können die Mod nicht laden (sie braucht die Mod-Schnittstelle 14.42).
-- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.10.3 mit 1.13.0. Die 0.10.1
-  lief kurz auch mit 1.14.0.
+- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.10.4 mit 1.13.0 und kurz mit
+  1.14.0.
 - Der **Multiplayer** ist ungetestet.
 - Unter Linux, macOS und Android noch nicht getestet. Wenn du sie dort ausprobierst, schreib bitte bei den [Issues](../../issues), wie es
   läuft.
@@ -194,7 +194,7 @@ vom Satz auf RetroAchievements.
 
 ## Bekannte Fehler
 
-Das sind die bekannten Probleme der aktuellen Version 0.10.3:
+Das sind die bekannten Probleme der aktuellen Version 0.10.4:
 
 - **Früher Test:** Geprüft sind die Änderungen in einzelnen Testläufen, aber diese Version wurde noch nicht am Stück durchgespielt. Nimm bitte einen
   zweiten Spielstand.

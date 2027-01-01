@@ -48,7 +48,7 @@ inglese) elenca le novità di ogni versione.
 | **Libro delle missioni** | Gli indovinelli e il palazzo come due missioni secondarie nel libro delle missioni di Triforge, con i tuoi progressi e il prossimo passo. È un extra di questa mod, la versione GBA non ha nulla di simile. |
 | **Obiettivi** | I 62 obiettivi della versione GBA su RetroAchievements, ricreati nell'elenco di obiettivi di Triforge, con gli stessi titoli e testi. Se vuoi, c'è anche un set bonus con 19 obiettivi difficili. Non è un set ufficiale e non dà punti RetroAchievements. |
 | **Suono** | La voce di Link, gli effetti sonori e la musica del GBA. |
-| **Grafica** | I colori, le icone, i numeri, la disposizione degli indicatori, i nomi dei labirinti e le dimensioni dell'immagine del GBA. |
+| **Grafica** | I colori, le icone, i numeri, la disposizione degli indicatori, i nomi dei labirinti e le dimensioni dell'immagine del GBA. Con 240 x 160, l'immagine resta ferma nella maggior parte degli scontri con i boss, come sul GBA. |
 | **Piccoli dettagli** | L'oggetto alla fonte dei desideri fluttua su e giù, le fate delle fonti appaiono un po' più in basso, una bomba o una freccia sale da Link al Pozzo della Felicità, e la mano e l'avambraccio di Ganon sono disegnati come sul GBA quando impugna il tridente. L'asta può anche passare davanti alla spalla, e questo è un extra di questa mod. |
 | **Inventario** | Il menu degli oggetti del GBA: parentesi verdi, tutte e quattro le ampolle insieme, pala e Ocarina in posti separati, e le quattro spade quando sei nel palazzo. |
 | **Schermata del titolo** | Il sottotitolo dorato con la riga del copyright del GBA, la spada blu, la scritta rossa con il suo sfondo e la riga lampeggiante "Press Start". |
@@ -186,8 +186,8 @@ vengono dal set su RetroAchievements.
 ## Compatibilità
 
 - Richiede **Triforge 1.13.0 o successivo**. Le versioni precedenti non possono caricare la mod (serve l'API di modding 14.42).
-- Provata solo su **Windows**: durante lo sviluppo soprattutto con Triforge 1.11.0, la versione attuale 0.10.3 con 1.13.0. La 0.10.1 è stata
-  provata brevemente anche con 1.14.0.
+- Provata solo su **Windows**: durante lo sviluppo soprattutto con Triforge 1.11.0, la versione attuale 0.10.4 con 1.13.0 e brevemente con
+  1.14.0.
 - Il **multigiocatore** non è stato provato.
 - Non ancora provata su Linux, macOS e Android. Se la provi lì, raccontaci come va nelle [issue](../../issues).
 - Provata soprattutto con la ROM europea. Le ROM americana e giapponese sono state provate solo in parte, mai per tutta l'avventura.
@@ -196,7 +196,7 @@ vengono dal set su RetroAchievements.
 
 ## Bug noti
 
-Questi sono i problemi noti della versione attuale, 0.10.3:
+Questi sono i problemi noti della versione attuale, 0.10.4:
 
 - **Versione di prova iniziale:** le modifiche sono state controllate in prove separate, ma questa versione non è ancora stata giocata
   dall'inizio alla fine. Usa un secondo salvataggio.
