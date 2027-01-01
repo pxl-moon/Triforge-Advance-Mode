@@ -70,6 +70,7 @@ public sealed class GbaContentsMod : Mod
     private SparklingRocks _rocks;
     private Ponds _ponds;
     private GanonArm _arm;
+    private WitchChin _chin;                         // Broadcast Mode liest und stellt _chin.On: nicht umbenennen
     internal Ending Ending;
     private Counters _counters;
     private Maple _maple;
@@ -128,6 +129,7 @@ public sealed class GbaContentsMod : Mod
         _rocks = new SparklingRocks(this, ctx);
         _ponds = new Ponds(ctx, () => _hud.On);
         _arm = new GanonArm(ctx, () => _hud.On);
+        _chin = new WitchChin(ctx, () => _hud.On);
         _maple = new Maple(ctx);
         _bird = new Bird(ctx);
         _spot = new FluteSpot(ctx);
@@ -205,6 +207,7 @@ public sealed class GbaContentsMod : Mod
             _digits.Frame();
             if (!board) _inventory.Frame();
             _maple.Frame();
+            _chin.Frame();
             if (_ready) { _bird.Frame(); _shops.Frame(); _spot.Frame(); _title.Frame(); _texts.Frame(); }
             if (_ready) { Lumberjack.Frame(); _hurricane.Frame(); _quests.Frame(); }
             _feats.Frame();
@@ -338,6 +341,7 @@ public sealed class GbaContentsMod : Mod
             .Add("GbaHits", () => Colors.Hits, v => Colors.Hits = v, false, true)
             .Add("GanonArm", () => _arm.On, v => _arm.On = v, false, true)
             .Add("GanonStaff", () => _arm.Staff, v => _arm.Staff = v, true, false)
+            .Add("WitchChin", () => _chin.On, v => _chin.On = v, true, false)
             .Add("GbaSparks", () => Colors.Sparks, v => Colors.Sparks = v, false, true)
             .Add("BildGba", () => (int)_hud.Size, v => _hud.Size = (Hud.Picture)v, (int)Hud.Picture.Off, (int)Hud.Picture.Original)
             .Add("GbaHud", () => _hud.On, v => _hud.On = v, false, true)
@@ -361,8 +365,8 @@ public sealed class GbaContentsMod : Mod
             }), Say.Two("A Link to the Past & Four Swords aus Europa, den USA oder Japan. Sie wird einmal entpackt und liegt dann fertig im Ordner der Mod, nur auf deinem Gerät.", "A Link to the Past & Four Swords from Europe, the USA or Japan. It is unpacked once and then stays in the mod's folder, on your device only."))
             .Choice(Say.Two("GBA-Fassung", "GBA version"), GbaPack.Known(Roms).Select(k => (k.Sha1, Say.Region(k.Region))).DefaultIfEmpty(("", Say.Two("Keine", "None"))).ToArray(), () => Chosen, Switch, Say.Two("Welche deiner entpackten GBA-ROMs die Mod nimmt. Die Fassungen unterscheiden sich vor allem in Sprache und Texten.", "Which of your unpacked GBA ROMs the mod uses. The versions differ mostly in language and texts."), () => GbaPack.Known(Roms).Count > 1);
         menu.Choice(Say.Two("Voreinstellung", "Preset"), new[] { (Presets.Kind.New, "Only New Content"), (Presets.Kind.Gba, "GBA Mode"), (Presets.Kind.Custom, "Custom") }, () => _presets.Now, _presets.Choose,
-            Say.Two("Only New Content: alles, was es im SNES-Spiel nicht gibt; der Rest bleibt wie dort. Dazu gehören der Palast, der Holzfäller, Tauchen, Maple, der Vogel, zerschlagene Schilder, funkelnde Steine, die Schaufel neben der Flöte, Graben in vier Richtungen, die Bombe oder der Pfeil am Glücksteich, beide neuen Läden, Nebenquests, Erfolge und der goldene Schriftzug im Titelbild. GBA Mode: dazu Bild, Texte und Klang wie auf dem GBA. Custom: deine eigene Auswahl. Sie gilt von selbst, sobald du einen Schalter änderst.",
-                "Only New Content: everything the SNES game doesn't have; the rest stays as it was. This includes the palace, the lumberjack, diving, Maple, the bird, cut signs, sparkling rocks, the shovel next to the flute, digging in four directions, the bomb or arrow at the Pond of Happiness, both new shops, side quests, achievements and the golden subtitle on the title screen. GBA Mode: also picture, texts and sound as on the GBA. Custom: your own choice. It applies by itself as soon as you change a switch."));
+            Say.Two("Only New Content: alles, was es im SNES-Spiel nicht gibt; der Rest bleibt wie dort. Dazu gehören der Palast, der Holzfäller, Tauchen, Maple, der Vogel, zerschlagene Schilder, funkelnde Steine, die Schaufel neben der Flöte, Graben in vier Richtungen, die Bombe oder der Pfeil am Glücksteich, beide neuen Läden, Nebenquests, Erfolge, der goldene Schriftzug im Titelbild und der Hexenkinn-Fix. GBA Mode: dazu Bild, Texte und Klang wie auf dem GBA. Custom: deine eigene Auswahl. Sie gilt von selbst, sobald du einen Schalter änderst.",
+                "Only New Content: everything the SNES game doesn't have; the rest stays as it was. This includes the palace, the lumberjack, diving, Maple, the bird, cut signs, sparkling rocks, the shovel next to the flute, digging in four directions, the bomb or arrow at the Pond of Happiness, both new shops, side quests, achievements, the golden subtitle on the title screen and the witch's chin fix. GBA Mode: also picture, texts and sound as on the GBA. Custom: your own choice. It applies by itself as soon as you change a switch."));
         Group(menu, "Palast der vier Schwerter", "Palace of the Four Sword", Say.Two("Der Palast in der Schattenwelt mit seinen Gegnern und Bossen.", "The palace in the Dark World with its enemies and bosses."), m => m
             .Toggle(Say.Two("   Zugang zum Palast", "   Access to the palace"), () => Open, v => _ctx.Settings.Set("PalaceOpen", v), Say.Two("An: Die Öffnung in der Pyramide führt in den Palast. Der Türsteher lässt Link erst weiter, wenn Ganon besiegt ist und die zehn Rätsel des Holzfällers gelöst sind. Aus: Die Öffnung ist da, führt aber nirgendwohin.", "On: the opening in the pyramid leads into the palace. The doorkeeper only lets Link pass once Ganon is beaten and the lumberjack's ten riddles are solved. Off: the opening is there but leads nowhere."))
             .Toggle(Say.Two("   Gegner im Palast", "   Enemies in the palace"), () => _ctx.Settings.Get("PalaceEnemies", true), PutEnemies, Say.Two("Die Gegner stehen, wo sie in deiner ROM stehen, dazu der Raubschleim des GBA. Gilt ab dem nächsten Betreten eines Raums.", "The enemies stand where your ROM puts them, including the GBA's Like Like. Takes effect the next time you enter a room."), () => _ready)
@@ -404,7 +408,8 @@ public sealed class GbaContentsMod : Mod
             .Toggle(Say.Two("   Feen am Wasser stehen tiefer", "   Pond fairies appear lower"), () => _ponds.Lowers, v => _ponds.Lowers = v, Say.Two("Die Fee am Wunschbrunnen, am Glücksteich und in der Pyramide erscheint wie auf dem GBA 10 Punkte tiefer als im SNES-Spiel.", "The fairy at the wishing well, at the Pond of Happiness and in the pyramid appears 10 pixels lower than in the SNES game, as on the GBA."), () => _ready)
             .Toggle(Say.Two("   Glücksteich: Bombe oder Pfeil", "   Pond of Happiness: bomb or arrow"), () => _ponds.Gives, v => _ponds.Gives = v, Say.Two("Lässt die Fee am Glücksteich Link mehr Bomben oder Pfeile tragen, steigt nach dem Gespräch wie auf dem GBA eine Bombe oder ein Pfeil aus ihm auf, mit der Melodie dazu.", "When the fairy at the Pond of Happiness lets Link carry more bombs or arrows, a bomb or an arrow rises from him after the talk, as on the GBA, with the item fanfare."), () => _ready && Ponds.CanGive)
             .Toggle(Say.Two("   Ganons Arm am Dreizack", "   Ganon's trident arm"), () => _arm.On, v => _arm.On = v, Say.Two("Hält Ganon seinen Dreizack, sind Hand und Unterarm wie auf dem GBA gezeichnet. Seine Schatten behalten auch auf dem GBA den alten Arm.", "When Ganon holds his trident, his hand and forearm are drawn as on the GBA. His phantoms keep the old arm, on the GBA too."), () => _ready && GanonArm.Works)
-            .Toggle(Say.Two("      Stab-Fix", "      Fixed staff"), () => _arm.On && _arm.Staff, v => _arm.Staff = v, Say.Two("Auf dem GBA verschwindet der Stab in dieser Haltung schon hinter Ganons Schulter. An: Er läuft davor durch bis in die Faust. Nur zusammen mit Ganons Arm vom GBA.", "On the GBA, the staff already disappears behind Ganon's shoulder in this pose. On: it passes in front of it, down to his fist. Only together with the GBA's trident arm."), () => _ready && GanonArm.Works && _arm.On));
+            .Toggle(Say.Two("      Stab-Fix", "      Fixed staff"), () => _arm.On && _arm.Staff, v => _arm.Staff = v, Say.Two("Auf dem GBA verschwindet der Stab in dieser Haltung schon hinter Ganons Schulter. An: Er läuft davor durch bis in die Faust. Nur zusammen mit Ganons Arm vom GBA.", "On the GBA, the staff already disappears behind Ganon's shoulder in this pose. On: it passes in front of it, down to his fist. Only together with the GBA's trident arm."), () => _ready && GanonArm.Works && _arm.On)
+            .Toggle(Say.Two("   Hexenkinn-Fix", "   Witch's chin fix"), () => _chin.On, v => _chin.On = v, Say.Two("An: Zwei weiße Punkte unter dem Gesicht der Hexe sind braun, also ihr Kinn. Aus: weiß wie im SNES- und im GBA-Spiel. Gilt, sobald du das Gebiet neu betrittst. Der Schalter gilt auch in Broadcast Mode.", "On: two white dots below the witch's face are brown, as her chin. Off: white, as in the SNES and GBA games. Applies when you next enter the area. The switch also applies in Broadcast Mode.")));
         Group(menu, "Titelbild", "Title screen", Say.Two("Schrift, Schwert und Startzeile des Titelbilds vom GBA. Zu sehen, sobald das Titelbild das nächste Mal kommt.", "The GBA's lettering, sword and start line for the title screen. Shown the next time the title appears."), m => m
             .Toggle(Say.Two("   Goldener Schriftzug", "   Golden subtitle"), () => _title.Gold, v => _title.Gold = v, Say.Two("„A Link to the Past“ steht wie auf dem GBA in Gold auf dem Titelbild. Dazu kommt unten die Jahreszeile des GBA. So siehst du gleich beim Start, dass die Mod läuft.", "\"A Link to the Past\" is golden on the title screen, as on the GBA, with the GBA's copyright line below. It also shows you right at the start that the mod is running."), () => _ready)
             .Toggle(Say.Two("   Schwert vom GBA", "   GBA sword"), () => _title.Blade, v => _title.Blade = v, Say.Two("Das blaue Schwert des GBA-Titelbilds.", "The blue sword of the GBA title screen."), () => _ready)

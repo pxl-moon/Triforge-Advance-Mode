@@ -49,7 +49,7 @@ inglese) elenca le novità di ogni versione.
 | **Obiettivi** | I 62 obiettivi della versione GBA su RetroAchievements, ricreati nell'elenco di obiettivi di Triforge, con gli stessi titoli e testi. Se vuoi, c'è anche un set bonus con 19 obiettivi difficili. Non è un set ufficiale e non dà punti RetroAchievements. |
 | **Suono** | La voce di Link, gli effetti sonori e la musica del GBA. |
 | **Grafica** | I colori, le icone, i numeri, la disposizione degli indicatori, i nomi dei labirinti e le dimensioni dell'immagine del GBA. Con 240 x 160, l'immagine resta ferma nella maggior parte degli scontri con i boss, come sul GBA. |
-| **Piccoli dettagli** | L'oggetto alla fonte dei desideri fluttua su e giù, le fate delle fonti appaiono un po' più in basso, una bomba o una freccia sale da Link al Pozzo della Felicità, e la mano e l'avambraccio di Ganon sono disegnati come sul GBA quando impugna il tridente. L'asta può anche passare davanti alla spalla, e questo è un extra di questa mod. |
+| **Piccoli dettagli** | L'oggetto alla fonte dei desideri fluttua su e giù, le fate delle fonti appaiono un po' più in basso, una bomba o una freccia sale da Link al Pozzo della Felicità, e la mano e l'avambraccio di Ganon sono disegnati come sul GBA quando impugna il tridente. L'asta può anche passare davanti alla spalla, e questo è un extra di questa mod. Un altro extra: i due puntini bianchi sotto il viso della strega sono marroni, come il suo mento. |
 | **Inventario** | Il menu degli oggetti del GBA: parentesi verdi, tutte e quattro le ampolle insieme, pala e Ocarina in posti separati, e le quattro spade quando sei nel palazzo. |
 | **Schermata del titolo** | Il sottotitolo dorato con la riga del copyright del GBA, la spada blu, la scritta rossa con il suo sfondo e la riga lampeggiante "Press Start". |
 | **Testi** | I testi del GBA per tutto il gioco, in italiano, inglese, francese, tedesco o spagnolo. |
@@ -60,9 +60,9 @@ inglese) elenca le novità di ogni versione.
 
 - **Only New Content** (predefinita): il palazzo, gli indovinelli del boscaiolo, il libro delle missioni, i due negozi, i Like Like accanto
   alla Piramide, la pala con i suoi ritrovamenti, le pietre luccicanti, la bomba o la freccia al Pozzo della Felicità, le immersioni, il
-  nono punto di atterraggio, gli obiettivi, Maple, l'uccello, i cartelli da tagliare e il sottotitolo dorato nella schermata del titolo, con
-  il nome e la versione della mod nell'angolo. In widescreen anche la finestra di testo si sposta al centro. Tutto il resto rimane come nel
-  gioco per Super Nintendo.
+  nono punto di atterraggio, gli obiettivi, Maple, l'uccello, i cartelli da tagliare, il mento corretto della strega e il sottotitolo dorato
+  nella schermata del titolo, con il nome e la versione della mod nell'angolo. In widescreen anche la finestra di testo si sposta al centro.
+  Tutto il resto rimane come nel gioco per Super Nintendo.
 - **GBA Mode**: in più, la schermata del titolo, i testi, i nomi, i colori, la grafica, i piccoli dettagli, l'inventario, gli indicatori, le
   dimensioni dell'immagine e i suoni del GBA.
 - **Custom**: la tua combinazione personale. Il menu passa da solo a questa voce non appena cambi un interruttore.
@@ -151,6 +151,7 @@ inglese, e gli interruttori sono raggruppati allo stesso modo:
 | | Bomba o freccia al Pozzo della Felicità | Sì | Sì |
 | | Oggetto fluttuante alla fonte dei desideri, fate delle fonti più in basso, braccio di Ganon con il tridente | No | Sì |
 | | Asta corretta di Ganon, solo insieme al braccio con il tridente | Sì, non appena il braccio è attivo | No |
+| | Mento corretto della strega | Sì | No |
 | **Title screen** | Sottotitolo dorato con la riga del copyright del GBA, nome e versione della mod in basso a sinistra | Sì | Sì |
 | | Spada del GBA, riga "Press Start", scritta rossa e sfondo | No | Sì |
 | **Texts** | Finestra di testo al centro, in widescreen e nell'immagine alta | Sì | Sì |
@@ -186,8 +187,8 @@ vengono dal set su RetroAchievements.
 ## Compatibilità
 
 - Richiede **Triforge 1.13.0 o successivo**. Le versioni precedenti non possono caricare la mod (serve l'API di modding 14.42).
-- Provata solo su **Windows**: durante lo sviluppo soprattutto con Triforge 1.11.0, la versione attuale 0.10.4 con 1.13.0 e brevemente con
-  1.14.0.
+- Provata solo su **Windows**: durante lo sviluppo soprattutto con Triforge 1.11.0, la versione attuale 0.10.5 con 1.13.0. La 0.10.4 è stata
+  provata brevemente anche con 1.14.0.
 - Il **multigiocatore** non è stato provato.
 - Non ancora provata su Linux, macOS e Android. Se la provi lì, raccontaci come va nelle [issue](../../issues).
 - Provata soprattutto con la ROM europea. Le ROM americana e giapponese sono state provate solo in parte, mai per tutta l'avventura.
@@ -196,7 +197,7 @@ vengono dal set su RetroAchievements.
 
 ## Bug noti
 
-Questi sono i problemi noti della versione attuale, 0.10.4:
+Questi sono i problemi noti della versione attuale, 0.10.5:
 
 - **Versione di prova iniziale:** le modifiche sono state controllate in prove separate, ma questa versione non è ancora stata giocata
   dall'inizio alla fine. Usa un secondo salvataggio.

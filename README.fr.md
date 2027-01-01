@@ -50,7 +50,7 @@ anglais) indique les nouveautés de chaque version.
 | **Succès** | Les 62 succès de la version GBA sur RetroAchievements, recréés dans la propre liste de succès de Triforge, avec les mêmes titres et les mêmes textes. Si vous le souhaitez, il existe aussi une série bonus de 19 succès difficiles. Ce n'est pas une série officielle, et elle ne rapporte aucun point RetroAchievements. |
 | **Son** | La voix de Link, les effets sonores et la musique de la GBA. |
 | **Graphismes** | Les couleurs, les icônes, les chiffres, la disposition de l'affichage, les noms des donjons et la taille d'image de la GBA. En 240 x 160, l'image reste fixe pendant la plupart des combats de boss, comme sur GBA. |
-| **Petits détails** | L'objet de la fontaine aux vœux flotte de haut en bas, les fées des fontaines apparaissent un peu plus bas, une bombe ou une flèche s'élève de Link à l'Etang du Bonheur, et la main et l'avant-bras de Ganon sont dessinés comme sur GBA quand il tient son trident. Le manche peut aussi passer devant son épaule, ce qui est un ajout de ce mod. |
+| **Petits détails** | L'objet de la fontaine aux vœux flotte de haut en bas, les fées des fontaines apparaissent un peu plus bas, une bombe ou une flèche s'élève de Link à l'Etang du Bonheur, et la main et l'avant-bras de Ganon sont dessinés comme sur GBA quand il tient son trident. Le manche peut aussi passer devant son épaule, ce qui est un ajout de ce mod. Autre ajout : les deux points blancs sous le visage de la sorcière sont bruns, comme son menton. |
 | **Inventaire** | Le menu d'objets de la GBA : crochets verts, les quatre flacons à la fois, la pelle et la Flûte à des places séparées, et les quatre épées quand vous êtes dans le palais. |
 | **Écran titre** | Le sous-titre doré avec la ligne de copyright de la GBA, l'épée bleue, le lettrage rouge avec son arrière-plan et la ligne clignotante « Press Start ». |
 | **Textes** | Les textes de la GBA pour tout le jeu, en français, anglais, allemand, espagnol ou italien. |
@@ -61,9 +61,9 @@ anglais) indique les nouveautés de chaque version.
 
 - **Only New Content** (par défaut) : le palais, les énigmes du bûcheron, le carnet de quêtes, les deux boutiques, les Like Like à côté de
   la Pyramide, la pelle avec ses trouvailles, les pierres scintillantes, la bombe ou la flèche à l'Etang du Bonheur, la plongée, le neuvième
-  point d'atterrissage, les succès, Maple, l'oiseau, les panneaux à trancher et le sous-titre doré de l'écran titre, avec le nom et la
-  version du mod dans le coin. En écran large, la zone de texte se place aussi au milieu. Tout le reste est comme dans le jeu Super
-  Nintendo.
+  point d'atterrissage, les succès, Maple, l'oiseau, les panneaux à trancher, la correction du menton de la sorcière et le sous-titre doré
+  de l'écran titre, avec le nom et la version du mod dans le coin. En écran large, la zone de texte se place aussi au milieu. Tout le reste
+  est comme dans le jeu Super Nintendo.
 - **GBA Mode** : en plus, l'écran titre, les textes, les noms, les couleurs, les graphismes, les petits détails, l'inventaire, l'affichage, la
   taille d'image et le son de la GBA.
 - **Custom** : votre propre mélange. Le menu passe de lui-même sur ce choix dès que vous changez un interrupteur.
@@ -153,6 +153,7 @@ dans le menu anglais, et les interrupteurs sont groupés de la même façon :
 | | Bombe ou flèche à l'Etang du Bonheur | Activé | Activé |
 | | Objet flottant à la fontaine aux vœux, fées des fontaines plus basses, bras de Ganon tenant le trident | Désactivé | Activé |
 | | Manche corrigé pour Ganon, uniquement avec son bras tenant le trident | Activé dès que le bras est activé | Désactivé |
+| | Correction du menton de la sorcière | Activé | Désactivé |
 | **Title screen** | Sous-titre doré avec la ligne de copyright de la GBA, nom et version du mod en bas à gauche | Activé | Activé |
 | | Épée de la GBA, ligne « Press Start », lettrage rouge et arrière-plan | Désactivé | Activé |
 | **Texts** | Zone de texte au milieu, en écran large et dans l'image haute | Activé | Activé |
@@ -188,8 +189,8 @@ du jeu : ils proviennent de la série sur RetroAchievements.
 ## Compatibilité
 
 - Nécessite **Triforge 1.13.0 ou plus récent**. Les versions plus anciennes ne peuvent pas charger le mod (il lui faut l'API de modding 14.42).
-- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.10.4 avec 1.13.0 et
-  brièvement avec 1.14.0.
+- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.10.5 avec 1.13.0. La
+  0.10.4 a aussi tourné brièvement avec 1.14.0.
 - Le **multijoueur** n'a pas été testé.
 - Pas encore testé sous Linux, macOS et Android. Si vous l'essayez sur ces systèmes, dites-nous dans les [issues](../../issues) comment cela se
   passe.
@@ -199,7 +200,7 @@ du jeu : ils proviennent de la série sur RetroAchievements.
 
 ## Bugs connus
 
-Voici les problèmes connus de la version actuelle, 0.10.4 :
+Voici les problèmes connus de la version actuelle, 0.10.5 :
 
 - **Version de test précoce :** les changements ont été vérifiés lors de tests séparés, mais cette version n'a pas encore été jouée d'une traite.
   Utilisez une deuxième sauvegarde.

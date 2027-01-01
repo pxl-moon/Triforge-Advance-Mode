@@ -49,7 +49,7 @@ was in jeder Version neu ist.
 | **Erfolge** | Die 62 Erfolge der GBA-Fassung auf RetroAchievements, nachgebaut in Triforges eigener Erfolgsliste, mit denselben Titeln und Texten. Auf Wunsch gibt es dazu einen Bonus-Satz mit 19 schweren. Das ist kein offizieller Satz, und es gibt keine Punkte bei RetroAchievements. |
 | **Klang** | Links Stimme, die Geräusche und die Musik des GBA. |
 | **Grafik** | Farben, Symbole, Zahlen, Anordnung der Anzeige, Dungeon-Namen und Bildgröße des GBA. Bei 240 x 160 steht das Bild in den meisten Bosskämpfen still, wie auf dem GBA. |
-| **Kleinigkeiten** | Am Wunschbrunnen schwebt der Gegenstand auf und ab, die Feen am Wasser erscheinen etwas tiefer, am Glücksteich steigt eine Bombe oder ein Pfeil aus Link auf, und hält Ganon seinen Dreizack, sind Hand und Unterarm wie auf dem GBA gezeichnet. Auf Wunsch läuft der Stab dabei vor seiner Schulter durch, das ist eine Zugabe dieser Mod. |
+| **Kleinigkeiten** | Am Wunschbrunnen schwebt der Gegenstand auf und ab, die Feen am Wasser erscheinen etwas tiefer, am Glücksteich steigt eine Bombe oder ein Pfeil aus Link auf, und hält Ganon seinen Dreizack, sind Hand und Unterarm wie auf dem GBA gezeichnet. Auf Wunsch läuft der Stab dabei vor seiner Schulter durch, das ist eine Zugabe dieser Mod. Ebenfalls eine Zugabe: Die zwei weißen Punkte unter dem Gesicht der Hexe sind braun, also ihr Kinn. |
 | **Inventar** | Das Gegenstandsmenü des GBA: grüne Klammern, alle vier Flaschen auf einmal, Schaufel und Flöte auf eigenen Plätzen und im Palast die vier Schwerter. |
 | **Titelbild** | Der goldene Schriftzug mit der Jahreszeile des GBA, das blaue Schwert, die rote Schrift mit ihrem Hintergrund und die blinkende Zeile „Drücke Start“. |
 | **Texte** | Die Texte des GBA für das ganze Spiel, auf Deutsch, Englisch, Französisch, Spanisch oder Italienisch. |
@@ -60,8 +60,8 @@ was in jeder Version neu ist.
 
 - **Only New Content** (ab Werk): der Palast, die Rätsel des Holzfällers, das Quest-Buch, die zwei Läden, die Raubschleime neben der
   Pyramide, die Schaufel mit ihren Funden, die funkelnden Steine, die Bombe oder der Pfeil am Glücksteich, Tauchen, der neunte Landeplatz,
-  die Erfolge, Maple, der Vogel, Schilder zerschlagen und der goldene Schriftzug im Titelbild, mit Name und Version der Mod in der Ecke. Im
-  Breitbild rückt außerdem das Textfeld in die Mitte. Alles andere bleibt wie im Super-Nintendo-Spiel.
+  die Erfolge, Maple, der Vogel, Schilder zerschlagen, der Hexenkinn-Fix und der goldene Schriftzug im Titelbild, mit Name und Version der
+  Mod in der Ecke. Im Breitbild rückt außerdem das Textfeld in die Mitte. Alles andere bleibt wie im Super-Nintendo-Spiel.
 - **GBA Mode**: dazu Titelbild, Texte, Namen, Farben, Grafik, Kleinigkeiten, Inventar, Anzeige, Bildgröße und Klang des GBA.
 - **Custom**: deine eigene Mischung. Das Menü wechselt von selbst dorthin, sobald du einen Schalter änderst.
 
@@ -148,6 +148,7 @@ Das Menü der Mod ist deutsch, wenn dein Spiel deutsch ist, sonst englisch. Die 
 | | Bombe oder Pfeil am Glücksteich | An | An |
 | | Schwebender Gegenstand am Wunschbrunnen, tiefer stehende Feen am Wasser, Ganons Arm am Dreizack | Aus | An |
 | | Stab-Fix bei Ganon, nur zusammen mit seinem Arm am Dreizack | An, sobald der Arm an ist | Aus |
+| | Hexenkinn-Fix | An | Aus |
 | **Titelbild** | Goldener Schriftzug mit der Jahreszeile des GBA, Name und Version der Mod unten links | An | An |
 | | Schwert vom GBA, „Drücke Start“, rote Schrift und Hintergrund | Aus | An |
 | **Texte** | Textfeld in der Mitte, im Breitbild und im hohen Bild | An | An |
@@ -183,8 +184,8 @@ vom Satz auf RetroAchievements.
 ## Verträglichkeit
 
 - Braucht **Triforge 1.13.0 oder neuer**. Ältere Fassungen können die Mod nicht laden (sie braucht die Mod-Schnittstelle 14.42).
-- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.10.4 mit 1.13.0 und kurz mit
-  1.14.0.
+- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.10.5 mit 1.13.0. Die 0.10.4
+  lief kurz auch mit 1.14.0.
 - Der **Multiplayer** ist ungetestet.
 - Unter Linux, macOS und Android noch nicht getestet. Wenn du sie dort ausprobierst, schreib bitte bei den [Issues](../../issues), wie es
   läuft.
@@ -194,7 +195,7 @@ vom Satz auf RetroAchievements.
 
 ## Bekannte Fehler
 
-Das sind die bekannten Probleme der aktuellen Version 0.10.4:
+Das sind die bekannten Probleme der aktuellen Version 0.10.5:
 
 - **Früher Test:** Geprüft sind die Änderungen in einzelnen Testläufen, aber diese Version wurde noch nicht am Stück durchgespielt. Nimm bitte einen
   zweiten Spielstand.

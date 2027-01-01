@@ -46,7 +46,7 @@ This is an **early test version**. Please back up your save before you use it. T
 | **Achievements** | The 62 achievements of the GBA version on RetroAchievements, rebuilt in Triforge's own achievement list, with the same titles and texts. If you like, there is a bonus set with 19 hard ones. This is not an official set, and there are no RetroAchievements points. |
 | **Sound** | Link's voice, the GBA sound effects and the GBA music. |
 | **Graphics** | The GBA's colors, icons, numbers, HUD layout, dungeon names and screen size. At 240 x 160, the picture stands still in most boss fights, as on the GBA. |
-| **Small details** | The item at the wishing well floats up and down, the pond fairies appear a little lower, a bomb or an arrow rises from Link at the Pond of Happiness, and Ganon's hand and forearm are drawn as on the GBA when he holds his trident. His staff can also pass in front of his shoulder, which is an extra of this mod. |
+| **Small details** | The item at the wishing well floats up and down, the pond fairies appear a little lower, a bomb or an arrow rises from Link at the Pond of Happiness, and Ganon's hand and forearm are drawn as on the GBA when he holds his trident. His staff can also pass in front of his shoulder, which is an extra of this mod. Another extra: the two white dots below the witch's face are brown, as her chin. |
 | **Inventory** | The GBA's item menu: green brackets, all four bottles at once, shovel and flute in separate places, and the four swords when you are in the palace. |
 | **Title screen** | The golden subtitle with the GBA's copyright line, the blue sword, the red lettering with its background, and the blinking "Press Start" line. |
 | **Texts** | The GBA's texts for the whole game, in English, French, German, Spanish or Italian. |
@@ -57,8 +57,8 @@ This is an **early test version**. Please back up your save before you use it. T
 
 - **Only New Content** (default): the palace, the lumberjack's riddles, the quest book, the two shops, the Like Likes beside the pyramid,
   the shovel with its finds, the sparkling rocks, the bomb or arrow at the Pond of Happiness, diving, the ninth landing place, the
-  achievements, Maple, the bird, cutting signs, and the golden subtitle on the title screen, with the mod's name and version in the corner.
-  In widescreen, the text box also moves to the middle. Everything else stays as in the Super Nintendo game.
+  achievements, Maple, the bird, cutting signs, the witch's chin fix, and the golden subtitle on the title screen, with the mod's name and
+  version in the corner. In widescreen, the text box also moves to the middle. Everything else stays as in the Super Nintendo game.
 - **GBA Mode**: also the title screen, texts, names, colors, graphics, small details, inventory, HUD, screen size and sound of the GBA.
 - **Custom**: your own mix. The menu switches to it by itself as soon as you change a switch.
 
@@ -143,6 +143,7 @@ The mod's menu is in English, or in German if your game is in German. All switch
 | | Bomb or arrow at the Pond of Happiness | On | On |
 | | Floating item at the wishing well, lower pond fairies, Ganon's trident arm | Off | On |
 | | Fixed staff for Ganon, only together with his trident arm | On as soon as the arm is on | Off |
+| | Witch's chin fix | On | Off |
 | **Title screen** | Golden subtitle with the GBA's copyright line, the mod's name and version in the lower left corner | On | On |
 | | GBA sword, "Press Start" line, red lettering and background | Off | On |
 | **Texts** | Text box in the middle, in widescreen and in the tall picture | On | On |
@@ -178,8 +179,8 @@ come from the set on RetroAchievements.
 ## Compatibility
 
 - Needs **Triforge 1.13.0 or newer**. Older versions cannot load the mod (it needs modding API 14.42).
-- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.10.4 with 1.13.0 and briefly with
-  1.14.0.
+- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.10.5 with 1.13.0. 0.10.4 also ran
+  briefly with 1.14.0.
 - **Multiplayer** is untested.
 - Not tested yet on Linux, macOS and Android. If you try it there, please tell us how it goes in the [issues](../../issues).
 - Mostly tested with the European ROM. The US and Japanese ROMs have only been tested in parts, never through the whole quest.
@@ -188,7 +189,7 @@ come from the set on RetroAchievements.
 
 ## Known bugs
 
-These are the known problems of the current version, 0.10.4:
+These are the known problems of the current version, 0.10.5:
 
 - **Early test version:** the changes were checked in separate test runs, but this version has not been played through in one go yet. Please use
   a second save file.

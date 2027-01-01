@@ -9,5 +9,5 @@
     "sound",
     "achievements"
   ],
-  "changes": "With the picture format \"Original 240x160\", the picture now stands still during most boss fights, as on the GBA. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords."
+  "changes": "Witch's chin fix: the two white dots below the witch's face are now brown, as her chin. It has its own switch. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords."
 }

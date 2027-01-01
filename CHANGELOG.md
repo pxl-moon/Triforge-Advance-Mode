@@ -2,6 +2,18 @@
 
 What changed in each version of Advance Mode, newest first.
 
+## 0.10.5
+
+A small update to 0.10.4. This is still an early test version.
+
+**New**
+
+- **Witch's chin fix:** The two white dots below the witch's face are now brown, as her chin. In the SNES and GBA games they are white. The
+  switch is under "Colors and graphics". It is on in "Only New Content" and off in GBA Mode. With the upcoming Broadcast Mode installed, it
+  applies to both mods, whichever menu you change it in.
+
+So far only checked in separate test runs, with Triforge 1.13.0 and the European ROM.
+
 ## 0.10.4
 
 A small update to 0.10.3, no new switches. This is still an early test version.
