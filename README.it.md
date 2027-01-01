@@ -10,10 +10,6 @@
 
 ---
 
-> [!NOTE]
-> **Questa pagina è stata tradotta con l'IA** e non è stata riletta da una persona di madrelingua italiana. In caso di dubbio vale la
-> [versione inglese](README.md). Se trovi un errore, segnalalo nelle [issue](../../issues).
-
 > [!CAUTION]
 > ## Creato da un fan. Nessun legame con Nintendo. Nessun contenuto protetto.
 > **Questa mod è realizzata gratuitamente da un fan.** Non è creata, approvata, sponsorizzata o sostenuta da Nintendo, né ha alcun legame con
@@ -230,8 +226,7 @@ Questi sono i problemi noti della versione attuale, 0.10.0:
 
 ## Segnalare un problema
 
-Apri una [issue](../../issues) e indica la tua versione di Triforge, il tuo sistema operativo, la tua versione GBA, che cosa è successo e dove. Per
-noi è più facile se scrivi in inglese o in tedesco. **Non** allegare una ROM, nulla della cartella `roms` né un salvataggio di stato.
+Apri una [issue](../../issues) e indica la tua versione di Triforge, il tuo sistema operativo, la tua versione GBA, che cosa è successo e dove. Se puoi, scrivi in inglese. **Non** allegare una ROM, nulla della cartella `roms` né un salvataggio di stato.
 
 ## Ringraziamenti
 
@@ -255,3 +250,9 @@ quei dati e non chiedere una ROM. Le richieste, i link e i file vengono eliminat
 Se detieni i diritti su qualcosa e pensi che non dovrebbe trovarsi qui, apri una [issue](../../issues).
 
 Il codice proprio della mod è pubblicato con la [licenza MIT](LICENSE). `Shaders/Triforge.fxh` proviene da Triforge (MIT, Lejiww).
+
+---
+
+> [!NOTE]
+> **Questa pagina è stata tradotta con l'IA** e non è stata riletta da una persona di madrelingua italiana. In caso di dubbio vale la
+> [versione inglese](README.md). Se trovi un errore, segnalalo nelle [issue](../../issues).
