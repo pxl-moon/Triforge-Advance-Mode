@@ -47,6 +47,7 @@ public sealed class GbaContentsMod : Mod
     internal GbaPack Pack => _rom;
     internal Doorkeeper Keeper;
     private Hud _hud;
+    private GbaCamera _camera;
     private Inventory _inventory;
     private GbaInventory _board;
     private RetroSet _feats;
@@ -55,7 +56,7 @@ public sealed class GbaContentsMod : Mod
     private Icons _icons;
     private Outside _outside;
     private LikeLike _likeLike;
-    private readonly Mosaic _mosaic = new();
+    private Mosaic _mosaic;
     internal FourLinks Links;
     internal Puzzles Puzzles;
     internal Arrival Arrival;
@@ -90,7 +91,7 @@ public sealed class GbaContentsMod : Mod
     private Nameplate _plate;
     private Textbox _text;
     private FloorSign _sign;
-    private readonly LampCone _cone = new();
+    private LampCone _cone;
     private bool _lit;                               // Triforges Lichteffekt, wie er beim Bau der dunklen Raeume war
     internal Nameplate Plate => _plate;
     internal static string Language => Game.Launch.Has("GBA_SPRACHE") ? Game.Launch.Get("GBA_SPRACHE") : Game.Edition.Language switch { "us" => "en", "fr-c" => "fr", var own => own };       // so nennt Triforge das Englisch der USA und das Franzoesisch Kanadas.       // Testschalter: Texte der ROM in einer anderen Sprache
@@ -105,12 +106,14 @@ public sealed class GbaContentsMod : Mod
         Latch();
         Keeper = new Doorkeeper(ctx, _plate = new Nameplate(ctx));
         _plate.InPalace = () => Here != null;
-        _text = new Textbox(ctx);
+        _camera = new GbaCamera(ctx) { Original = n => _shops?.IsEntrance(n) == true ? 0x88 : Here != null ? 0x85 : n < GbaCamera.Added ? n : -1 };
+        _text = new Textbox(ctx, _camera);
         _sign = new FloorSign();
-        _hud = new Hud(ctx);
+        _hud = new Hud(ctx, _camera);
         _outside = new Outside(ctx);
         _likeLike = ctx.RegisterSprite(new LikeLike(ctx));
-        _mosaic.Seen = ctx.Log;
+        _cone = new LampCone(_camera);
+        _mosaic = new Mosaic(_camera) { Seen = ctx.Log };
         Links = ctx.RegisterSprite(new FourLinks(this, ctx));
         _digits = new Digits(ctx);
         Puzzles = new Puzzles(this, ctx);
@@ -172,6 +175,7 @@ public sealed class GbaContentsMod : Mod
             if (Here == null && Game.World.IsPlaying) _inside = false;
             if ((Game.Launch.Has("GBA_TEST") || Game.Launch.Has("GBA_TOUR")) && _heard != Game.Sound.LastMusic) _ctx.Log($"MUSIK {(int)(_heard = Game.Sound.LastMusic):X2} in {Here?.Part.Name ?? "draussen"}");
             foreach (var late in _late.Where(l => l != Here).ToArray()) { _late.Remove(late); Build(late, _rom); }
+            _camera.Frame();
             _hud.Frame();
             if (Game.Launch.Has("GBA_ORTE") && e.Frame % 300 == 0) _ctx.Log("ORTE " + Hud.Places());
             _plate.Frame();
@@ -601,6 +605,7 @@ public sealed class GbaContentsMod : Mod
             _likeLike.Lost.Set(rom);
             Links.Set(rom);
             _rom = rom;
+            _camera.Set(rom);
             _cone.Set(rom.LampCones());
             _sign.Set(rom.FloorLetters());
             _lit = LampCone.ByGame;

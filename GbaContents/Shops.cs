@@ -35,6 +35,8 @@ internal sealed class Shops
     private readonly string[] _words = new string[4];                // was nur der neue Laden sagt: ROM 1A1 bis 1A4
     private GbaPack _rom;
     private EntranceId? _entrance;
+    /// <summary>Der neue Eingang dieses Hauses; in der ROM hat es die Nummer 88.</summary>
+    internal bool IsEntrance(int n) => _entrance is { } e && (int)e == n;
     private ModImage _shields, _mirror;
     private int[,] _house;
     private bool _stands, _seen;

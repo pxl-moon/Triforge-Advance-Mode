@@ -9,5 +9,5 @@
     "sound",
     "achievements"
   ],
-  "changes": "New: sparkling rocks that give rupees, and in GBA Mode the floating item at the wishing well, the bomb or arrow at the Pond of Happiness, and Ganon's arm, with an extra fix for his staff. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords.\n\nDeutsch: Neu: funkelnde Steine, aus denen Rubine springen, und im GBA Mode der schwebende Gegenstand am Wunschbrunnen, die Bombe oder der Pfeil am Glücksteich und Ganons Arm, dazu ein eigener Fix für seinen Stab. Es bleibt ein früher Test. Du brauchst deine eigene GBA-ROM von A Link to the Past & Four Swords."
+  "changes": "Fixes for 0.10.0: with the picture format \"Original 240x160\", the picture and the text box now sit where they do on the GBA, and the fixed staff no longer cuts into Ganon's hand. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords."
 }

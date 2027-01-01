@@ -17,7 +17,7 @@ internal sealed class GanonArm(ModContext ctx, Func<bool> byHud)
     private bool _changed;
 
     public bool On { get => Game.Launch.Has("GBA_ARM") || ctx.Settings.Get("GanonArm", byHud()); set => ctx.Settings.Set("GanonArm", value); }       // Testschalter
-    public bool Staff { get => Game.Launch.Has("GBA_STAB") || ctx.Settings.Get("GanonStaff", !byHud()); set => ctx.Settings.Set("GanonStaff", value); }       // Testschalter
+    public bool Staff { get => Game.Launch.Has("GBA_STAB") ? Game.Launch.Get("GBA_STAB") != "0" : ctx.Settings.Get("GanonStaff", !byHud()); set => ctx.Settings.Set("GanonStaff", value); }       // Testschalter
     public static bool Works => s_hold is { Length: 2 } && s_body is { Length: > Forearm };
 
     public void Frame()
@@ -31,12 +31,21 @@ internal sealed class GanonArm(ModContext ctx, Func<bool> byHud)
         s_body.SetValue(Convert.ChangeType(to[2], s_body.GetType().GetElementType()), Forearm);
     }
 
-    private const int Ganon = 0xD6, Holds = 9, Hand = 10, Shaft = 0x64, Prongs = 0x44;
+    private const int Ganon = 0xD6, Holds = 9, Hand = 10, Shaft = 0x64, Prongs = 0x44, Spare = 0x75;
 
     // Ueber einem anderen Stueck liegt, was in der Bilderliste weiter vorn steht. Das Spiel legt die zwei Stuecke der Hand in dieser Haltung immer auf die festen Plaetze
     // 10 und 11, der Dreizack (vier Stuecke Stab, dann die Zinken) kommt danach. Dieselben sieben Plaetze in anderer Reihenfolge: die zwei oberen Stuecke des Stabs liegen
     // ueber der Schulter und kommen nach vorn, die an der Faust und darunter bleiben hinter der Hand.
     private static readonly int[] s_order = { 2, 3, 0, 1, 4, 5, 6 };
+    // Ein Stueck Stab ohne die vier Punkte, die auf der Hand laegen (es wird senkrecht gespiegelt gezeichnet). Es kommt auf ein Feld, das im Blatt des Spiels als unbenutzt durchgekreuzt ist
+    private static bool Shorten()
+    {
+        if (Textbox.Screen is not { } all) return false;
+        const int Sheet = 0x5000;
+        for (int i = 0; i < 16; i++) all[Sheet + 16 * Spare + i] = (ushort)(all[Sheet + 16 * Shaft + i] & ((i & 7) < 2 ? 0x3F3F : 0xFFFF));
+        return true;
+    }
+
     private static void InFront()
     {
         var m = Game.Memory;
@@ -48,6 +57,9 @@ internal sealed class GanonArm(ModContext ctx, Func<bool> byHud)
         int[] places = { Hand, Hand + 1, first, first + 1, first + 2, first + 3, first + 4 };
         int More(int i) => list[0x100 + i / 8] >> i % 8 * 2 & 3;        // Bildrand und Groesse: zwei Bit je Stueck
         var had = places.Select(i => (Place: list[2 * i], Look: list[2 * i + 1], More: More(i))).ToArray();
+        // Hand und Armband sind ein einziges Stueck, und das zweite Stueck des Stabs deckt unten links auch den Rand der Hand zu: dort hoert es auf, wo die Hand beginnt
+        var (stick, hand) = (had[3], had[0]);
+        if ((stick.Place & 0xFF) - (hand.Place & 0xFF) == 8 && (stick.Place >> 8) - (hand.Place >> 8) == -1 && (stick.Look & 0xC000) == 0x8000 && Shorten()) had[3].Look = (ushort)(stick.Look & ~0xFF | Spare);
         for (int n = 0; n < places.Length; n++)
         {
             int i = places[n], bit = i % 8 * 2;

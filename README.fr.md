@@ -186,7 +186,7 @@ du jeu : ils proviennent de la série sur RetroAchievements.
 ## Compatibilité
 
 - Nécessite **Triforge 1.13.0 ou plus récent**. Les versions plus anciennes ne peuvent pas charger le mod (il lui faut l'API de modding 14.42).
-- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.10.0 avec 1.13.0 et
+- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.10.1 avec 1.13.0 et
   brièvement avec 1.14.0.
 - Le **multijoueur** n'a pas été testé.
 - Pas encore testé sous Linux, macOS et Android. Si vous l'essayez sur ces systèmes, dites-nous dans les [issues](../../issues) comment cela se
@@ -197,13 +197,12 @@ du jeu : ils proviennent de la série sur RetroAchievements.
 
 ## Bugs connus
 
-Voici les problèmes connus de la version actuelle, 0.10.0 :
+Voici les problèmes connus de la version actuelle, 0.10.1 :
 
 - **Version de test précoce :** les changements ont été vérifiés lors de tests séparés, mais cette version n'a pas encore été jouée d'une traite.
   Utilisez une deuxième sauvegarde.
-- Les parties les plus récentes n'ont été vérifiées que lors de ces tests, pas en jeu normal : toutes les nouveautés de la 0.10.0, les succès,
+- Les parties les plus récentes n'ont été vérifiées que lors de ces tests, pas en jeu normal : toutes les nouveautés de la 0.10.0 et de la 0.10.1, les succès,
   l'attaque Tourbillon contre les quatre Link, creuser au-delà de la limite de la zone voisine et la zone de texte au milieu.
-- Avec la taille d'image GBA de 240 x 160, les cœurs cachent en partie l'objet flottant à la fontaine aux vœux.
 - Seuls 22 des 81 succès ont été débloqués lors des tests jusqu'ici. Si l'un d'eux ne se débloque pas chez vous, dites-le-nous.
 - Triforge coupe dix longs textes de succès dans sa liste avec « … ».
 - Effets sonores de la GBA : ce qui se passe hors de l'écran est aussi fort qu'à l'écran. Sur GBA, le son y est plus faible.

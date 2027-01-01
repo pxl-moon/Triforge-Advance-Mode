@@ -145,6 +145,7 @@ public sealed class GbaPack
     private ushort[] Words(string key, Func<GbaRom, ushort[]> build) => Part(key, build, (w, x) => List(w, x, (o, c) => o.Write(c)), r => List(r, i => i.ReadUInt16()).ToArray());
 
     public ushort[] FluteSpot() => Words("Landeplatz", r => r.FluteSpot());
+    public ushort[] Camera() => Words("Kamera", r => r.Camera());
     public byte[][] Digits() => Part("Ziffern", r => r.Digits(), (w, x) => List(w, x, Bytes), r => List(r, Bytes).ToArray());
     public byte[] Wounds(int type) => Part($"Wunden{type:X2}", r => r.Wounds(type), Bytes, Bytes);
     public List<GbaRom.Figure> Figures(int room) => Part($"Figuren{room:X2}", r => r.Figures(room),

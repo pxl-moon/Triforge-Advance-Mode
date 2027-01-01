@@ -184,7 +184,7 @@ vengono dal set su RetroAchievements.
 ## Compatibilità
 
 - Richiede **Triforge 1.13.0 o successivo**. Le versioni precedenti non possono caricare la mod (serve l'API di modding 14.42).
-- Provata solo su **Windows**: durante lo sviluppo soprattutto con Triforge 1.11.0, la versione attuale 0.10.0 con 1.13.0 e brevemente con 1.14.0.
+- Provata solo su **Windows**: durante lo sviluppo soprattutto con Triforge 1.11.0, la versione attuale 0.10.1 con 1.13.0 e brevemente con 1.14.0.
 - Il **multigiocatore** non è stato provato.
 - Non ancora provata su Linux, macOS e Android. Se la provi lì, raccontaci come va nelle [issue](../../issues).
 - Provata soprattutto con la ROM europea. Le ROM americana e giapponese sono state provate solo in parte, mai per tutta l'avventura.
@@ -193,13 +193,12 @@ vengono dal set su RetroAchievements.
 
 ## Bug noti
 
-Questi sono i problemi noti della versione attuale, 0.10.0:
+Questi sono i problemi noti della versione attuale, 0.10.1:
 
 - **Versione di prova iniziale:** le modifiche sono state controllate in prove separate, ma questa versione non è ancora stata giocata
   dall'inizio alla fine. Usa un secondo salvataggio.
-- Le parti più nuove sono state controllate solo in quelle prove, non giocando normalmente: tutte le novità della 0.10.0, gli obiettivi, la
+- Le parti più nuove sono state controllate solo in quelle prove, non giocando normalmente: tutte le novità della 0.10.0 e della 0.10.1, gli obiettivi, la
   Giravolta Tornado contro i quattro Link, scavare oltre il confine con l'area vicina e la finestra di testo al centro.
-- Con le dimensioni dell'immagine GBA di 240 x 160, i cuori coprono in parte l'oggetto fluttuante alla fonte dei desideri.
 - Finora solo 22 degli 81 obiettivi sono stati sbloccati nelle prove. Se uno non si sblocca, faccelo sapere.
 - Triforge taglia dieci testi lunghi degli obiettivi nel suo elenco con "…".
 - Effetti sonori del GBA: ciò che accade fuori dallo schermo è forte quanto ciò che accade sullo schermo. Sul GBA lì il volume si abbassa.

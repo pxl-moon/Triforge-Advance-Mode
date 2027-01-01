@@ -182,7 +182,7 @@ conjunto de RetroAchievements.
 ## Compatibilidad
 
 - Necesita **Triforge 1.13.0 o posterior**. Las versiones anteriores no pueden cargar el mod (necesita la API de mods 14.42).
-- Probado solo en **Windows**: durante el desarrollo, sobre todo con Triforge 1.11.0; la versión actual, 0.10.0, con 1.13.0 y brevemente con
+- Probado solo en **Windows**: durante el desarrollo, sobre todo con Triforge 1.11.0; la versión actual, 0.10.1, con 1.13.0 y brevemente con
   1.14.0.
 - El **multijugador** no está probado.
 - Aún no está probado en Linux, macOS ni Android. Si lo pruebas ahí, cuéntanos qué tal va en los [issues](../../issues).
@@ -192,13 +192,12 @@ conjunto de RetroAchievements.
 
 ## Errores conocidos
 
-Estos son los problemas conocidos de la versión actual, 0.10.0:
+Estos son los problemas conocidos de la versión actual, 0.10.1:
 
 - **Versión de prueba temprana:** los cambios se han comprobado en pruebas sueltas, pero esta versión todavía no se ha jugado entera de una vez.
   Usa una segunda partida guardada.
-- Las partes más nuevas solo se han comprobado en esas pruebas, no jugando con normalidad: todo lo nuevo de la 0.10.0, los logros, el Ataque
+- Las partes más nuevas solo se han comprobado en esas pruebas, no jugando con normalidad: todo lo nuevo de la 0.10.0 y la 0.10.1, los logros, el Ataque
   Huracán contra los cuatro Links, cavar más allá del límite con la zona vecina y el cuadro de texto en el centro.
-- Con el tamaño de imagen de GBA de 240 x 160, los corazones tapan en parte el objeto flotante de la fuente de los deseos.
 - Hasta ahora solo se han desbloqueado 22 de los 81 logros en las pruebas. Si alguno no se te desbloquea, avísanos.
 - Triforge corta diez textos largos de logros en su lista con «…».
 - Efectos de sonido de GBA: lo que pasa fuera de la pantalla suena tan fuerte como dentro. En GBA, allí suena más bajo.

@@ -2,6 +2,23 @@
 
 What changed in each version of Advance Mode, newest first.
 
+## 0.10.1
+
+Fixes for 0.10.0, no new switches. This is still an early test version.
+
+**Fixed**
+
+- **Picture format "Original 240x160":** The picture now sits at the same height as on the GBA. In fairy caves and many houses it used to be
+  16 lines too low, outdoors 8 to 16. It also no longer pauses for a moment when you move on to the next room or area.
+- **Wishing well:** With this picture format, the hearts no longer cover the floating item.
+- **Text box:** In this picture format it now appears in the same place as on the GBA in fairy caves and shops, too.
+- **Fixed staff:** The staff no longer cuts into Ganon's hand, it passes completely behind it.
+
+During boss fights, the GBA picture stops following Link; here it still follows him. Not compared with a GBA recording yet: a few houses
+with a picture height of their own, the whirlpools, and the special areas.
+
+Checked in separate test runs with Triforge 1.13.0 and 1.14.0. This version has not been tried in normal play yet.
+
 ## 0.10.0
 
 Every new part has its own switch. This is still an early test version.

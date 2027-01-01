@@ -6,7 +6,7 @@ namespace GbaContents;
 /// Der dunkle Raum E9 wie auf dem GBA: eine schwarze Ebene mit einem gerasterten Loch im Schein der Lampe, Karte und Kacheln aus der ROM. Sie deckt
 /// Boden, Waende, Gegner und alles Uebrige ab, nur Link steht darueber. Brennen Fackeln, wird sie durchsichtig (Torches.Light); der Kegel bleibt. Mit Triforges HD-Licht zeigt das Spiel stattdessen seinen eigenen weichen Kegel.
 /// </summary>
-internal sealed class LampCone
+internal sealed class LampCone(GbaCamera camera)
 {
     internal const int Size = 96;                                   // der Kegel
     private const int Around = 512, Box = 176, Before = 80;         // so weit reicht das Schwarz; das Feld um Link, 80 Punkte vor ihm beginnend
@@ -69,12 +69,12 @@ internal sealed class LampCone
     }
 
     // wo der Kegel zu Link steht. Gerechnet wird mit dem Bild des GBA, auch wenn das eigene groesser ist: dann steht er im Raum an derselben Stelle
-    private static (int X, int Y) At(int way)
+    private (int X, int Y) At(int way)
     {
         var m = Game.Memory;
         var (x, y) = s_at[way];
         var (from, to) = s_stays[way];
-        int inX = Game.Link.X - m.BG2HOFS_copy2 - 8, inY = Game.Link.Y - Math.Clamp(Game.Link.Y - 79, m.BG2VOFS_copy2, m.BG2VOFS_copy2 + 63);
+        int inX = Game.Link.X - m.BG2HOFS_copy2 - 8, inY = Game.Link.Y - camera.Top + 1;
         if (way < 2) y = Math.Clamp(inY + y, from, to) - inY; else x = Math.Clamp(inX + x, from, to) - inX;
         return (Math.Clamp(x, -Before, Box - Before - Size), Math.Clamp(y, -Before, Box - Before - Size));
     }

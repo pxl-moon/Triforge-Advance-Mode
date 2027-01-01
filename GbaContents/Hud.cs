@@ -11,12 +11,14 @@ internal sealed class Hud
     internal enum Width { Gba, Snes, Wide }
 
     private readonly ModContext _ctx;
+    private readonly GbaCamera _camera;
     private bool _started;
     private int _shown = 1;
 
-    public Hud(ModContext ctx)
+    public Hud(ModContext ctx, GbaCamera camera)
     {
         _ctx = ctx;
+        _camera = camera;
         Game.Ui.Hud.AddFixed(_ => Shape());         // wird zwischen den Spielbildern gerufen
     }
 
@@ -74,11 +76,10 @@ internal sealed class Hud
         if (want && Game.World.IsPlaying && !Game.Camera.IsZooming && Game.Camera.Zoom == 1) { Game.Camera.ZoomTo(1.4, 1); _near = true; }
         else if (!want && _near) { _near = false; Game.Camera.ZoomTo(1, 1); Game.Camera.ZoomOnFollowed(1); }
         if (!_near) return;
-        // auf dem GBA steht Link 79 Zeilen unter dem oberen Bildrand; unten im Raum haelt das Bild eine Zeile ueber dem des SNES an (mit der Aufnahme verglichen:
-        // beim Eintreten in den Palast, vor dem Tuersteher und an der Pyramide)
+        // senkrecht nach der ROM, siehe GbaCamera; unten im Raum haelt das Bild eine Zeile ueber dem des SNES an (mit der Aufnahme verglichen)
         // waagerecht ist das Bild des GBA immer die Mitte des SNES-Bildes, links und rechts 8 Punkte weniger, auch am Raumrand und in kleinen Raeumen
         // (an der Aufnahme gemessen: in der Halle 8 bis 264, in Raeumen von einem Bild Breite immer 8)
-        Game.Camera.ZoomOn(Game.Memory.BG2HOFS_copy2 + 128, Math.Min(Game.Link.Y + 1, Game.Memory.BG2VOFS_copy2 + 224 - 1 - 80), 1);
+        Game.Camera.ZoomOn(Game.Memory.BG2HOFS_copy2 + 128, _camera.Top + 79, 1);
     }
 
     // Ohne Schriftzug bleibt im Teil der Herzen oben eine leere Zeile; Triforge laesst den Teil nicht ueber den Bildrand hinaus.

@@ -25,12 +25,14 @@ internal sealed class Textbox
     private readonly ushort[] _last = new ushort[Columns * Rows * 9];
     private ModImage _picture;
     private bool _low;
+    private readonly GbaCamera _camera;
 
     internal const string Place = "GbaContents.Textbox:C0,T73";
 
-    public Textbox(ModContext ctx)
+    public Textbox(ModContext ctx, GbaCamera camera)
     {
         _ctx = ctx;
+        _camera = camera;
         _part = Game.Ui.Hud.AddPart("GbaContents.Textbox", Say.Two("Textfeld", "Text box"), Left, Upper, Wide, Lower - Upper + High);
     }
 
@@ -54,9 +56,7 @@ internal sealed class Textbox
         if (!whole && !palace) { if (m.text_msgbox_topleft == Top) m.text_msgbox_topleft = Above; return; }
         int up = m.BG2VOFS_copy2;
         bool usual = m.text_msgbox_topleft == ((ushort)(m.link_y_coord - up) < 120 ? Bottom : Top);       // sonst verlangt der Text selbst seinen Platz
-        // wo Link auf dem GBA stuende: die Mitte des Bildes folgt ihm bis an den Rand
-        int middle = Math.Clamp(m.link_y_coord + 1, up + 80, up + 224 - 1 - 80);
-        _low = usual ? m.link_y_coord - (middle - 80) < 92 : m.text_msgbox_topleft == Bottom;
+        _low = usual ? m.link_y_coord - _camera.Top < 92 : m.text_msgbox_topleft == Bottom;       // ROM 12ACA0: ab Zeile 92 steht Link dem unteren Feld im Weg
         if (!whole || Screen is not { } screen) { m.text_msgbox_topleft = _low ? Bottom : Above; return; }
         for (int i = 0; i < Rows * 32; i++) screen[Away - 4 + i] = Blank;
         m.text_msgbox_topleft = Away;

@@ -182,7 +182,7 @@ vom Satz auf RetroAchievements.
 ## Verträglichkeit
 
 - Braucht **Triforge 1.13.0 oder neuer**. Ältere Fassungen können die Mod nicht laden (sie braucht die Mod-Schnittstelle 14.42).
-- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.10.0 mit 1.13.0 und kurz mit
+- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.10.1 mit 1.13.0 und kurz mit
   1.14.0.
 - Der **Multiplayer** ist ungetestet.
 - Unter Linux, macOS und Android noch nicht getestet. Wenn du sie dort ausprobierst, schreib bitte bei den [Issues](../../issues), wie es
@@ -193,13 +193,12 @@ vom Satz auf RetroAchievements.
 
 ## Bekannte Fehler
 
-Das sind die bekannten Probleme der aktuellen Version 0.10.0:
+Das sind die bekannten Probleme der aktuellen Version 0.10.1:
 
 - **Früher Test:** Geprüft sind die Änderungen in einzelnen Testläufen, aber diese Version wurde noch nicht am Stück durchgespielt. Nimm bitte einen
   zweiten Spielstand.
-- Die neuesten Teile sind nur in diesen Testläufen geprüft, nicht beim normalen Spielen: alles Neue aus 0.10.0, die Erfolge, die Wirbelattacke
+- Die neuesten Teile sind nur in diesen Testläufen geprüft, nicht beim normalen Spielen: alles Neue aus 0.10.0 und 0.10.1, die Erfolge, die Wirbelattacke
   gegen die vier Links, das Graben über die Grenze zum nächsten Gebiet und das Textfeld in der Mitte.
-- In der Bildgröße 240 x 160 des GBA verdecken die Herzen am Wunschbrunnen einen Teil des schwebenden Gegenstands.
 - Erst 22 der 81 Erfolge sind in Tests freigeschaltet worden. Wenn einer bei dir nicht kommt, sag bitte Bescheid.
 - Triforge kürzt zehn lange Erfolgstexte in seiner Liste mit „…“.
 - GBA-Geräusche: Was außerhalb des Bilds passiert, ist so laut wie im Bild. Auf dem GBA wird es dort leiser.

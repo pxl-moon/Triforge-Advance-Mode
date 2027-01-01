@@ -8,7 +8,7 @@ namespace GbaContents;
 /// Stufe n gibt Bloecke von n + 1 Punkten, gezaehlt vom Bildrand des GBA. Das SNES-Spiel geht mit denselben Stufen nur bis 7 Punkte.
 /// Genauso auf dem Warp-Feld: dort wird das Bild dabei dunkel, der Raum wechselt, und es kommt wieder. Nur Link bleibt die ganze Zeit zu sehen.
 /// </summary>
-internal sealed class Mosaic
+internal sealed class Mosaic(GbaCamera camera)
 {
     private const int Margin = 24;
     private uint[] _room;
@@ -27,7 +27,7 @@ internal sealed class Mosaic
         if (_of != Game.World.Room) (_of, _room) = (Game.World.Room, null);
         var (x0, y0, wide, high) = Game.World.View;
         if (_room == null || x0 - _left < block || y0 - _top < block || x0 + wide > _left + _wide || y0 + high > _top + _high) Read(x0, y0, wide, high, low);
-        int gx = m.BG2HOFS_copy2 + 8, gy = Math.Clamp(Game.Link.Y + 1, m.BG2VOFS_copy2 + 80, m.BG2VOFS_copy2 + 143) - 80;     // wo das Bild des GBA beginnt
+        int gx = m.BG2HOFS_copy2 + 8, gy = camera.Top - 1;     // wo das Bild des GBA beginnt
         var picture = new uint[wide * high];
         for (int y = 0; y < high; y++)
         {
