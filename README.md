@@ -46,7 +46,7 @@ This is an **early test version**. Please back up your save before you use it. T
 | **Achievements** | The 62 achievements of the GBA version on RetroAchievements, rebuilt in Triforge's own achievement list, with the same titles and texts. If you like, there is a bonus set with 19 hard ones. This is not an official set, and there are no RetroAchievements points. |
 | **Sound** | Link's voice, the GBA sound effects and the GBA music. |
 | **Graphics** | The GBA's colors, icons, numbers, HUD layout, dungeon names and screen size. |
-| **Small details** | The item at the wishing well floats up and down, a bomb or an arrow rises from Link at the Pond of Happiness, and Ganon's hand and forearm are drawn as on the GBA when he holds his trident. His staff can also pass in front of his shoulder, which is an extra of this mod. |
+| **Small details** | The item at the wishing well floats up and down, the pond fairies appear a little lower, a bomb or an arrow rises from Link at the Pond of Happiness, and Ganon's hand and forearm are drawn as on the GBA when he holds his trident. His staff can also pass in front of his shoulder, which is an extra of this mod. |
 | **Inventory** | The GBA's item menu: green brackets, all four bottles at once, shovel and flute in separate places, and the four swords when you are in the palace. |
 | **Title screen** | The golden subtitle with the GBA's copyright line, the blue sword, the red lettering with its background, and the blinking "Press Start" line. |
 | **Texts** | The GBA's texts for the whole game, in English, French, German, Spanish or Italian. |
@@ -141,7 +141,7 @@ The mod's menu is in English, or in German if your game is in German. All switch
 | **Colors and graphics** | GBA colors, GBA icons, Dark World dungeon colors, Link's bare hands | Off | On |
 | | Outside the palace: light gray flash on hit enemies, sparks that keep their color | Off | On |
 | | Bomb or arrow at the Pond of Happiness | On | On |
-| | Floating item at the wishing well, Ganon's trident arm | Off | On |
+| | Floating item at the wishing well, lower pond fairies, Ganon's trident arm | Off | On |
 | | Fixed staff for Ganon, only together with his trident arm | On as soon as the arm is on | Off |
 | **Title screen** | Golden subtitle with the GBA's copyright line, the mod's name and version in the lower left corner | On | On |
 | | GBA sword, "Press Start" line, red lettering and background | Off | On |
@@ -178,7 +178,7 @@ come from the set on RetroAchievements.
 ## Compatibility
 
 - Needs **Triforge 1.13.0 or newer**. Older versions cannot load the mod (it needs modding API 14.42).
-- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.10.2 with 1.13.0. 0.10.1 also ran
+- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.10.3 with 1.13.0. 0.10.1 also ran
   briefly with 1.14.0.
 - **Multiplayer** is untested.
 - Not tested yet on Linux, macOS and Android. If you try it there, please tell us how it goes in the [issues](../../issues).
@@ -188,7 +188,7 @@ come from the set on RetroAchievements.
 
 ## Known bugs
 
-These are the known problems of the current version, 0.10.2:
+These are the known problems of the current version, 0.10.3:
 
 - **Early test version:** the changes were checked in separate test runs, but this version has not been played through in one go yet. Please use
   a second save file.

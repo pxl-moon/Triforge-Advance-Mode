@@ -50,7 +50,7 @@ anglais) indique les nouveautés de chaque version.
 | **Succès** | Les 62 succès de la version GBA sur RetroAchievements, recréés dans la propre liste de succès de Triforge, avec les mêmes titres et les mêmes textes. Si vous le souhaitez, il existe aussi une série bonus de 19 succès difficiles. Ce n'est pas une série officielle, et elle ne rapporte aucun point RetroAchievements. |
 | **Son** | La voix de Link, les effets sonores et la musique de la GBA. |
 | **Graphismes** | Les couleurs, les icônes, les chiffres, la disposition de l'affichage, les noms des donjons et la taille d'image de la GBA. |
-| **Petits détails** | L'objet de la fontaine aux vœux flotte de haut en bas, une bombe ou une flèche s'élève de Link à l'Etang du Bonheur, et la main et l'avant-bras de Ganon sont dessinés comme sur GBA quand il tient son trident. Le manche peut aussi passer devant son épaule, ce qui est un ajout de ce mod. |
+| **Petits détails** | L'objet de la fontaine aux vœux flotte de haut en bas, les fées des fontaines apparaissent un peu plus bas, une bombe ou une flèche s'élève de Link à l'Etang du Bonheur, et la main et l'avant-bras de Ganon sont dessinés comme sur GBA quand il tient son trident. Le manche peut aussi passer devant son épaule, ce qui est un ajout de ce mod. |
 | **Inventaire** | Le menu d'objets de la GBA : crochets verts, les quatre flacons à la fois, la pelle et la Flûte à des places séparées, et les quatre épées quand vous êtes dans le palais. |
 | **Écran titre** | Le sous-titre doré avec la ligne de copyright de la GBA, l'épée bleue, le lettrage rouge avec son arrière-plan et la ligne clignotante « Press Start ». |
 | **Textes** | Les textes de la GBA pour tout le jeu, en français, anglais, allemand, espagnol ou italien. |
@@ -151,7 +151,7 @@ dans le menu anglais, et les interrupteurs sont groupés de la même façon :
 | **Colors and graphics** | Couleurs de la GBA, icônes de la GBA, couleurs des donjons du Monde des Ténèbres, mains nues de Link | Désactivé | Activé |
 | | Hors du palais : éclair gris clair sur les ennemis touchés, étincelles qui gardent leur couleur | Désactivé | Activé |
 | | Bombe ou flèche à l'Etang du Bonheur | Activé | Activé |
-| | Objet flottant à la fontaine aux vœux, bras de Ganon tenant le trident | Désactivé | Activé |
+| | Objet flottant à la fontaine aux vœux, fées des fontaines plus basses, bras de Ganon tenant le trident | Désactivé | Activé |
 | | Manche corrigé pour Ganon, uniquement avec son bras tenant le trident | Activé dès que le bras est activé | Désactivé |
 | **Title screen** | Sous-titre doré avec la ligne de copyright de la GBA, nom et version du mod en bas à gauche | Activé | Activé |
 | | Épée de la GBA, ligne « Press Start », lettrage rouge et arrière-plan | Désactivé | Activé |
@@ -188,7 +188,7 @@ du jeu : ils proviennent de la série sur RetroAchievements.
 ## Compatibilité
 
 - Nécessite **Triforge 1.13.0 ou plus récent**. Les versions plus anciennes ne peuvent pas charger le mod (il lui faut l'API de modding 14.42).
-- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.10.2 avec 1.13.0. La
+- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.10.3 avec 1.13.0. La
   0.10.1 a aussi tourné brièvement avec 1.14.0.
 - Le **multijoueur** n'a pas été testé.
 - Pas encore testé sous Linux, macOS et Android. Si vous l'essayez sur ces systèmes, dites-nous dans les [issues](../../issues) comment cela se
@@ -199,7 +199,7 @@ du jeu : ils proviennent de la série sur RetroAchievements.
 
 ## Bugs connus
 
-Voici les problèmes connus de la version actuelle, 0.10.2 :
+Voici les problèmes connus de la version actuelle, 0.10.3 :
 
 - **Version de test précoce :** les changements ont été vérifiés lors de tests séparés, mais cette version n'a pas encore été jouée d'une traite.
   Utilisez une deuxième sauvegarde.

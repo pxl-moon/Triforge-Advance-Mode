@@ -47,7 +47,7 @@ muestra las novedades de cada versión.
 | **Logros** | Los 62 logros de la versión de GBA en RetroAchievements, recreados en la propia lista de logros de Triforge, con los mismos títulos y textos. Si quieres, hay además un conjunto extra con 19 difíciles. No es un conjunto oficial y no da puntos de RetroAchievements. |
 | **Sonido** | La voz de Link, los efectos de sonido y la música de GBA. |
 | **Gráficos** | Los colores, los iconos, los números, la disposición de los indicadores, los nombres de las mazmorras y el tamaño de imagen de GBA. |
-| **Pequeños detalles** | El objeto de la fuente de los deseos flota arriba y abajo, una bomba o una flecha se eleva desde Link en el Estanque de la Felicidad, y la mano y el antebrazo de Ganon están dibujados como en GBA cuando sostiene el tridente. El mango también puede pasar por delante del hombro, lo cual es un extra de este mod. |
+| **Pequeños detalles** | El objeto de la fuente de los deseos flota arriba y abajo, las hadas de los estanques aparecen un poco más abajo, una bomba o una flecha se eleva desde Link en el Estanque de la Felicidad, y la mano y el antebrazo de Ganon están dibujados como en GBA cuando sostiene el tridente. El mango también puede pasar por delante del hombro, lo cual es un extra de este mod. |
 | **Inventario** | El menú de objetos de GBA: corchetes verdes, las cuatro botellas a la vez, la pala y la Ocarina en lugares separados, y las cuatro espadas cuando estás en el palacio. |
 | **Pantalla de título** | El subtítulo dorado con la línea de copyright de GBA, la espada azul, las letras rojas con su fondo y la línea parpadeante «Press Start». |
 | **Textos** | Los textos de GBA para todo el juego, en español, inglés, francés, alemán o italiano. |
@@ -147,7 +147,7 @@ y los interruptores están agrupados igual que allí:
 | **Colors and graphics** | Colores de GBA, iconos de GBA, colores de las mazmorras del Mundo de las Tinieblas, manos desnudas de Link | No | Sí |
 | | Fuera del palacio: destello gris claro en los enemigos golpeados, chispas que conservan su color | No | Sí |
 | | Bomba o flecha en el Estanque de la Felicidad | Sí | Sí |
-| | Objeto flotante en la fuente de los deseos, brazo de Ganon con el tridente | No | Sí |
+| | Objeto flotante en la fuente de los deseos, hadas de los estanques más abajo, brazo de Ganon con el tridente | No | Sí |
 | | Mango corregido de Ganon, solo junto con su brazo con el tridente | Sí, en cuanto el brazo está activado | No |
 | **Title screen** | Subtítulo dorado con la línea de copyright de GBA, nombre y versión del mod abajo a la izquierda | Sí | Sí |
 | | Espada de GBA, línea «Press Start», letras rojas y fondo | No | Sí |
@@ -184,7 +184,7 @@ conjunto de RetroAchievements.
 ## Compatibilidad
 
 - Necesita **Triforge 1.13.0 o posterior**. Las versiones anteriores no pueden cargar el mod (necesita la API de mods 14.42).
-- Probado solo en **Windows**: durante el desarrollo, sobre todo con Triforge 1.11.0; la versión actual, 0.10.2, con 1.13.0. La 0.10.1
+- Probado solo en **Windows**: durante el desarrollo, sobre todo con Triforge 1.11.0; la versión actual, 0.10.3, con 1.13.0. La 0.10.1
   también se probó brevemente con 1.14.0.
 - El **multijugador** no está probado.
 - Aún no está probado en Linux, macOS ni Android. Si lo pruebas ahí, cuéntanos qué tal va en los [issues](../../issues).
@@ -194,7 +194,7 @@ conjunto de RetroAchievements.
 
 ## Errores conocidos
 
-Estos son los problemas conocidos de la versión actual, 0.10.2:
+Estos son los problemas conocidos de la versión actual, 0.10.3:
 
 - **Versión de prueba temprana:** los cambios se han comprobado en pruebas sueltas, pero esta versión todavía no se ha jugado entera de una vez.
   Usa una segunda partida guardada.

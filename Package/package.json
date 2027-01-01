@@ -9,5 +9,5 @@
     "sound",
     "achievements"
   ],
-  "changes": "The bomb or arrow at the Pond of Happiness is now part of \"Only New Content\" too, and the help text for the presets is no longer cut off. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords."
+  "changes": "In GBA Mode, the fairies at the ponds and in the pyramid now appear 10 pixels lower, as on the GBA. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords."
 }

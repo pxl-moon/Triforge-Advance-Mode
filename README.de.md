@@ -49,7 +49,7 @@ was in jeder Version neu ist.
 | **Erfolge** | Die 62 Erfolge der GBA-Fassung auf RetroAchievements, nachgebaut in Triforges eigener Erfolgsliste, mit denselben Titeln und Texten. Auf Wunsch gibt es dazu einen Bonus-Satz mit 19 schweren. Das ist kein offizieller Satz, und es gibt keine Punkte bei RetroAchievements. |
 | **Klang** | Links Stimme, die Geräusche und die Musik des GBA. |
 | **Grafik** | Farben, Symbole, Zahlen, Anordnung der Anzeige, Dungeon-Namen und Bildgröße des GBA. |
-| **Kleinigkeiten** | Am Wunschbrunnen schwebt der Gegenstand auf und ab, am Glücksteich steigt eine Bombe oder ein Pfeil aus Link auf, und hält Ganon seinen Dreizack, sind Hand und Unterarm wie auf dem GBA gezeichnet. Auf Wunsch läuft der Stab dabei vor seiner Schulter durch, das ist eine Zugabe dieser Mod. |
+| **Kleinigkeiten** | Am Wunschbrunnen schwebt der Gegenstand auf und ab, die Feen am Wasser erscheinen etwas tiefer, am Glücksteich steigt eine Bombe oder ein Pfeil aus Link auf, und hält Ganon seinen Dreizack, sind Hand und Unterarm wie auf dem GBA gezeichnet. Auf Wunsch läuft der Stab dabei vor seiner Schulter durch, das ist eine Zugabe dieser Mod. |
 | **Inventar** | Das Gegenstandsmenü des GBA: grüne Klammern, alle vier Flaschen auf einmal, Schaufel und Flöte auf eigenen Plätzen und im Palast die vier Schwerter. |
 | **Titelbild** | Der goldene Schriftzug mit der Jahreszeile des GBA, das blaue Schwert, die rote Schrift mit ihrem Hintergrund und die blinkende Zeile „Drücke Start“. |
 | **Texte** | Die Texte des GBA für das ganze Spiel, auf Deutsch, Englisch, Französisch, Spanisch oder Italienisch. |
@@ -146,7 +146,7 @@ Das Menü der Mod ist deutsch, wenn dein Spiel deutsch ist, sonst englisch. Die 
 | **Farben und Grafik** | GBA-Farben, Symbole vom GBA, Farben der Dungeons in der Schattenwelt, Links Hände hautfarben | Aus | An |
 | | Außerhalb des Palasts: getroffene Gegner hellgrau, Funken behalten ihre Farbe | Aus | An |
 | | Bombe oder Pfeil am Glücksteich | An | An |
-| | Schwebender Gegenstand am Wunschbrunnen, Ganons Arm am Dreizack | Aus | An |
+| | Schwebender Gegenstand am Wunschbrunnen, tiefer stehende Feen am Wasser, Ganons Arm am Dreizack | Aus | An |
 | | Stab-Fix bei Ganon, nur zusammen mit seinem Arm am Dreizack | An, sobald der Arm an ist | Aus |
 | **Titelbild** | Goldener Schriftzug mit der Jahreszeile des GBA, Name und Version der Mod unten links | An | An |
 | | Schwert vom GBA, „Drücke Start“, rote Schrift und Hintergrund | Aus | An |
@@ -183,7 +183,7 @@ vom Satz auf RetroAchievements.
 ## Verträglichkeit
 
 - Braucht **Triforge 1.13.0 oder neuer**. Ältere Fassungen können die Mod nicht laden (sie braucht die Mod-Schnittstelle 14.42).
-- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.10.2 mit 1.13.0. Die 0.10.1
+- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.10.3 mit 1.13.0. Die 0.10.1
   lief kurz auch mit 1.14.0.
 - Der **Multiplayer** ist ungetestet.
 - Unter Linux, macOS und Android noch nicht getestet. Wenn du sie dort ausprobierst, schreib bitte bei den [Issues](../../issues), wie es
@@ -194,7 +194,7 @@ vom Satz auf RetroAchievements.
 
 ## Bekannte Fehler
 
-Das sind die bekannten Probleme der aktuellen Version 0.10.2:
+Das sind die bekannten Probleme der aktuellen Version 0.10.3:
 
 - **Früher Test:** Geprüft sind die Änderungen in einzelnen Testläufen, aber diese Version wurde noch nicht am Stück durchgespielt. Nimm bitte einen
   zweiten Spielstand.

@@ -9,7 +9,7 @@
     <RootNamespace>GbaContents</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
-    <Version>0.10.2</Version>
+    <Version>0.10.3</Version>
     <Deterministic>true</Deterministic>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <GenerateDependencyFile>false</GenerateDependencyFile>

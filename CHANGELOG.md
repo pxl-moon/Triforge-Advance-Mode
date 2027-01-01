@@ -2,6 +2,18 @@
 
 What changed in each version of Advance Mode, newest first.
 
+## 0.10.3
+
+A small update to 0.10.2. This is still an early test version.
+
+**Fixed**
+
+- **Pond fairies:** In GBA Mode, the fairy at the wishing well, at the Pond of Happiness and in the pyramid now appears 10 pixels lower,
+  exactly as on the GBA. The hearts at the top no longer cover her. It has its own switch under "Colors and graphics"; "Only New Content"
+  keeps the SNES height.
+
+So far only checked in separate test runs, with Triforge 1.13.0.
+
 ## 0.10.2
 
 A small update to 0.10.1. This is still an early test version.
