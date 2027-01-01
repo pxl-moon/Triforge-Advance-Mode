@@ -167,8 +167,8 @@ internal sealed class FourLinks : ModSpriteType
         s.IgnoresProjectiles = m.Safe;
         if (!m.Safe && m.Z >= 0)                                      // in der Luft hat er keinen Koerper
         {
+            Blow(s, m);                                               // C5E20: erst Links Schwert, und nur wenn das nicht traf, seine Beruehrung
             if (((s.Slot ^ m.Clock) & 3) == 0 && m.Flash == 0) Strike(s, m, 2, -3, 12, 17);
-            Blow(s, m, true);
         }
         (s.VelocityX, s.VelocityY) = (m.X, m.Y);
         m.Walls = s.Step() ? (int)s.WallsHit & 15 : 0;
@@ -192,6 +192,8 @@ internal sealed class FourLinks : ModSpriteType
         return true;
     }
 
+    private static readonly bool s_strikes = Game.Launch.Has("GBA_GEGENHIEB");        // Testschalter: er schlaegt zu, sobald Link sich in seiner Naehe dreht
+
     // Verfolgen: hier entscheidet jeder der vier anders, was er tut
     private void Hunt(Sprite s, Mind m)
     {
@@ -207,6 +209,7 @@ internal sealed class FourLinks : ModSpriteType
             (m.X, m.Y) = (-m.X, -m.Y);
             s.PlaySound(Tones.Whoosh);
         }
+        if (s_strikes && m.State == Chase && Game.Memory.button_b_frames >= 0x90 && far < 40 * 40) (m.State, m.Sub, m.Group, m.Step, m.Count) = (Sword, 0, 0x27, 0, 8);
         bool blue = m.Who >= 2;
         if (blue && Game.Memory.link_player_handler_state == 3 && far < 48 * 48) Hide(s, m, 0);
         else if (m.Who != 2 && far > 64 * 64 && Random(m.Who == 0 ? 0x80 : 0x40) == 0) { if (m.Who == 0) StartDash(m); else (m.State, m.Sub, m.Wait, m.Group, m.Step, m.Kind) = (Spin, 0, 0x30, 0x27, 0, 6); }
@@ -499,16 +502,18 @@ internal sealed class FourLinks : ModSpriteType
         return strong switch { >= 4 => 8, 3 => 4, _ => 0 };
     }
 
+    private static bool Reaches(Sprite s) => Edge() is { } edge && edge.Overlaps(new Box(s.X + 2, s.Y - 3, 12, 17));
+
     // Links Schwert gegen ihn. Stehen sich beide gegenueber, haelt sein Schild (C620C), ausser waehrend er selbst schlaegt
-    private void Blow(Sprite s, Mind m, bool shield)
+    private void Blow(Sprite s, Mind m)
     {
-        if (m.Flash > 0 || Game.Link.Floor != s.Floor || Edge() is not { } edge || !edge.Overlaps(new Box(s.X + 2, s.Y - 3, 12, 17))) return;
-        bool blocked = shield && (Game.Memory.link_direction_facing & 6) == (m.Way ^ 2);
+        if (m.Flash > 0 || Game.Link.Floor != s.Floor || !Reaches(s)) return;
+        bool blocked = (Game.Memory.link_direction_facing & 6) == (m.Way ^ 2);
         int harm = blocked ? 0 : Harm();
         Push(s, Game.Memory.button_b_frames is < 9 or >= 0x80 ? 0x50 : 0x40, 0xF);
         Back(s, 0x20);
         Game.Memory.link_incapacitated_timer = 0x10;
-        Game.Memory.set_when_damaging_enemies = 0x90;
+        Game.Memory.set_when_damaging_enemies = 0x10;
         if (harm > 0) Wound(s, harm);
         else { s.PlaySound(SoundEffect.Tink); Log($"{Name(m)} {(blocked ? "wehrt ab" : "spuert das Schwert nicht")} (Stufe {Game.Memory.link_sword_type}, Schlagbild {Game.Memory.button_b_frames})"); }
     }
@@ -541,8 +546,13 @@ internal sealed class FourLinks : ModSpriteType
             Log("Klingen treffen sich");
             return;
         }
-        Blow(s, m, false);
-        if (m.Flash == 0) Strike(s, m, x, y, 8);
+        // C47BC: trifft Link ihn mitten im Hieb, wird nur er zurueckgestossen und Link nicht. Deshalb dreht sich die Wirbelattacke dabei weiter
+        if (Reaches(s))
+        {
+            if (Harm() is > 0 and var harm) { Push(s, memory.button_b_frames is < 9 or >= 0x80 ? 0x50 : 0x40, 0xF); Wound(s, harm); Log("mitten im Hieb getroffen"); }
+            return;
+        }
+        Strike(s, m, x, y, 8);
     }
 
     private static readonly Dictionary<int, int[]> s_harm = new() { [5] = new[] { 16, 8, 4 }, [6] = new[] { 32, 16, 8 }, [7] = new[] { 32, 24, 16 }, [9] = new[] { 64, 48, 24 } };

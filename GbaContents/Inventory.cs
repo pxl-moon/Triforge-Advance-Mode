@@ -71,7 +71,12 @@ internal sealed class Inventory
         // haelt man X, L oder R, zeigt das Menue den Gegenstand dieser Taste (Triforges eigene Einstellung)
         int held = (m.Byte(Features) & 2) == 0 ? 0 : m.joypad1L_last;
         // der Gegenstand auf X hat seit Triforge 1.13 auf Wunsch eine eigene Taste (Bit 8); X ist dann nur die Karte (Bit 4)
-        int item = m.Byte((held & 8) != 0 || (held & 68) == 64 ? OnX : (held & 32) != 0 ? OnX + 1 : (held & 16) != 0 ? OnX + 2 : OnY);
+        return Name(m, m.Byte((held & 8) != 0 || (held & 68) == 64 ? OnX : (held & 32) != 0 ? OnX + 1 : (held & 16) != 0 ? OnX + 2 : OnY));
+    }
+
+    /// <summary>Das Bild aus GbaRom.MenuNames fuer einen Gegenstand des Spiels, -1: keins.</summary>
+    internal static int Name(GameMemory m, int item)
+    {
         int Filled(int bottle) => m.Byte(Bottles + bottle) is >= 1 and <= 8 and var what ? 24 + what - 1 : -1;
         return item switch
         {

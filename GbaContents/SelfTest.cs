@@ -15,7 +15,7 @@ internal sealed class SelfTest
     private int _struck;
     private Buttons _hold;
     private List<(int X, int Y)> _path = new();
-    private string _last = "";
+    private string _last = "", _values;
 
     public SelfTest(GbaContentsMod mod, ModContext ctx) => (_mod, _ctx, s_ctx) = (mod, ctx, ctx);
 
@@ -57,6 +57,18 @@ internal sealed class SelfTest
             Find("InputBindings").GetField("<TurboKept>k__BackingField", any).SetValue(null, true);
         }
         catch (Exception e) { _ctx.Log("EILE geht nicht: " + e.Message); }
+        // --GBA_TITELNACH=300: so viele Bilder nach dem Beginn der Liste zurueck zum Titel, als haette der Spieler das Ende weggedrueckt; s300: aus dem laufenden Spiel
+        if (Game.Launch.Has("GBA_TITELNACH"))
+        {
+            bool play = Game.Launch.Get("GBA_TITELNACH")[0] == 's';
+            int left = int.Parse(Game.Launch.Get("GBA_TITELNACH").TrimStart('s'));
+            Game.Events.Frame.Ended.Subscribe(e =>
+            {
+                if (left < 0 || !(play ? Game.World.IsPlaying : Game.Memory.main_module_index == 0x1A && Game.Memory.submodule_index >= 32) || left-- > 0) return;
+                _ctx.Log($"TITELNACH: zum Titel, zuletzt Stueck {(int)Game.Sound.LastMusic:X2}");
+                Game.Ui.Title.Show();
+            });
+        }
         if (Game.Launch.Has("GBA_PAKET")) Packs(Game.Launch.Get("GBA_PAKET"));
         if (Game.Launch.Has("GBA_AREA"))          // Kacheln der Pyramide
             for (int y = 0; y < 64; y++) _ctx.Log($"KACHEL {y:00} " + string.Join(" ", Enumerable.Range(0, 64).Select(x => Game.World.Areas[(AreaId)0x5B].Tile(x, y).ToString("X3"))));
@@ -120,6 +132,8 @@ internal sealed class SelfTest
             for (int i = 0; i < 80; i++) Same($"Link {i}", disk.EvilLink(i % 5, FourLinks.AllPoses, i / 20 + 1, i / 5 % 4).GetPixels(), rom.EvilLink(i % 5, FourLinks.AllPoses, i / 20 + 1, i / 5 % 4).GetPixels());
             Same("Link-Statue", disk.StatueLink(), rom.StatueLink()); Same("Schwert", disk.OwnSword(), rom.OwnSword());
             foreach (int n in new[] { 0x1A7, 254, 256, 416, 422 }.Concat(Enumerable.Range(421, 34))) { Same($"Text {n}", disk.Exact(n, "de"), rom.Exact(n, "de")); Same($"Titel {n}", disk.Title(n, "de"), rom.Title(n, "de")); }
+            Same("Graben", disk.DigPictures(), rom.DigPictures()); Same("Grabfelder", disk.SoftFields(), rom.SoftFields()); Same("Ladenraum", disk.ShopRoom(), rom.ShopRoom());
+            foreach (int a in new[] { 0x58, 0x5A }) { Same($"Karte {a:X2}", disk.AreaMap(a), rom.AreaMap(a)); Same($"Draussen {a:X2}", disk.AreaFigures(a), rom.AreaFigures(a)); }
             Same("Ziffern", disk.Digits().SelectMany(d => d), rom.Digits().SelectMany(d => d)); Same("Farben", disk.FigureColors().Dark, rom.FigureColors().Dark);
             _ctx.Log($"TEST PAKET {_mod.Pack.Region}: {good} Teile gleich, {bad} anders, Toene {string.Join(" ", Tones.Files.Select(f => new FileInfo(disk.Sound(f)).Length))}");
         }
@@ -149,6 +163,31 @@ internal sealed class SelfTest
         if (++_playing == 60 && (!Game.Launch.Has("GBA_LAUF") && !Game.Launch.Has("GBA_TUERLOG") || Game.Launch.Has("GBA_TEST") || Game.Launch.Has("GBA_TOUR"))) Begin(frame);
         // --GBA_RASTER=1: die Kachelarten des Raums (beide Haelften des Bodens), 64 x 64
         if (_playing == 150 && Game.Launch.Has("GBA_RASTER")) for (int y = 0; y < 64; y++) _ctx.Log($"RASTER {y:00} " + string.Join(" ", Enumerable.Range(0, 64).Select(x => Game.Memory.Get_dung_bg2_attr_table(y * 64 + x).ToString("X2"))));
+        // --GBA_SETZ=60:F34C=3;200:F360=99: so viele Bilder nach Spielbeginn diese Stellen im Speicher setzen. --GBA_ZEIGE=F34C,202: diese Stellen ins Protokoll, sooft sich eine aendert
+        foreach (var put in (Game.Launch.Get("GBA_SETZ") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries).Select(s => s.Split(':', '=')).Where(s => int.Parse(s[0]) == _playing)) Game.Memory.SetByte(Convert.ToInt32(put[1], 16), Convert.ToByte(put[2], 16));
+        // --GBA_KACHELN=7: alle Kacheln der Figuren in dieser Farbreihe oben links im Bild (erst 000, rechts daneben 100); --GBA_TEILE=300: was das Spiel in diesem Bild zeichnet
+        if (Game.Launch.Has("GBA_KACHELN") && _playing > 0)
+            for (int t = 0; t < 512; t++) Game.Graphics.DrawScreen(Game.Graphics.SpriteChars(t, 8, int.Parse(Game.Launch.Get("GBA_KACHELN")), false), 0, (t >> 8) * 130 + t % 16 * 8, 30 + (t & 255) / 16 * 8, 3);
+        if (Game.Launch.Has("GBA_TEILE") && Game.Launch.Get("GBA_TEILE").Split(',').Contains(_playing.ToString()))
+            _ctx.Log("TEILE " + string.Join(" ", Game.Graphics.GamePieces.ToArray().Select(p => $"{p.Tile & 0x1FF:X3}/{p.Size}p{p.Palette}@{p.X},{p.Y}")));
+        // --GBA_RAEUME=erster-letzter (hex): die Bauplaene dieser Raeume ins Protokoll
+        if (Game.Launch.Has("GBA_RAEUME") && _playing == 1)
+        {
+            var ends = Game.Launch.Get("GBA_RAEUME").Split('-').Select(v => Convert.ToInt32(v, 16)).ToArray();
+            for (int r = ends[0]; r <= ends[^1]; r++)
+            {
+                var d = Game.World.Rooms[(RoomId)r].Definition;
+                _ctx.Log($"RAUM {r:X} Wand {d.Layout} Boden {d.Floor1},{d.Floor2} Kacheln {d.TileSet} Farben {d.Palette} Figuren {d.SpriteGraphics} Bg {d.Background} | " + string.Join(" / ", d.Objects.Select((l, i) => string.Join(" ", l.Select(o => $"{o.B0:X2}{o.B1:X2}{o.B2:X2}:{(o.StretchableId?.ToString() ?? o.SingleId?.ToString() ?? o.SpecialId?.ToString())}@{o.X},{o.Y}+{o.SizeX},{o.SizeY}")) + " Tueren " + string.Join(" ", d.Doors[i].Select(t => $"{t.Side}{t.Position}{t.DoorType}")))));
+            }
+        }
+        // --GBA_MARKE=Name:1;...: Merkzeichen des Spielstands setzen, sobald es losgeht
+        if (Game.Launch.Has("GBA_MARKE") && _playing == 1)
+            foreach (var mark in Game.Launch.Get("GBA_MARKE").Split(';')) _ctx.FileData.Set(mark.Split(':')[0], int.Parse(mark.Split(':')[1]));
+        if (Game.Launch.Has("GBA_ZEIGE"))
+        {
+            string values = string.Join(" ", Game.Launch.Get("GBA_ZEIGE").Split(',').Select(a => $"{a}={Game.Memory.Byte(Convert.ToInt32(a, 16)):X2}")) + $" Mod-Gegenstand {Game.Items.Mods.Equipped?.Id ?? "-"}, hat {string.Join("+", Game.Items.Mods.Owned.Select(i => i.Id))}";
+            if (values != _values) _ctx.Log($"ZEIGE {_playing} ({frame}) {_values = values}");
+        }
         if (_playing == 1 && Game.Launch.Has("GBA_BESIEGT")) foreach (var boss in Palace.BossRooms) _mod.Bosses.Beat(boss);       // alle Bosse schon besiegt
         // --GBA_FERTIG=1: ein Spielstand, in dem alle Bosse des Spiels besiegt sind (Merker wie im Spielstand des Nutzers)
         if (_playing == 1 && Game.Launch.Has("GBA_FERTIG")) foreach (int r in new[] { 0xC8, 0x33, 7, 0x5A, 6, 0x29, 0xAC, 0xDE, 0x90, 0xA4, 0xD, 0x20 }) Game.Memory.Set_save_dung_info(r, (ushort)(Game.Memory.Get_save_dung_info(r) | 0x080F));
@@ -167,7 +206,7 @@ internal sealed class SelfTest
         if (_story) { Story(frame, name); return; }
         if (_tour.Length > 0) Walk(frame, here, name);
         // --GBA_RUHE=1: draussen verschwinden alle Figuren. --GBA_GESTOHLEN=2|3: als haette der Raubschleim diesen Schild gestohlen
-        if (Game.Launch.Has("GBA_RUHE") && !Game.World.IsIndoors) foreach (var s in Game.Actors.OfType<Sprite>().Where(s => s.Exists).ToArray()) s.Remove();
+        if (Game.Launch.Has("GBA_RUHE") && !Game.World.IsIndoors) foreach (var s in Game.Actors.OfType<Sprite>().Where(s => s.Exists && (int)s.GameType is < 0xD8 or > 0xE2).ToArray()) s.Remove();
         if (Game.Launch.Has("GBA_GESTOHLEN") && _playing > 61) { Game.Memory.link_shield_type = 0; _mod.LoseShield(int.Parse(Game.Launch.Get("GBA_GESTOHLEN"))); }
         // --GBA_KOENIG=60: der Helmasaurus-Koenig mit diesem Leben (hex), immer genau ueber Link
         if (Game.Launch.Has("GBA_KOENIG") && Game.Actors.OfType<Sprite>().FirstOrDefault(s => s.Exists && (int)s.GameType == 0x92) is { } helma)
@@ -563,6 +602,8 @@ internal sealed class SelfTest
             case '^': if (t == 0) Shot(k[1..]); end = 12; break;
             case 'W': end = int.Parse(k[1..]); break;
             case '=': if (t == 0) { var p = k[1..].Split('.'); Game.Memory.SetByte(Convert.ToInt32(p[0], 16), (byte)Convert.ToInt32(p[1], 16)); } end = 1; break;
+            case '>': if (t == 0) { _mod.Keeper.Free = true; var to = k[1..].Split('.'); _mod.Go(to[0], int.Parse(to[1]), int.Parse(to[2])); } end = 200; break;      // >88.15.26: in diesen Teil des Palasts
+            case '!': if (t == 0) { bool on = !_ctx.Settings.Get(k[1..], true); _ctx.Settings.Set(k[1..], on); _ctx.Log($"SCHALTER {k[1..]} {on}"); } end = 1; break;      // !GbaInventory: diesen Schalter umlegen
             case '?': if (t == 0) _ctx.Log($"SPEICHER {k[1..]} = " + string.Join(" ", k[1..].Split('.').Select(a => Game.Memory.Byte(Convert.ToInt32(a, 16)).ToString("X2"))) + $" M{Game.Memory.main_module_index:X}/{Game.Memory.submodule_index:X}/{Game.Memory.overworld_map_state:X} {Spot()}"); end = 1; break;
             default:
                 if (k[^1] == '*') { _kept |= Of(k[..^1]); end = 4; } else if (k[^1] == '!') { _kept &= ~Of(k[..^1]); end = 4; } else if (t < 3) _hold = Of(k);

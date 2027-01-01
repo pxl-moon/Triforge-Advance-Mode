@@ -33,6 +33,11 @@ internal sealed class GbaSounds(ModContext ctx)
     };
     private static readonly int[] s_palace = { 0x16, 0x15, 0x21, 0x22 };       // was im Palast und im Ende danach laeuft
 
+    // Das Lied des Titels ist im SNES-Spiel ein Stueck, auf dem GBA sind es zwei: 28 beim Triforce, und 01, sobald das Schwert bereitliegt (12F70C, am Ende von Schritt 5)
+    private const int Title = 0x01, TitleSword = 0x0F, Appearing = 5, Falling = 6;
+    private const int TitleLength = 600;             // so lange klingt das zweite Stueck, in Bildern (9,5 Sekunden und etwas Luft)
+    private int _step, _staying;
+
     private const int Settle = 90;                  // etwas spaeter zurueckspringen: dann ist der Anlauf verklungen und die Naht liegt mitten im Stueck
     private const float Loud = 0.5f, Aside = 0.6f;  // so laut wie die Toene des SNES-Spiels (Mittel ueber alle Paare gemessen)
 
@@ -168,16 +173,56 @@ internal sealed class GbaSounds(ModContext ctx)
         }
     }
 
+    // Zurueck zum Titel: Triforge (1.13.0 und 1.13.2) holt dabei den Musikbefehl der letzten Zwischensicherung in den SNES-Ton zurueck, und das Lied des
+    // Ortes faengt von vorn an und laeuft bis zum Triforce. Der Titel ist bis dahin still, im SNES-Spiel wie auf dem GBA; ein zweites Mal gesagt schadet es nicht
+    private static void Hush()
+    {
+        if (Game.Memory.main_module_index == 0 && Game.Memory.last_music_control == 0 && Game.Memory.music_control == 0) Game.Sound.PlayMusic(Tones.Stop);
+    }
+
+    // Nur wenn das erste Stueck schon vom GBA ist: das Lied des SNES-Spiels bringt seinen zweiten Teil selbst mit
+    private void SecondHalf()
+    {
+        var m = Game.Memory;
+        int step = m.main_module_index == 0 ? m.submodule_index : 0, before = _step;
+        _step = step;
+        // das SNES-Spiel geht frueher zur Vorgeschichte ueber als das GBA: der Titel bleibt stehen, bis das Stueck aus ist
+        if (_staying > 0 && (--_staying == 0 || step == 0)) { _staying = 0; Game.Ui.Title.Stays = false; }
+        if (before != Appearing || step != Falling || _playing.GetValueOrDefault(Title) == null || _playing.GetValueOrDefault(TitleSword) == null) return;
+        Game.Sound.PlayMusic((MusicTrack)TitleSword);
+        if (!Game.Ui.Title.Stays) { Game.Ui.Title.Stays = true; _staying = TitleLength; }       // haelt ihn eine andere Mod schon, bleibt das ihre Sache
+        if (Game.Launch.Has("GBA_KLANG")) ctx.Log($"KLANG Titel, zweites Stueck: {Track(TitleSword)}, davor {(int)Game.Sound.LastMusic:X2}");
+    }
+
+    private static readonly bool s_toneLog = Game.Launch.Has("GBA_TONLOG");
+    private string _tone;
+
+    // Testschalter: was Triforge gerade spielt und was im SNES-Ton steht, bei jeder Aenderung
+    private void ToneLog()
+    {
+        const System.Reflection.BindingFlags any = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+        var game = AppDomain.CurrentDomain.GetAssemblies().First(a => a.GetName().Name == "Triforge.Game");
+        Type Of(string n) => game.GetTypes().First(t => t.Name == n);
+        object Field(object o, string n) => (o as Type ?? o.GetType()).GetField(n, any).GetValue(o is Type ? null : o);
+        var audio = Of("Audio"); var player = Field(Field(Of("ZeldaRtl"), "Env"), "player"); var m = Game.Memory;
+        string now = $"M{m.main_module_index:X2}/{(m.main_module_index == 0 ? m.submodule_index : 0):X2} zuletzt {m.last_music_control:X2} laeuft {m.music_unk1:X2} ersetzt {Field(audio, "s_replacing")} aktiv {Field(audio, "s_modActive")} gemerkt {Field(audio, "s_gameTrackDuringMod"):X2} Port {((byte[])Field(audio, "g_apu_write"))[0]:X2} Eingang {((byte[])Field(player, "InputPorts"))[0]:X2} SNES {((byte[])Field(player, "PortToSnes"))[0]:X2} RAM {((byte[])Field(player, "Ram"))[1040]:X2}";
+        if (now != _tone) ctx.Log("TON " + (_tone = now));
+    }
+
     /// <summary>Jedes Bild: die Musik einsetzen, sobald ein Stueck fertig ist, und zuruecknehmen, wenn sie nicht mehr gilt.</summary>
     public void Frame(bool palace)
     {
+        if (s_toneLog) ToneLog();
+        Hush();
         if (_pack == null) return;
         bool all = Music && !OnlyPalace;
         _here = palace;
+        SecondHalf();
         foreach (var (track, (piece, from, round)) in s_music)
         {
             string name = Track(track);
-            bool wanted = (all || Music && _here && s_palace.Contains(track)) && _done.ContainsKey(name);
+            if (track == Title && Game.Memory.main_module_index == 0 && (int)Game.Sound.LastMusic == Title) continue;       // nicht mitten im Titel: der zweite Teil faenge sonst mit dem ersten an
+            bool wanted = (all || Music && _here && s_palace.Contains(track)) && _done.ContainsKey(name) && (track != Title || _done.ContainsKey(Track(TitleSword)));
             string path = wanted ? _pack.Tone(name) : null;
             if (_playing.GetValueOrDefault(track) == path) continue;
             if (path == null) Game.Sound.ResetMusic((MusicTrack)track);

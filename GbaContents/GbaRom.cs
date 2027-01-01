@@ -68,6 +68,17 @@ public sealed partial class GbaRom
     }
 
     /// <summary>
+    /// Der neunte Landeplatz der Floete: Gebiet, X und Y von Link. Die Tafel (Europa 1522E4, je 20 Byte) beginnt in jeder Fassung
+    /// mit denselben acht Plaetzen.
+    /// </summary>
+    public ushort[] FluteSpot()
+    {
+        int table = _rom.AsSpan().IndexOf(new byte[] { 3, 0, 9, 6, 0xF0, 2, 0x33, 3, 0x78, 6 }), ninth = table + 8 * 20;
+        if (table < 0) throw new InvalidDataException("Die Landeplaetze der Floete fehlen");
+        return new[] { (ushort)Word(ninth), (ushort)Word(ninth + 8), (ushort)Word(ninth + 6) };
+    }
+
+    /// <summary>
     /// Die Buchstaben der Etage (<see cref="FloorSign.Letters"/>), je 8 x 16, Farbnummern: 6 weiss, 7 schwarzer Rand. Sie liegen in den Blaettern des Menues,
     /// oben und unten getrennt: 561 und 563 deutsch, 554 englisch, in jeder Fassung an derselben Stelle der Tabelle.
     /// </summary>

@@ -39,6 +39,9 @@ internal sealed class Doorkeeper
     /// auf Wunsch des Nutzers die Aufgabe des Holzfaellers.
     /// </summary>
     internal Func<bool> Worthy = () => true;
+    internal Func<bool> Earned = () => true;          // ohne die Testhilfe
+    internal Action Admits = () => { };
+    internal bool Fair => Earned();
     public bool Paid
     {
         get => _ctx.FileData.Get(PaidKey, 0) != 0;
@@ -178,6 +181,7 @@ internal sealed class Doorkeeper
         Game.Link.Rupees -= Price;                                          // die ROM nimmt das Geld, bevor sie nachsieht, wen sie vor sich hat
         if (!Worthy()) { Game.Texts.Show(_reject); return; }
         Paid = true;
+        Admits();
         Game.Texts.Show(_thanks);
         _leaving = 1;
     }

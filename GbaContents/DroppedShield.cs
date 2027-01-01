@@ -32,7 +32,7 @@ internal sealed class DroppedShield : ILook
     }
 
     // in den Farben, die gerade gelten: ohne GBA-Farben also die des SNES-Spiels
-    private ModImage Picture()
+    internal ModImage Picture()
     {
         var colors = Enumerable.Range(0, Kinds * 16).Select(i => (int)Game.Memory.main_palette_buffer[128 + 16 * (2 + i / 16) + i % 16]).ToArray();
         int look = colors.Aggregate(0, HashCode.Combine);

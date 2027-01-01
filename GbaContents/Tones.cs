@@ -12,7 +12,7 @@ internal static class Tones
     public static readonly string[] Files = { "18", "4E", "4F", "d1", "d2", "m21" };
 
     /// <summary>Musik im Palast: die ROM spielt 10 (steht am Eingang 85), 0D bei Bossen, 1F am Ende. Es sind dieselben Stuecke wie diese des SNES.</summary>
-    public const MusicTrack Palace = (MusicTrack)0x16, Boss = (MusicTrack)0x15, Ending = (MusicTrack)0x21, Silent = (MusicTrack)0xF1;
+    public const MusicTrack Palace = (MusicTrack)0x16, Boss = (MusicTrack)0x15, Ending = (MusicTrack)0x21, Silent = (MusicTrack)0xF1, Stop = (MusicTrack)0xF0;
 
     public const SoundEffect Whoosh = (SoundEffect)0x109;      // Bumerang (ROM 1D)
     public const SoundEffect Bomb = (SoundEffect)0x10C;        // Explosion (29)

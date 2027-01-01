@@ -11,7 +11,7 @@ internal sealed class LikeLike : ModSpriteType
     private const int Stalks = 0, Holds = 1, Flees = 2, Flies = 3;
 
     /// <summary>Was er sich merkt (Klasse mit Feldern: so kommt es in Spielstaende).</summary>
-    public sealed class Mind { public int State, Wait, Rest, Shield, Angle, Clock; }
+    public sealed class Mind { public int State, Wait, Rest, Shield, Angle, Clock, HomeX, HomeY; public bool Sleeps, Away; }
 
     private readonly ModContext _ctx;
     private ModImage _picture, _struck;
@@ -24,6 +24,7 @@ internal sealed class LikeLike : ModSpriteType
     {
         _ctx = ctx;
         Game.Events.World.RoomEntered.Subscribe(e => { if (_alive.Values.Any(a => a.State == Holds)) Free(); _drops.Clear(); _alive.Clear(); });
+        Game.Events.World.AreaEntered.Subscribe(e => { if (_alive.Values.Any(a => a.State == Holds)) Free(); _drops.Clear(); _alive.Clear(); });
         Game.Events.Frame.Ended.Subscribe(e => { Drop(); Show(); });
     }
 
@@ -41,6 +42,7 @@ internal sealed class LikeLike : ModSpriteType
     {
         var m = s.Data<Mind>();
         m.Clock++;
+        if (!Game.World.IsIndoors && Rests(s, m)) { _alive.Remove(s); return; }
         if (m.State == Holds && s.IsHit) Release(s, m, false);
         if (m.Wait > 0) m.Wait--;
         if (m.Rest > 0) m.Rest--;
@@ -53,6 +55,25 @@ internal sealed class LikeLike : ModSpriteType
             default: Fly(s, m); break;
         }
         if (s.Exists) _alive[s] = (m.State, m.Shield, s.X, s.Y, s.Floor); else _alive.Remove(s);
+    }
+
+    // Draussen verschwindet eine Figur, sobald sie 64 Punkte aus dem Bild ist, und steht wieder an ihrem Platz, wenn der ins Bild kommt (ROM CC02C, wie im SNES-Spiel).
+    // Triforge setzt die einer Mod alle auf einmal: bis dahin schlaeft er dort
+    private static bool Rests(Sprite s, Mind m)
+    {
+        if (m.HomeX == 0) (m.HomeX, m.HomeY, m.Sleeps, m.Away) = (s.X, s.Y, true, true);
+        static bool Near(int x, int y) => x - Game.Memory.BG2HOFS_copy2 is >= -64 and < 304 && y - Game.Memory.BG2VOFS_copy2 is >= -64 and < 304;
+        if (!m.Sleeps)
+        {
+            if (Near(s.X, s.Y)) return false;
+            (s.X, s.Y, s.Z, s.VelocityX, s.VelocityY, s.VelocityZ, s.Invincible) = (m.HomeX, m.HomeY, 0, 0, 0, 0, false);
+            (m.State, m.Wait, m.Rest, m.Shield, m.Angle, m.Sleeps, m.Away) = (Stalks, 0, 0, 0, 0, true, false);
+            s.Health = 12;
+        }
+        bool near = Near(m.HomeX, m.HomeY);
+        m.Away |= !near;
+        if (near && m.Away) m.Sleeps = false;
+        return m.Sleeps;
     }
 
     // ROM C2DAC, dasselbe wie im SNES-Spiel: Schwert und Bumper (D9A94) stossen ihn weg, seine Routine wartet so lange. Nach einem harten Stoss steht er noch kurz
@@ -77,6 +98,9 @@ internal sealed class LikeLike : ModSpriteType
 
     /// <summary>Der Schild, den er zuletzt genommen hat, bis zum naechsten Eintritt in den Palast.</summary>
     public int Taken { get; set; }
+
+    /// <summary>Er hat diesen Schild genommen (1 bis 3).</summary>
+    public event Action<int> Stole;
 
     // ROM 114B30: auch wenn Link nach einem Treffer noch blinkt. Ohne Schild (0200233E) packt er nicht zu, in allen drei Fassungen
     private static bool CanGrab(Mind m) => m.Rest == 0 && Game.Memory.link_shield_type != 0 && Game.Memory.link_health_current != 0
@@ -128,6 +152,7 @@ internal sealed class LikeLike : ModSpriteType
         {
             Taken = m.Shield = Game.Memory.link_shield_type;
             Game.Memory.link_shield_type = 0;
+            Stole?.Invoke(m.Shield);
             m.State = Flees;
             m.Wait = 0xFF;
             s.PlaySound(SoundEffect.CaneMagic);
@@ -208,6 +233,7 @@ internal sealed class LikeLike : ModSpriteType
     {
         if (_picture == null) return;
         var m = s.Data<Mind>();
+        if (m.Sleeps) return;
         int frame = (s.Slot + m.Clock >> (m.State == Stalks ? 4 : 2) ^ 1) & 1;
         s.DrawPriority = m.State == Flies ? 3 : 2;
         if (m.State == Holds) Swallow();

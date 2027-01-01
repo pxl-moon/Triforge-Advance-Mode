@@ -4,6 +4,45 @@
 
 What changed in each version of Advance Mode, newest first.
 
+## 0.9.9
+
+Everything new since 0.5.48, and every part has its own switch. This is still an early test version. It includes 0.6.0 to 0.9.8, which were
+not released on their own.
+
+**New content, on in both presets**
+
+- **Shield shop** beside the pyramid: small shield 50, Red Shield 500 rupees. If a Like Like has eaten your Mirror Shield, you get it back
+  there for 100.
+- **Four Like Likes** to the left of the pyramid.
+- **New shop in the Village of Outcasts:** bee 8, fairy 77, golden bee 88 rupees. The golden one is only for sale after you have shown the
+  owner one yourself.
+- **Ninth flute landing place** above Turtle Rock, once Turtle Rock in the Dark World is open.
+- **Keep the shovel:** it stays when Link gets the flute.
+- **Digging in all four directions,** with finds as on the GBA (heart, small magic jar, rupee) and three one-time treasures. Grass at the
+  edge of trees can be dug up too.
+- **62 achievements** of the GBA version on RetroAchievements, in Triforge's own achievement list, with the same titles and texts. The
+  conditions are rebuilt. This is not an official set, and there are no RetroAchievements points.
+
+**As on the GBA, on in GBA Mode**
+
+- **GBA inventory:** green brackets, all four bottles, shovel and flute in separate places, the four swords in the palace. Pictures and
+  words come from your ROM.
+- **Digging as fast as on the GBA.**
+
+**Optional, off by default**
+
+- **Bonus set** with 19 hard achievements.
+- **Green GBA brackets in the SNES inventory** instead of the circle.
+
+**Fixed**
+
+- Title screen: with the GBA music, the second piece plays too. After "Return to title screen", the wrong music no longer plays.
+- The text box sits in the middle in widescreen and in the tall picture. It has its own switch.
+- Hurricane Spin against the four Links: when they parry, Link bounces back. In the middle of their strike he keeps spinning.
+
+Checked in separate test runs with Triforge 1.13.0, and briefly with 1.14.0. The achievements and the change to the Hurricane Spin have not
+been tried in normal play yet.
+
 ## 0.5.48
 
 The fixes from 0.5.44 have now been checked in the game with Triforge 1.13.0, and they work. This is still an early test version. It includes

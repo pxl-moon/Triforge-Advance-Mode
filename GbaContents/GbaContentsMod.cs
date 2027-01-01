@@ -48,6 +48,10 @@ public sealed class GbaContentsMod : Mod
     internal Doorkeeper Keeper;
     private Hud _hud;
     private Inventory _inventory;
+    private GbaInventory _board;
+    private RetroSet _feats;
+    private Shovel _shovel;
+    private Digging _digging;
     private Icons _icons;
     private Outside _outside;
     private LikeLike _likeLike;
@@ -66,6 +70,9 @@ public sealed class GbaContentsMod : Mod
     private Counters _counters;
     private Maple _maple;
     private Bird _bird;
+    private FluteSpot _spot;
+    private Prowlers _prowlers;
+    private Shops _shops;
     private Title _title;
     private Texts _texts;
     private Presets _presets;
@@ -114,19 +121,30 @@ public sealed class GbaContentsMod : Mod
         _signs = new Signs(this, ctx);
         _maple = new Maple(ctx);
         _bird = new Bird(ctx);
+        _spot = new FluteSpot(ctx);
+        _prowlers = new Prowlers(ctx, _likeLike);
+        _shops = new Shops(ctx, _likeLike);
         _title = new Title(ctx);
         Game.Ui.Hud.AddFixed(_title.Paint);
         _texts = new Texts(ctx);
         Lumberjack = new Lumberjack(ctx);                                  // vor den Toenen: er tauscht den Ton fuer "falsch"
         _statues = ctx.RegisterSprite(new Statues(ctx));
         _hurricane = new Hurricane(ctx, () => _ready && (Lumberjack.Done || Game.Launch.Has("GBA_WIRBEL")));       // Testschalter
-        Keeper.Worthy = () => Easy || Game.Memory.death_var2 != 0xFFFF && Lumberjack.Done;                          // die ROM fragt dieselbe Stelle: Ganon ist besiegt
+        Keeper.Earned = () => Game.Memory.death_var2 != 0xFFFF && Lumberjack.Done;                          // die ROM fragt dieselbe Stelle: Ganon ist besiegt
+        Keeper.Worthy = () => Easy || Keeper.Earned();
         _quests = new QuestBook(this, ctx, () => Keeper.Worthy());
         _sounds = new GbaSounds(ctx);
         Colors = new GbaColors(ctx, () => { if (_ready) Switch(Chosen); });
         _sounds.Start();
         _icons = new Icons(ctx);
-        _inventory = new Inventory(() => Here != null, () => Game.Launch.Has("GBA_SCHWERTER") ? int.Parse(Game.Launch.Get("GBA_SCHWERTER")) : Swords.Taken, () => Lumberjack.Basket, () => _texts.Named);       // Testschalter
+        Func<int> swords = () => Game.Launch.Has("GBA_SCHWERTER") ? int.Parse(Game.Launch.Get("GBA_SCHWERTER")) : Swords.Taken;       // Testschalter
+        _inventory = new Inventory(() => Here != null, swords, () => Lumberjack.Basket, () => _texts.Named);
+        _digging = new Digging(ctx, () => _hud.On);
+        _shovel = ctx.RegisterItem(new Shovel(ctx, _icons, _digging));
+        _shovel.Start();
+        _board = new GbaInventory(ctx, () => Here != null, swords, () => Lumberjack.Basket, () => _hud.Whole, () => _hud.On, _shovel);
+        _feats = new RetroSet(this, ctx, Emblem);
+        Keeper.Admits = () => _feats.Admitted(Keeper.Fair);
         Ending = new Ending(this, ctx, _counters = new Counters(ctx));
         s_circle = ctx.Log;
         for (int i = 0; i < Palace.Parts.Length; i++)
@@ -168,17 +186,21 @@ public sealed class GbaContentsMod : Mod
             if (_ready) _dive.Frame(Here != null);
             _signs.Frame();
             _counters.Frame();
-            _icons.Frame();
+            if (_ready) { _shovel.Frame(); _digging.Frame(); }
+            bool board = _ready && _board.Frame();
+            _icons.Frame(!board);
             if (Game.Launch.Has("GBA_VIERTEL")) Game.Memory.link_magic_consumption = 2;       // Testschalter
             _digits.Frame();
-            _inventory.Frame();
+            if (!board) _inventory.Frame();
             _maple.Frame();
-            if (_ready) { _bird.Frame(); _title.Frame(); _texts.Frame(); }
+            if (_ready) { _bird.Frame(); _shops.Frame(); _spot.Frame(); _title.Frame(); _texts.Frame(); }
             if (_ready) { Lumberjack.Frame(); _hurricane.Frame(); _quests.Frame(); }
+            _feats.Frame();
             Colors.Frame();
             if (Here == null && Colors.Sparks) Sparks();
             _sounds.Frame(Here != null || Ending.Runs);
             Ending.Frame();
+            List();
             if (Game.Launch.Has("GBA_MENUE") && _ready && Game.World.IsPlaying && ++_shownMenu == 60)       // Testschalter: das Menue der Mod mit diesen Gruppen offen, "*" alle
             {
                 foreach (string name in Game.Launch.Get("GBA_MENUE").Split(',')) _unfolded.Add(name);
@@ -270,12 +292,23 @@ public sealed class GbaContentsMod : Mod
             .Add("CutSigns", () => _signs.On, v => _signs.On = v, true, true)
             .Add("Maple", () => _maple.On, v => _maple.On = v, true, true)
             .Add("BirdFrames", () => _bird.On, v => _bird.On = v, true, true)
+            .Add("FluteNinth", () => _spot.On, v => _spot.On = v, true, true)
+            .Add("KeepShovel", () => _shovel.On, v => _shovel.On = v, true, true)
+            .Add("DigFourWays", () => _digging.FourWays, v => _digging.FourWays = v, true, true)
+            .Add("DigFinds", () => _digging.Finds, v => _digging.Finds = v, true, true)
+            .Add("DigSpeed", () => _digging.Quick, v => _digging.Quick = v, false, true)
+            .Add("PyramidLikeLikes", () => _prowlers.On, v => _prowlers.On = v, true, true)
+            .Add("ShieldShop", () => _shops.Shields, v => _shops.Shields = v, true, true)
+            .Add("BeeShop", () => _shops.Bees, v => _shops.Bees = v, true, true)
             .Add("QuestBook", () => _quests.On, v => _quests.On = v, true, true)
+            .Add("RetroSet", () => _feats.On, v => _feats.On = v, true, true)
+            .Add("RetroBonus", () => _feats.More, v => _feats.More = v, false, false)
             .Add("TitleGold", () => _title.Gold, v => _title.Gold = v, true, true)
             .Add("TitleSword", () => _title.Blade, v => _title.Blade = v, false, true)
             .Add("TitleStart", () => _title.Start, v => _title.Start = v, false, true)
             .Add("TitleRest", () => _title.Rest, v => _title.Rest = v, false, true)
             .Add("TitleLabel", () => _title.Label, v => _title.Label = v, true, true)
+            .Add("TextCenter", () => _text.Centered, v => _text.Centered = v, true, true)
             .Add("TextsWhole", () => _texts.Whole, v => _texts.Whole = v, false, true)
             .Add("TextsNames", () => _texts.Named, v => _texts.Named = v, false, true)
             .Add("GbaVoice", () => _sounds.Voice, v => _sounds.Voice = v, false, true)
@@ -292,6 +325,8 @@ public sealed class GbaContentsMod : Mod
             .Add("GbaHud", () => _hud.On, v => _hud.On = v, false, true)
             .Add("GbaHudBreite", () => (int)(_hud.On && Hud.IsWide ? _hud.Chosen : Hud.Width.Gba), v => _hud.Chosen = (Hud.Width)v, (int)Hud.Width.Gba, (int)Hud.Width.Gba)
             .Add("HerzWort", () => _hud.Word, v => _hud.Word = v, true, false)
+            .Add("GbaInventory", () => _board.On, v => _board.On = v, false, true)
+            .Add("GbaBrackets", () => _board.Brackets, v => _board.Brackets = v, false, false)
             .Add("GbaZahlen", () => _digits.On, v => _digits.On = v, false, true)
             .Add("Nameplates", () => _plate.Dungeons, v => _plate.Dungeons = v, false, true)
             .Add("FillOutside", () => _outside.On, v => _outside.On = v, false, false);
@@ -308,8 +343,8 @@ public sealed class GbaContentsMod : Mod
             }), Say.Two("A Link to the Past & Four Swords aus Europa, den USA oder Japan. Sie wird einmal entpackt und liegt dann fertig im Ordner der Mod, nur auf deinem Gerät.", "A Link to the Past & Four Swords from Europe, the USA or Japan. It is unpacked once and then stays in the mod's folder, on your device only."))
             .Choice(Say.Two("GBA-Fassung", "GBA version"), GbaPack.Known(Roms).Select(k => (k.Sha1, Say.Region(k.Region))).DefaultIfEmpty(("", Say.Two("Keine", "None"))).ToArray(), () => Chosen, Switch, Say.Two("Welche deiner entpackten GBA-ROMs die Mod nimmt. Die Fassungen unterscheiden sich vor allem in Sprache und Texten.", "Which of your unpacked GBA ROMs the mod uses. The versions differ mostly in language and texts."), () => GbaPack.Known(Roms).Count > 1);
         menu.Choice(Say.Two("Voreinstellung", "Preset"), new[] { (Presets.Kind.New, "Only New Content"), (Presets.Kind.Gba, "GBA Mode"), (Presets.Kind.Custom, "Custom") }, () => _presets.Now, _presets.Choose,
-            Say.Two("Only New Content: der Palast, der Holzfäller, Tauchen, Maple, der Vogel, zerschlagene Schilder, die Nebenquests im Quest-Buch und im Titelbild der goldene Schriftzug mit der Jahreszeile des GBA; sonst bleibt alles wie im SNES-Spiel. GBA Mode: dazu Titelbild, alle Texte, Farben, Bilder, Anzeige, Bildgröße und Klang wie auf dem GBA. Custom: deine eigene Auswahl. Sie gilt von selbst, sobald du einen Schalter änderst.",
-                "Only New Content: the palace, the lumberjack, diving, Maple, the bird, cut signs, the side quests in the quest book and, on the title screen, the golden subtitle with the GBA's copyright line; everything else stays as in the SNES game. GBA Mode: also title screen, all texts, colors, graphics, HUD, screen size and sound as on the GBA. Custom: your own choice. It applies by itself as soon as you change a switch."));
+            Say.Two("Only New Content: der Palast, der Holzfäller, Tauchen, Maple, der Vogel, zerschlagene Schilder, die Schaufel neben der Flöte, Graben in alle vier Richtungen mit Funden, der Schildladen mit den Raubschleimen an der Pyramide, der neue Laden im Dorf der Verstoßenen, die Nebenquests im Quest-Buch, die Erfolge der GBA-Fassung und im Titelbild der goldene Schriftzug mit der Jahreszeile des GBA; sonst bleibt alles wie im SNES-Spiel. GBA Mode: dazu Titelbild, alle Texte, Farben, Bilder, Anzeige, Bildgröße und Klang wie auf dem GBA. Custom: deine eigene Auswahl. Sie gilt von selbst, sobald du einen Schalter änderst.",
+                "Only New Content: the palace, the lumberjack, diving, Maple, the bird, cut signs, the shovel next to the flute, digging in all four directions with finds, the shield shop and the Like Likes at the pyramid, the new shop in the Village of Outcasts, the side quests in the quest book, the achievements of the GBA version and, on the title screen, the golden subtitle with the GBA's copyright line; everything else stays as in the SNES game. GBA Mode: also title screen, all texts, colors, graphics, HUD, screen size and sound as on the GBA. Custom: your own choice. It applies by itself as soon as you change a switch."));
         Group(menu, "Palast der vier Schwerter", "Palace of the Four Sword", Say.Two("Der Palast in der Schattenwelt mit seinen Gegnern und Bossen.", "The palace in the Dark World with its enemies and bosses."), m => m
             .Toggle(Say.Two("   Zugang zum Palast", "   Access to the palace"), () => Open, v => _ctx.Settings.Set("PalaceOpen", v), Say.Two("An: Die Öffnung in der Pyramide führt in den Palast. Der Türsteher lässt Link erst weiter, wenn Ganon besiegt ist und die zehn Rätsel des Holzfällers gelöst sind. Aus: Die Öffnung ist da, führt aber nirgendwohin.", "On: the opening in the pyramid leads into the palace. The doorkeeper only lets Link pass once Ganon is beaten and the lumberjack's ten riddles are solved. Off: the opening is there but leads nowhere."))
             .Toggle(Say.Two("   Gegner im Palast", "   Enemies in the palace"), () => _ctx.Settings.Get("PalaceEnemies", true), PutEnemies, Say.Two("Die Gegner stehen, wo sie in deiner ROM stehen, dazu der Raubschleim des GBA. Gilt ab dem nächsten Betreten eines Raums.", "The enemies stand where your ROM puts them, including the GBA's Like Like. Takes effect the next time you enter a room."), () => _ready)
@@ -319,11 +354,19 @@ public sealed class GbaContentsMod : Mod
             .Toggle(Say.Two("      Bosse: Treffer und Tod hellgrau", "      Bosses flash light gray"), () => BossGray, v => _ctx.Settings.Set("PalaceBossGray", v), Say.Two("Helmasaurus, Arrghus, Mothula und Blind werden wie auf dem GBA hellgrau, wenn sie getroffen werden und wenn sie sterben. Aus: Sie blitzen dabei bunt wie die anderen Bosse im Spiel. Ohne deine Wahl gilt es nur mit GBA-Farben.", "The Helmasaur King, Arrghus, Mothula and Blind turn light gray when hit and when they die, as on the GBA. Off: they flash in many colors, like the other bosses in the game. Unless you choose, it is on only with GBA colors."), () => BossLooksOn)
             .Toggle(Say.Two("      Bosse wie auf dem GBA", "      Bosses fight as on the GBA"), () => BossRulesOn, v => _ctx.Settings.Set("PalaceBossRules", v), Say.Two("Die vier Bosse kämpfen wie im Palast des GBA: Blind als Onkel, drei Mothulas, Arrghus unter Strom, die Maske des Helmasaur-Königs wächst nach. Aus: Sie kämpfen wie im SNES-Spiel. Gilt ab dem nächsten Betreten des Raums.", "The four bosses fight as in the GBA palace: Blind poses as Link's uncle, there are three Mothulas, Arrghus is electrified, the Helmasaur King's mask grows back. Off: they fight as on the SNES. Takes effect the next time you enter the room."), () => _ready)
             .Toggle(Say.Two("   Strömung im HD-Wasser", "   Current in HD water"), () => _water.ShowsCurrent, v => _water.ShowsCurrent = v, Say.Two("Im Wasserraum des Palasts zieht das Wasser Link nach unten. An: Auch im HD-Wasser ist zu sehen, wie stark, mit brennender Fackel schwächer. Nur mit Triforges HD-Wasser.", "In the palace's water room, the water pulls Link down. On: HD water also shows how strongly; it is weaker while the torch is lit. Only with Triforge's HD water."), () => PictureSettings.HdWater));
-        Group(menu, "Neue Möglichkeiten", "New abilities", Say.Two("Was es im SNES-Spiel nicht gibt: Tauchen, Schilder zerschlagen, Maple, der Vogel mit drei Bildern, Einträge im Quest-Buch.", "What the SNES game does not have: diving, cutting signs, Maple, the bird with three frames, entries in the quest book."), m => m
+        Group(menu, "Neue Möglichkeiten", "New abilities", Say.Two("Was es im SNES-Spiel nicht gibt: Tauchen, Schilder zerschlagen, Maple, der Vogel mit drei Bildern, ein neunter Landeplatz der Flöte, die Schaufel neben der Flöte, Graben in alle vier Richtungen mit Funden, der Schildladen, der neue Laden im Dorf der Verstoßenen, Einträge im Quest-Buch.", "What the SNES game does not have: diving, cutting signs, Maple, the bird with three frames, a ninth flute landing place, the shovel next to the flute, digging in all four directions with finds, the shield shop, the new shop in the Village of Outcasts, entries in the quest book."), m => m
             .Choice(Say.Two("   Tauchen mit den Flossen", "   Diving with the flippers"), new[] { (Dive.Where.Off, Say.Two("Aus", "Off")), (Dive.Where.Palace, Say.Two("Im Palast", "In the palace")), (Dive.Where.Everywhere, Say.Two("Überall", "Everywhere")) }, () => _dive.Allowed, v => _dive.Allowed = v, Say.Two("Beim Schwimmen B (Schwert) drücken: Link taucht wie auf dem GBA kurz unter und nichts trifft ihn. Mit A schwimmt er, ohne zu tauchen. Überall: auch draußen, im SNES-Spiel gibt es das nicht.", "Press B (sword) while swimming: Link ducks under water for a moment, as on the GBA, and nothing hits him. With A he swims without diving. Everywhere: outside too, which the SNES game does not have."))
             .Toggle(Say.Two("   Schilder zerschlagen", "   Cutting signs"), () => _signs.On, v => _signs.On = v, Say.Two("Wie auf dem GBA: Ab dem Master-Schwert zerschlägt Link Schilder mit dem Schwert, auch beim Wirbeln und Rennen. Das Kämpferschwert reicht nicht. Im SNES-Spiel gibt es das nicht.", "As on the GBA: from the Master Sword on, Link cuts signs with his sword, also while spinning or dashing. The Fighter's Sword is not enough. The SNES game does not have this."))
             .Toggle(Say.Two("   Maple in der Hexenhütte", "   Maple in the witch's hut"), () => _maple.On, v => _maple.On = v, Say.Two("Hinter dem Tresen der Hexenhütte sitzt Maple wie auf dem GBA. Ihr Bild kommt aus deiner ROM, Angebot und Ablauf bleiben gleich.", "Maple sits behind the counter of the witch's hut, as on the GBA. Her picture comes from your ROM; what is for sale and how it works stay the same."), () => _ready)
             .Toggle(Say.Two("   Vogel mit drei Flügelbildern", "   Bird flaps in three frames"), () => _bird.On, v => _bird.On = v, Say.Two("Der Vogel der Flöte schlägt wie auf dem GBA mit drei Bildern. Im SNES-Spiel sind nur zwei davon zu sehen, obwohl alle drei da sind.", "The flute's bird flaps in three frames, as on the GBA. The SNES game shows only two of them, although it has all three."))
+            .Toggle(Say.Two("   Neunter Landeplatz der Flöte", "   Ninth flute landing place"), () => _spot.On, v => _spot.On = v, Say.Two("Der Vogel der Flöte bringt Link auch auf den Berg über dem Schildkrötenfelsen, wie auf dem GBA. Der Platz steht auf der Karte, sobald der Schildkrötenfelsen in der Schattenwelt offen ist.", "The flute's bird also takes Link to the mountain above Turtle Rock, as on the GBA. The place is on the map once Turtle Rock in the Dark World is open."), () => _ready)
+            .Toggle(Say.Two("   Schaufel behalten", "   Keep the shovel"), () => _shovel.On, v => _shovel.On = v, Say.Two("Wie auf dem GBA behält Link die Schaufel, wenn er die Flöte bekommt. Hat er die Flöte schon, ist die Schaufel gleich wieder da. Im GBA-Inventar liegt sie auf ihrem eigenen Platz, im Inventar des SNES-Spiels auf der Seite hinter dem letzten Gegenstand. Läuft die Mod „Keep The Shovel“ mit, übernimmt sie das.", "As on the GBA, Link keeps the shovel when he gets the flute. If he already has the flute, the shovel is back at once. In the GBA inventory it has its own place; in the SNES game's inventory it is on the page after the last item. If the mod \"Keep The Shovel\" is running, that mod takes care of it."), () => _ready && _shovel.Free)
+            .Toggle(Say.Two("   Graben in vier Richtungen", "   Digging in four directions"), () => _digging.FourWays, v => _digging.FourWays = v, Say.Two("Wie auf dem GBA gräbt Link auch nach oben und unten, dort, wo er hinsieht, mit eigenen Bildern aus deiner ROM. Im SNES-Spiel gräbt er immer nur links oder rechts neben sich. Läuft die Mod „Keep the Shovel“ mit, übernimmt sie das.", "As on the GBA, Link also digs up and down, where he is looking, with pictures of his own from your ROM. In the SNES game he only ever digs to his left or right. If the mod \"Keep the Shovel\" is running, it takes over."), () => _ready)
+            .Toggle(Say.Two("   Funde beim Graben", "   Finds while digging"), () => _digging.Finds, v => _digging.Finds = v, Say.Two("Wie auf dem GBA springt beim Graben manchmal ein Herz, ein kleiner Zauberkrug oder ein Rubin aus der Erde, und an drei Stellen liegt einmalig ein ganzer Haufen Rubine. Im SNES-Spiel findet man nur beim Grabespiel etwas. Läuft die Mod „Keep the Shovel“ mit, gelten deren Funde, dazu unsere drei Haufen.", "As on the GBA, a heart, a small magic jar or a rupee sometimes pops out of the earth, and in three places a whole pile of rupees lies buried once. In the SNES game only the digging game has finds. If the mod \"Keep the Shovel\" is running, its finds apply, plus our three piles."), () => _ready)
+            .Toggle(Say.Two("   Graben so schnell wie auf dem GBA", "   Digging as fast as on the GBA"), () => _digging.Quick, v => _digging.Quick = v, Say.Two("Link ist mit einem Loch etwas schneller fertig, in 29 statt 41 Bildern.", "Link finishes a hole a little faster, in 29 instead of 41 frames."), () => _ready)
+            .Toggle(Say.Two("   Raubschleime an der Pyramide", "   Like Likes at the pyramid"), () => _prowlers.On, v => _prowlers.On = v, Say.Two("Links neben der Pyramide der Schattenwelt kriechen wie auf dem GBA vier Raubschleime. Sie halten Link fest und fressen seinen Schild. Gilt ab dem nächsten Betreten des Gebiets. Im SNES-Spiel gibt es sie nicht.", "Four Like Likes creep about to the left of the Dark World's pyramid, as on the GBA. They hold Link and eat his shield. Applies the next time you enter the area. The SNES game does not have them."), () => _ready)
+            .Toggle(Say.Two("   Schildladen an der Pyramide", "   Shield shop at the pyramid"), () => _shops.Shields, v => _shops.Shields = v, Say.Two("Der Laden neben der Pyramide verkauft wie auf dem GBA Schilde: den einfachen für 50 Rubine und den Feuerschild für 500. Hat ein Raubschleim deinen Spiegelschild gefressen, gibt es ihn hier für 100 zurück, und der Feuerschild kostet nur noch 70. Im SNES-Spiel liegen dort Feuerschild, Biene und Pfeile.", "The shop beside the pyramid sells shields, as on the GBA: the small one for 50 rupees and the Red Shield for 500. If a Like Like has eaten your Mirror Shield, you get it back here for 100, and the Red Shield costs only 70. In the SNES game this shop has the Red Shield, a bee and arrows."), () => _ready)
+            .Toggle(Say.Two("   Neuer Laden im Dorf der Verstoßenen", "   New shop in the Village of Outcasts"), () => _shops.Bees, v => _shops.Bees = v, Say.Two("Im Dorf steht wie auf dem GBA ein Haus, wo im SNES-Spiel nur Trümmer liegen. Darin gibt es eine Biene für 8 und eine Fee für 77 Rubine. Die goldene Biene verkauft der Händler erst, wenn du ihm selbst eine gezeigt hast, dann für 88. Haus und Einrichtung stehen wie in deiner ROM.", "As on the GBA, a house stands in the village where the SNES game has only ruins. It sells a bee for 8 and a fairy for 77 rupees. The owner sells the golden bee only after you have shown him one yourself, then for 88. House and furniture stand as in your ROM."), () => _ready)
             .Toggle(Say.Two("   Nebenquests im Quest-Buch", "   Side quests in the quest book"), () => _quests.On, v => _quests.On = v, Say.Two("Die Rätsel des Holzfällers und der Palast stehen im Quest-Buch, sobald sie offenstehen. Das Buch findest du auf der Seite der Mod unter „Advance Mode“. Dort kannst du eine Quest auch in der Anzeige und auf der Karte zeigen lassen.", "The lumberjack's riddles and the palace are in the quest book as soon as they are open. You find the book on the mod's page, below \"Advance Mode\". There you can also show a quest on the HUD and the map.")));
         Group(menu, "Klang", "Sound", Say.Two("Links Stimme, Geräusche und Musik vom GBA. Alles einzeln wählbar.", "Link's voice, sound effects and music from the GBA. Each has its own switch."), m => m
             .Toggle(Say.Two("   Links Stimme", "   Link's voice"), () => _sounds.Voice, v => _sounds.Voice = v, Say.Two("Link ruft wie auf dem GBA: beim Schlagen, Wirbeln, Springen, Fallen und wenn er getroffen wird. Die Rufe entstehen aus deiner ROM.", "Link shouts as on the GBA: when he strikes, spins, jumps, falls or gets hit. The shouts are made from your ROM."), () => _ready)
@@ -344,7 +387,8 @@ public sealed class GbaContentsMod : Mod
             .Toggle(Say.Two("   „Drücke Start“", "   \"Press Start\""), () => _title.Start, v => _title.Start = v, Say.Two("Die blinkende Zeile des GBA, in deiner Sprache, wenn deine ROM sie hat. Geht auch auf dem Titelbild des SNES-Spiels.", "The GBA's blinking line, in your language if your ROM has it. Also works on the SNES title screen."), () => _ready)
             .Toggle(Say.Two("   Rote Schrift und Hintergrund", "   Red lettering and background"), () => _title.Rest, v => _title.Rest = v, Say.Two("Der Rest des Titelbilds wie auf dem GBA: „The Legend of Zelda“ in Rot, der Hintergrund und die Jahreszeile.", "The rest of the title screen as on the GBA: \"The Legend of Zelda\" in red, the background and the copyright line."), () => _ready)
             .Toggle(Say.Two("   Name und Version der Mod", "   Mod name and version"), () => _title.Label, v => _title.Label = v, Say.Two("Klein unten links auf dem Titelbild. So siehst du gleich, ob du die neueste Version hast.", "Small in the lower left corner of the title screen. It shows you at a glance whether you have the latest version."), () => _ready));
-        Group(menu, "Texte", "Texts", Say.Two("Welche Texte aus deiner ROM kommen.", "Which texts come from your ROM."), m => m
+        Group(menu, "Texte", "Texts", Say.Two("Welche Texte aus deiner ROM kommen und wo das Textfeld steht.", "Which texts come from your ROM and where the text box is."), m => m
+            .Toggle(Say.Two("   Textfeld in der Mitte", "   Text box in the middle"), () => _text.Centered, v => _text.Centered = v, Say.Two("Steht das Textfeld oben, ist es im Breitbild genau in der Mitte des Bildschirms. Aus: wie im SNES-Spiel, etwas nach rechts und oben versetzt. Felder unten bleiben, wo sie sind.", "When the text box is in its upper place, a wide picture shows it exactly in the middle of the screen. Off: as in the SNES game, slightly up and to the right. Boxes at the bottom stay where they are."))
             .Choice(Say.Two("   GBA-Texte", "   GBA texts"), new[] { (false, Say.Two("Nur neue Inhalte", "New content only")), (true, Say.Two("Ganzes Spiel", "Whole game")) }, () => _texts.Whole, v => _texts.Whole = v, Say.Two("Nur neue Inhalte: Was es im SNES-Spiel nicht gab, spricht mit den Texten des GBA: der Palast, der Holzfäller, die Namen der Dungeons. Ganzes Spiel: auch alle anderen Gespräche, Schilder und Hinweise. In der Sprache deines Spiels, wenn deine ROM sie hat: Europa Deutsch, Englisch, Französisch, Spanisch und Italienisch, USA Englisch. Sonst bleiben die Texte des Spiels.", "New content only: whatever the SNES game did not have speaks with the GBA's texts: the palace, the lumberjack, the dungeon names. Whole game: also every other conversation, sign and hint. In your game's language if your ROM has it: Europe has English, German, French, Spanish and Italian, USA has English. Otherwise the game's own texts stay."), () => _ready)
             .Toggle(Say.Two("   Geänderte Namen", "   Changed names"), () => _texts.Named, v => _texts.Named = v, Say.Two("Einige Personen, Orte und Gegenstände heißen auf dem GBA anders: Aus dem Zauberer wird der Magier, aus den Pegasus-Schuhen die Pegasus-Stiefel. Gilt in den Gesprächen und Schildern auf Deutsch und Englisch und für die Namen im Inventar. Du kannst sie unabhängig von den übrigen Texten wählen. Solange du hier nichts umstellst, gehen die Namen mit den GBA-Texten.", "Some people, places and items have other names on the GBA: the wise men become the sages, the Good Bee becomes the Golden Bee. Works in German and English conversations and signs and for the names in the inventory. You can choose them independently of the other texts. As long as you leave this alone, the names go with the GBA texts."), () => _ready));
         Group(menu, "Anzeige", "HUD", Say.Two("Herzen, Magie, Zahlen und Namen im Bild.", "Hearts, magic, numbers and names on screen."), m => m
@@ -354,17 +398,22 @@ public sealed class GbaContentsMod : Mod
             .Toggle(Say.Two("      Breit", "      Wide"), () => _hud.On && _hud.Chosen == Hud.Width.Wide, v => { if (v) _hud.Chosen = Hud.Width.Wide; }, Say.Two("Bis an die Ränder des Bildes. Nur im Breitbild.", "Out to the edges of the screen. Widescreen only."), () => _hud.On && Hud.IsWide)
             .Toggle(Say.Two("   Schriftzug über den Herzen", "   Word above the hearts"), () => _hud.Word, v => _hud.Word = v, Say.Two("Ohne ihn rücken die Herzen nach oben. Der GBA hat keinen; für das GBA HUD wird die Wahl getrennt gemerkt.", "Without it, the hearts move up. The GBA has none; for the GBA HUD, your choice is remembered separately."))
             .Toggle(Say.Two("   GBA-Zahlen", "   GBA numbers"), () => _digits.On, v => _digits.On = v, Say.Two("Die Zahlen für Rubine, Bomben, Pfeile und Schlüssel gerade und kräftig wie auf dem GBA, dazu das ½ über der Magieleiste. Sie kommen aus deiner ROM und gehen mit jeder Anordnung der Anzeige.", "The numbers for rupees, bombs, arrows and keys, straight and bold as on the GBA, plus the ½ above the magic meter. They come from your ROM and work with any HUD layout."), () => _ready)
+            .Toggle(Say.Two("   GBA-Inventar", "   GBA inventory"), () => _board.On, v => _board.On = v, Say.Two("Das Inventar wie auf dem GBA: Schaufel und Flöte haben eigene Plätze, alle vier Flaschen stehen in einer Spalte, grüne Klammern zeigen die Auswahl. Bilder, Namen und Wörter kommen aus deiner ROM. Links stehen die Knöpfe, die du in diesem Spiel drückst. Aus: das Inventar des SNES-Spiels.", "The inventory as on the GBA: shovel and flute have their own places, all four bottles stand in one column, green brackets mark your choice. Pictures, names and words come from your ROM. The letters on the left are the buttons you press in this game. Off: the inventory of the SNES game."), () => _ready)
+            .Toggle(Say.Two("   GBA-Auswahl im SNES-Inventar", "   GBA cursor in the SNES inventory"), () => _board.Brackets, v => _board.Brackets = v, Say.Two("Im Inventar des SNES-Spiels zeigen die grünen Klammern des GBA die Auswahl statt des Kreises. Das GBA-Inventar hat sie immer.", "In the inventory of the SNES game, the GBA's green brackets mark your choice instead of the circle. The GBA inventory always has them."), () => _ready && !_board.On)
             .Toggle("   Nameplates", () => _plate.Dungeons, v => _plate.Dungeons = v, Say.Two("Beim Betreten eines Dungeons steht sein Name im Bild, wie auf dem GBA. Der Text kommt aus deiner ROM.", "When you enter a dungeon, its name appears on screen, as on the GBA. The text comes from your ROM."), () => _ready));
         Group(menu, "Bild", "Screen", Say.Two("Bildgröße und die Flächen neben den Räumen.", "Screen size and the space beside the rooms."), m => m
             .Choice(Say.Two("   Bildgröße GBA", "   GBA screen size"), new[] { (Hud.Picture.Off, Say.Two("Aus", "Off")), (Hud.Picture.Original, "Original (240 x 160)"), (Hud.Picture.New, Say.Two("Neu (336 x 224)", "New (336 x 224)")) }, () => _hud.Size, v => _hud.Size = v, Say.Two("Das Seitenverhältnis des GBA (3:2) mit schwarzen Balken. Original: genau der Ausschnitt des GBA. Neu: man sieht mehr von der Welt. Zusammen mit dem GBA HUD (GBA) sitzt die Anzeige wie dort.", "The GBA's aspect ratio (3:2) with black bars. Original: exactly what the GBA shows. New: you see more of the world. Together with the GBA HUD (GBA), the HUD sits where it does there."))
             .Toggle("   Fill Space Outside Dungeon (Optional)", () => _outside.On, v => _outside.On = v, Say.Two("Im Breitbild ist neben schmalen Dungeonräumen alles schwarz, auch im normalen Spiel. An: Die Fläche wird mit der Randgrafik des Raums gefüllt und nimmt sein Licht an. Mit einem Bildschirm-Effekt (Röhre usw.) bleibt sie schwarz.", "In widescreen, everything beside narrow dungeon rooms is black, in the regular game too. On: the space is filled with the graphics at the room's edge and takes on its light. With a screen effect (CRT etc.) it stays black.")));
+        Group(menu, "Erfolge", "Achievements", Say.Two("Die Erfolge der GBA-Fassung auf RetroAchievements, hier in Triforges eigener Liste. Ohne Konto und ohne Punkte.", "The achievements of the GBA version on RetroAchievements, here in Triforge's own list. No account and no points."), m => m
+            .Toggle(Say.Two("   GBA-Satz (62 Erfolge)", "   GBA set (62 achievements)"), () => _feats.On, v => _feats.On = v, Say.Two("Titel und Texte wie auf RetroAchievements, die Bedingungen sind nach den Texten nachgebaut. Viele Ziele hat Triforge auch selbst, dann kommen zwei Meldungen. Nur mit Triforges eigenen Erfolgen; hat dein Profil RetroAchievements gewählt, ruhen sie.", "Titles and texts as on RetroAchievements, the conditions are rebuilt from the texts. Triforge has many of these goals itself, then two cards appear. Only with Triforge's own achievements; they rest if your profile uses RetroAchievements."), () => _ready)
+            .Toggle(Say.Two("   Bonus-Satz (19 Erfolge)", "   Bonus set (19 achievements)"), () => _feats.More, v => _feats.More = v, Say.Two("Für Profis: Dungeons mit möglichst wenig Ausrüstung, durchspielen ohne Schwerthieb und ein paar Kuriositäten. Elf weitere aus dem Satz fehlen: Sie brauchen Fehler des Originalspiels oder ließen sich nicht sicher nachbauen.", "For experts: dungeons with as little equipment as possible, beating the game without swinging the sword and a few oddities. Eleven more of the set are missing: they need glitches of the original game or could not be rebuilt reliably."), () => _ready));
         Group(menu, "Testhilfen", "Test options", Say.Two("Sprünge zum Ausprobieren.", "Shortcuts for trying things out."), m => m
             .Toggle(Say.Two("   Türsteher lässt jeden durch (Testhilfe)", "   Doorkeeper lets everyone pass (test)"), () => Easy, v => _ctx.Settings.Set("KeeperEasy", v), Say.Two("An: Er verlangt nur seine 20 Rubine. Aus: Er lässt Link erst durch, wenn Ganon besiegt ist und die zehn Rätsel des Holzfällers gelöst sind.", "On: he only asks for his 20 rupees. Off: he lets Link pass only once Ganon is beaten and the lumberjack's ten riddles are solved."))
-            .Button(Say.Two("   Lösung in den Korb (Testhilfe)", "   Put the answer in the basket (test)"), Lumberjack.Solve, Say.Two("Legt die richtige Lösung des laufenden Rätsels in den Korb. Danach mit dem Holzfäller sprechen.", "Puts the right answer to the current riddle in the basket. Then talk to the lumberjack."), () => _ready && Lumberjack.Riddle is > 0 and < 11)
-            .Button(Say.Two("   Rätsel von vorn (Testhilfe)", "   Start the riddles over (test)"), Lumberjack.Restart, Say.Two("Der Holzfäller beginnt wieder mit dem ersten Rätsel. Die Statuen und die Wirbelattacke sind dann auch wieder weg.", "The lumberjack starts again with the first riddle. The statues and the Hurricane Spin are gone again too."), () => _ready && Lumberjack.Riddle > 0)
-            .Button(Say.Two("   Zum Eingang des Palasts", "   To the palace entrance"), () => Go(Palace.Entrance, 15, 26), Say.Two("Bringt Link in den ersten Raum des Palasts der vier Schwerter.", "Takes Link to the first room of the Palace of the Four Sword."), () => _ready && Open && Game.World.IsPlaying)
-            .Button(Say.Two("   Zur großen Halle", "   To the great hall"), () => Go(Palace.Hall, 16, 28), Say.Two("Von hier gehen alle Flügel ab.", "All wings start here."), () => _ready && Open && Game.World.IsPlaying)
-            .Button(Say.Two("   Zum Endkampf (Testhilfe)", "   To the final fight (test)"), () => Go("8A", 16, 28), Say.Two("Direkt zu den vier Links, ohne Bosse und Schwerter. Wie im Original richtet das Master-Schwert dort nur mit der Drehattacke etwas aus, erst das gehärtete und das goldene Schwert treffen auch so.", "Straight to the four Links, without bosses and swords. As in the original, the Master Sword only harms them with the spin attack; the Tempered and Golden Swords also work with normal strikes."), () => _ready && Open && Game.World.IsPlaying)
+            .Button(Say.Two("   Lösung in den Korb (Testhilfe)", "   Put the answer in the basket (test)"), () => { Lumberjack.Solve(); _feats.Solved(true); }, Say.Two("Legt die richtige Lösung des laufenden Rätsels in den Korb. Danach mit dem Holzfäller sprechen.", "Puts the right answer to the current riddle in the basket. Then talk to the lumberjack."), () => _ready && Lumberjack.Riddle is > 0 and < 11)
+            .Button(Say.Two("   Rätsel von vorn (Testhilfe)", "   Start the riddles over (test)"), () => { Lumberjack.Restart(); _feats.Solved(false); }, Say.Two("Der Holzfäller beginnt wieder mit dem ersten Rätsel. Die Statuen und die Wirbelattacke sind dann auch wieder weg.", "The lumberjack starts again with the first riddle. The statues and the Hurricane Spin are gone again too."), () => _ready && Lumberjack.Riddle > 0)
+            .Button(Say.Two("   Zum Eingang des Palasts", "   To the palace entrance"), () => { if (!Keeper.Fair) _feats.Jumped(); Go(Palace.Entrance, 15, 26); }, Say.Two("Bringt Link in den ersten Raum des Palasts der vier Schwerter.", "Takes Link to the first room of the Palace of the Four Sword."), () => _ready && Open && Game.World.IsPlaying)
+            .Button(Say.Two("   Zur großen Halle", "   To the great hall"), () => { if (!Keeper.Fair) _feats.Jumped(); Go(Palace.Hall, 16, 28); }, Say.Two("Von hier gehen alle Flügel ab.", "All wings start here."), () => _ready && Open && Game.World.IsPlaying)
+            .Button(Say.Two("   Zum Endkampf (Testhilfe)", "   To the final fight (test)"), () => { _feats.Jumped(); Go("8A", 16, 28); }, Say.Two("Direkt zu den vier Links, ohne Bosse und Schwerter. Wie im Original richtet das Master-Schwert dort nur mit der Drehattacke etwas aus, erst das gehärtete und das goldene Schwert treffen auch so.", "Straight to the four Links, without bosses and swords. As in the original, the Master Sword only harms them with the spin attack; the Tempered and Golden Swords also work with normal strikes."), () => _ready && Open && Game.World.IsPlaying)
             .Button(Say.Two("   Abspann ansehen (Testhilfe)", "   Watch the ending (test)"), () => _watch = true, Say.Two("Der Abspann der Schattenwelt mit der Liste am Ende, ohne den Endkampf. Er beginnt, sobald du das Menü schließt. Danach steht Link am Eingang des Palasts.", "The Dark World ending with the list at the end, without the final fight. It starts as soon as you close the menu. Afterwards Link stands at the palace entrance."), () => _ready && Game.World.IsPlaying)
             .Button(Say.Two("   Zurück zu Links Haus", "   Back to Link's house"), ToHouse, Say.Two("Bringt Link sofort nach Hause.", "Takes Link home at once."), () => Game.World.IsPlaying));
         return menu;
@@ -374,6 +423,28 @@ public sealed class GbaContentsMod : Mod
     private static void Storeys(Place p)
     {
         Game.Memory.dung_cur_floor = Game.Memory.dung_cur_floor_cached = (byte)Palace.Floor(p.Part.Name);
+    }
+
+    internal void Sheet(string file)          // Testschalter GBA_BOGEN
+    {
+        var to = new uint[20 * 16 * 7 * 16];
+        for (int n = 0; n < 140; n++)
+        {
+            var one = n < 120 ? _board.Symbol(n) : n < 123 ? Emblem(n + 80) : n == 123 ? _board.Symbol(190) : null;
+            if (one != null) for (int p = 0; p < 256; p++) to[(n / 20 * 16 + p / 16) * 320 + n % 20 * 16 + p % 16] = one.GetPixel(p % 16, p / 16);
+        }
+        using var stream = File.Create(file);
+        new ModImage(320, 112, to).SavePng(stream);
+    }
+
+    // ein Symbol fuer die Erfolge: 200 alle vier Schwerter nebeneinander, 201 der Rubin, 202 das Herz, sonst die Tafel des Inventars
+    private ModImage Emblem(int n)
+    {
+        if (_rom == null || n < 200) return _rom == null ? null : _board.Symbol(n);
+        if (n > 200) return _rom.Tokens().Crop((n - 201) * 16, 0, 16, 16, false);
+        var (from, to) = (_rom.HeldSwords(), new uint[256]);
+        for (int i = 0; i < 256; i++) to[i] = from.GetPixel(i % 16 / 4 * 16 + 6 + i % 4, i / 16);
+        return new ModImage(16, 16, to);
     }
 
     private bool Easy => _ctx.Settings.Get("KeeperEasy", false) || Game.Launch.Has("GBA_LEICHT");       // GBA_LEICHT: Testschalter
@@ -407,8 +478,20 @@ public sealed class GbaContentsMod : Mod
     internal void PlayList()
     {
         Game.Sound.PlayMusic(_music = Tones.Silent);
-        if (!Game.Sound.PlayMusicAt(_rom.Sound("m21"), -1)) _ctx.LogWarning("Die Musik der Liste fehlt.");
+        _list = 3;
     }
+
+    // Triforge merkt sich, was vor einer Musikdatei lief, und spielt es nach ihr weiter: erst muss die Stille angekommen sein, sonst kaeme das Stueck der Szenen zurueck.
+    // Wer das Ende wegdrueckt, bevor die Datei aus ist, hoerte ohne StopMusic im Titel weiter die Liste: solange sie laeuft, haelt sie jedes Stueck des Spiels zurueck
+    private void List()
+    {
+        if (_list > 0 && --_list == 0) { if (Game.Sound.PlayMusicAt(_rom.Sound("m21"), -1)) _list = Listing; else _ctx.LogWarning("Die Musik der Liste fehlt."); }
+        if (_list == 0 || Ending.Runs) return;
+        if (_list == Listing) Game.Sound.StopMusic();
+        _list = 0;
+    }
+    private const int Listing = -1;
+    private int _list;
     private MusicTrack _music, _heard;
     private int _arriving;
     private bool _inside;
@@ -515,14 +598,21 @@ public sealed class GbaContentsMod : Mod
             _texts.Set(rom);
             Swords.Set(rom);
             _icons.Set(rom);
+            _shovel.Forget();
             _inventory.Set(rom, GbaContentsMod.Language);
+            _board.Set(rom, GbaContentsMod.Language);
             _maple.Set(rom);
+            _spot.Set(rom);
+            _digging.Set(rom);
+            _prowlers.Set(rom);
+            _shops.Set(rom);
             Lumberjack.Set(rom);
             _statues.Set(rom);
             _sounds.Set(rom);
             Bosses.Set(rom, GbaContentsMod.Language);
             Ending.Set(rom, GbaContentsMod.Language);
             _ready = true;
+            _feats.Set();
             _plate.Set(rom, GbaContentsMod.Language);
             Lap("Rest");
             rom.Save();
@@ -802,7 +892,7 @@ public sealed class GbaContentsMod : Mod
     // Zwischen den Raeumen des Palasts liegen in der Karte leere. Dorthin kommt niemand; wer doch dort steht (alter Zwischenstand), beginnt am Eingang
     private void Rescue()
     {
-        if (!_ready || !Game.World.IsPlaying || !Game.World.IsIndoors || Game.World.Room is not { } room || (int)room >> 8 != 0x34) return;
+        if (!_ready || !Game.World.IsPlaying || !Game.World.IsIndoors || Game.World.Room is not { } room || (int)room >> 8 != 0x34 || room == _shops.Room) return;
         _ctx.LogWarning($"Leerer Raum {(int)room:X}: zurueck an den Eingang des Palasts");
         Go(Palace.Entrance, 15, 26);
     }

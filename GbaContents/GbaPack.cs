@@ -144,10 +144,17 @@ public sealed class GbaPack
     public ushort[] AreaColors() => Words("Gebietsfarben", r => r.AreaColors());
     private ushort[] Words(string key, Func<GbaRom, ushort[]> build) => Part(key, build, (w, x) => List(w, x, (o, c) => o.Write(c)), r => List(r, i => i.ReadUInt16()).ToArray());
 
+    public ushort[] FluteSpot() => Words("Landeplatz", r => r.FluteSpot());
     public byte[][] Digits() => Part("Ziffern", r => r.Digits(), (w, x) => List(w, x, Bytes), r => List(r, Bytes).ToArray());
     public byte[] Wounds(int type) => Part($"Wunden{type:X2}", r => r.Wounds(type), Bytes, Bytes);
     public List<GbaRom.Figure> Figures(int room) => Part($"Figuren{room:X2}", r => r.Figures(room),
         (w, x) => List(w, x, (o, f) => { o.Write(f.Row); o.Write(f.Column); o.Write(f.Type); }), r => List(r, i => new GbaRom.Figure(i.ReadByte(), i.ReadByte(), i.ReadByte())));
+    public List<GbaRom.Figure> AreaFigures(int area) => Part($"Gebietsfiguren{area:X2}", r => r.AreaFigures(area),
+        (w, x) => List(w, x, (o, f) => { o.Write(f.Row); o.Write(f.Column); o.Write(f.Type); }), r => List(r, i => new GbaRom.Figure(i.ReadByte(), i.ReadByte(), i.ReadByte())));
+    public ushort[] AreaMap(int area) => Words($"Gebietskarte{area:X2}", r => r.AreaMap(area));
+    public byte[] DigPictures() => Part("Graben", r => r.DigPictures(), Bytes, Bytes);
+    public byte[] SoftFields() => Part("Grabfelder", r => r.SoftFields(), Bytes, Bytes);
+    public byte[] ShopRoom() => Part("Ladenraum", r => r.ShopRoom(), Bytes, Bytes);
     public (byte Set, byte[] Sheets) FigureSet(int room)
     {
         var all = Part($"Figurensatz{room:X2}", r => { var (set, sheets) = r.FigureSet(room); return sheets.Prepend(set).ToArray(); }, Bytes, Bytes);
@@ -200,8 +207,12 @@ public sealed class GbaPack
     public ModImage MenuSwords() => Picture("MenueVier", r => r.MenuSwords());
     public ushort[] IconWords() => Words("Symbole", r => r.IconWords());
     public ModImage Icons() => Picture("SymbolBilder", r => r.Icons());
+    public ModImage Tokens() => Picture("RubinUndHerz", r => r.Tokens());
     public ModImage MenuBasket() => Picture("MenueKorb", r => r.MenuBasket());
     public ModImage MenuBasketFrame() => Picture("MenueKorbRahmen", r => r.MenuBasketFrame());
+    public byte[] BoardTiles(string language) => Part("InventarKacheln" + language, r => r.BoardTiles(language), Bytes, Bytes);
+    public ushort[] BoardWords(string language) => Words("Inventar" + language, r => r.BoardWords(language));
+    public uint[] BoardColors() => Part("InventarFarben", r => r.BoardColors(), Pixels, Pixels);
     // der Holzfaeller
     public ModImage Lumberjack() => Picture("Holzfaeller", r => r.Lumberjack());
     public ModImage Basket() => Picture("Korb", r => r.Basket());

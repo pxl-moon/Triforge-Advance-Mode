@@ -75,10 +75,11 @@ public sealed partial class GbaRom
     {
         var draw = MenuTiles(MenuLanguage("en"));
         var to = new uint[32 * 32];
-        int[] words = { 0xE12A, 0xE12B, 0xE52B, 0xE52A, 0xE129, 0, 0, 0xE529, 0xE139, 0, 0, 0xE539, 0xE13A, 0xE13B, 0xE53B, 0xE53A };
-        for (int i = 0; i < 16; i++) if (words[i] != 0) draw(to, 32, i % 4 * 8, i / 4 * 8, words[i]);
+        for (int i = 0; i < 16; i++) if (BasketFrame[i] != 0) draw(to, 32, i % 4 * 8, i / 4 * 8, BasketFrame[i]);
         return new ModImage(32, 32, to, 32, 32);
     }
+
+    internal static readonly int[] BasketFrame = { 0xE12A, 0xE12B, 0xE52B, 0xE52A, 0xE129, 0, 0, 0xE529, 0xE139, 0, 0, 0xE539, 0xE13A, 0xE13B, 0xE53B, 0xE53A };
 
     private const int IconCount = 100, NoIcon = 0xF5;
 
@@ -107,7 +108,21 @@ public sealed partial class GbaRom
         return new ModImage(wide, 16, to, 16, 16);
     }
 
-    private const int Feathers = 0x27, Shaft = 0x29;
+    private const int Feathers = 0x27, Shaft = 0x29, Rupee = 0x28, Heart = 0x20;
+
+    /// <summary>Der Rubin und das volle Herz der Anzeige, auf 16 x 16 verdoppelt: fuer die Erfolge.</summary>
+    public ModImage Tokens()
+    {
+        var bar = Unpack(_at.Hud);
+        var colors = MenuColors();
+        var to = new uint[32 * 16];
+        for (int i = 0; i < to.Length; i++)
+        {
+            int x = i % 32, y = i / 32, color = bar[(x < 16 ? Rupee : Heart) * 32 + y / 2 * 4 + (x % 16 / 2 >> 1)] >> (x / 2 & 1) * 4 & 15;
+            if (color != 0) to[i] = x < 16 ? colors[9 * 16 + (color & 3)] : colors[color];      // der Rubin steht in Farbgruppe 7 des SNES-Spiels, das ist hier Reihe 9: gruen
+        }
+        return new ModImage(32, 16, to, 16, 16);
+    }
 
     // Reihe 0 bis 7: die Farben der Anzeige zu je vier; in Reihe 0 stehen dahinter Rot, Gelb und Blau (die Farbgruppen 1 bis 3 des SNES-Spiels). Reihe 8 bis 15: das Menue
     private uint[] MenuColors()

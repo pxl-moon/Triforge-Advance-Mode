@@ -4,6 +4,45 @@
 
 Was sich in jeder Version von Advance Mode geändert hat, die neueste zuerst.
 
+## 0.9.9
+
+Alles Neue seit 0.5.48, und jeder Teil hat seinen eigenen Schalter. Es bleibt ein früher Test. 0.6.0 bis 0.9.8 sind hier mit drin, sie sind
+nicht einzeln erschienen.
+
+**Neuer Inhalt, in beiden Voreinstellungen an**
+
+- **Schildladen** neben der Pyramide: einfacher Schild 50, Feuerschild 500 Rubine. Hat ein Raubschleim deinen Spiegelschild gefressen,
+  bekommst du ihn dort für 100 zurück.
+- **Vier Raubschleime** links neben der Pyramide.
+- **Neuer Laden im Dorf der Verstoßenen:** Biene 8, Fee 77, goldene Biene 88 Rubine. Die goldene gibt es erst, wenn du dem Händler selbst
+  eine gezeigt hast.
+- **Neunter Landeplatz der Flöte** über dem Schildkrötenfelsen, sobald dieser in der Schattenwelt offen ist.
+- **Schaufel behalten:** Sie bleibt, wenn Link die Flöte bekommt.
+- **Graben in alle vier Richtungen,** mit Funden wie auf dem GBA (Herz, kleiner Zauberkrug, Rubin) und drei einmaligen Schätzen. Wiese am
+  Rand von Bäumen lässt sich auch umgraben.
+- **62 Erfolge** der GBA-Fassung auf RetroAchievements, in Triforges eigener Erfolgsliste, mit denselben Titeln und Texten. Die Bedingungen
+  sind nachgebaut. Das ist kein offizieller Satz, und es gibt keine Punkte bei RetroAchievements.
+
+**Wie auf dem GBA, im GBA Mode an**
+
+- **GBA-Inventar:** grüne Klammern, alle vier Flaschen, Schaufel und Flöte getrennt, im Palast die vier Schwerter. Bilder und Wörter kommen
+  aus deiner ROM.
+- **Graben so schnell wie auf dem GBA.**
+
+**Auf Wunsch, ab Werk aus**
+
+- **Bonus-Satz** mit 19 schweren Erfolgen.
+- **Grüne GBA-Klammern im SNES-Inventar** statt des Kreises.
+
+**Behoben**
+
+- Titelbild: Mit GBA-Musik spielt auch das zweite Stück. Nach „Zurück zum Titelbildschirm“ läuft keine falsche Musik mehr.
+- Das Textfeld sitzt im Breitbild und im hohen Bild in der Mitte. Es hat einen eigenen Schalter.
+- Wirbelattacke gegen die vier Links: Wehren sie ab, prallt Link zurück. Mitten in ihrem Hieb wirbelt er weiter.
+
+Geprüft in einzelnen Testläufen mit Triforge 1.13.0, kurz auch mit 1.14.0. Die Erfolge und die Änderung an der Wirbelattacke sind noch nicht
+beim normalen Spielen ausprobiert.
+
 ## 0.5.48
 
 Die Korrekturen aus 0.5.44 sind jetzt im Spiel geprüft, mit Triforge 1.13.0, und funktionieren. Es bleibt ein früher Test. 0.5.45 bis 0.5.47 sind

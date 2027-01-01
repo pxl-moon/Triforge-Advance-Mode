@@ -43,7 +43,11 @@ internal sealed class Icons
         }
     }
 
-    public void Frame()
+    /// <summary>Das Symbol, das mit dieser Kachel anfaengt, einzeln; ohne ROM null.</summary>
+    public ModImage Picture(int tile) => _pictures != null && _places.TryGetValue(tile, out var all) ? _pictures.Crop(all[0] * 16, 0, 16, 16, false) : null;
+
+    /// <summary>menu: auch im Menue des Spiels.</summary>
+    public void Frame(bool menu)
     {
         if (_pictures == null || !On || !Game.Graphics.IsHudShown) return;
         var m = Game.Memory;
@@ -53,7 +57,7 @@ internal sealed class Icons
             var (x, y) = Game.Ui.Hud.NumberAt(HudPart.Arrows);
             Game.Graphics.DrawHud(_pictures, _words.Length / 4, x, y - 8 - 1);
         }
-        if (m.main_module_index == Item && m.submodule_index == 1 && m.overworld_map_state >= 2) Look(Map, Rows, Inventory.Up);
+        if (menu && m.main_module_index == Item && m.submodule_index == 1 && m.overworld_map_state >= 2) Look(Map, Rows, Inventory.Up);
     }
 
     // sucht in einer Karte der Anzeige nach den Symbolen und legt das Bild des GBA darauf

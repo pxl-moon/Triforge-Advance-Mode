@@ -6,17 +6,19 @@ namespace GbaContents;
 /// <summary>
 /// Das Textfeld an den Stellen des GBA: unten (Zeilen 94 bis 153 von 160), und weiter oben (54 bis 113), wenn Link in der unteren Haelfte des Bildes steht.
 /// Im Bild des GBA auch in seiner Groesse. Das Feld selbst, Rahmen und Schrift bleiben die des Spiels.
+/// Ist das Bild breiter als 4:3, steht das obere Feld genau in der Mitte des Bildschirms: das Spiel hat es eine Kachel zu weit rechts und zu hoch, und dort sieht man es.
 /// </summary>
 internal sealed class Textbox
 {
     // Top und Bottom: die zwei Plaetze des Spiels. Away: der Teil der Textebene, den das Spiel nie zeigt; von dort wird das Feld in der Groesse des GBA gezeichnet
-    private const ushort Top = 0x6125, Bottom = 0x6244, Away = 0x6C44, Blank = 0x387F;
-    private const int Columns = 24, Rows = 8, Wide = Columns * 8, High = Rows * 8, Left = 32, Upper = 52, Lower = 92, Letters = 0x7000;
+    private const ushort Top = 0x6125, Bottom = 0x6244, Middle = 0x6144, MiddleTall = 0x6164, Away = 0x6C44, Blank = 0x387F;
+    private const int Columns = 24, Rows = 8, Wide = Columns * 8, High = Rows * 8, Left = 32, Upper = 52, Lower = 92;
+    internal const int Letters = 0x7000;           // die Kacheln der Anzeige im Bildspeicher
 
     // Nicht Teil der Mod-Schnittstelle: fehlt der Zugriff nach einem Update, bleibt das Feld in der Groesse des Spiels
     private static readonly Assembly s_game = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "Triforge.Game");
     private static object Field(Type type, object of, string name) => type?.GetField(name, BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.GetValue(of);
-    private static ushort[] Screen => Field(s_game?.GetType("Triforge.ZeldaGame.ZeldaRtl"), null, "Env") is { } env ? Field(env.GetType(), env, "vram") as ushort[] : null;
+    internal static ushort[] Screen => Field(s_game?.GetType("Triforge.ZeldaGame.ZeldaRtl"), null, "Env") is { } env ? Field(env.GetType(), env, "vram") as ushort[] : null;
 
     private readonly ModContext _ctx;
     private readonly ModHudPart _part;
@@ -32,11 +34,15 @@ internal sealed class Textbox
         _part = Game.Ui.Hud.AddPart("GbaContents.Textbox", Say.Two("Textfeld", "Text box"), Left, Upper, Wide, Lower - Upper + High);
     }
 
+    /// <summary>Der Schalter im Menue: das obere Feld in die Mitte, sobald das Bild breiter ist als 4:3.</summary>
+    public bool Centered { get => _ctx.Settings.Get("TextCenter", true); set => _ctx.Settings.Set("TextCenter", value); }
+    private ushort Above => !Centered || !Hud.IsWide ? Top : Game.Graphics.View.Current.Taller ? MiddleTall : Middle;
+
     /// <summary>Jedes Bild. <paramref name="whole"/>: das Bild ist genau der Bildschirm des GBA.</summary>
     public void Frame(bool whole, bool palace)
     {
         var m = Game.Memory;
-        bool open = m.main_module_index == 14 && m.submodule_index == 2 && (whole || palace);
+        bool open = m.main_module_index == 14 && m.submodule_index == 2 && (whole || palace || Above != Top);
         if (open && m.text_render_state < 2 && m.text_incremental_state == 0 && m.text_msgbox_topleft is Top or Bottom) Put(whole, palace);
         _part.Shown = open && m.text_msgbox_topleft == Away;
         if (_part.Shown) Draw(); else _picture = null;
@@ -45,12 +51,13 @@ internal sealed class Textbox
     private void Put(bool whole, bool palace)
     {
         var m = Game.Memory;
+        if (!whole && !palace) { if (m.text_msgbox_topleft == Top) m.text_msgbox_topleft = Above; return; }
         int up = m.BG2VOFS_copy2;
         bool usual = m.text_msgbox_topleft == ((ushort)(m.link_y_coord - up) < 120 ? Bottom : Top);       // sonst verlangt der Text selbst seinen Platz
         // wo Link auf dem GBA stuende: die Mitte des Bildes folgt ihm bis an den Rand
         int middle = Math.Clamp(m.link_y_coord + 1, up + 80, up + 224 - 1 - 80);
-        _low = usual ? m.link_y_coord - (middle - 80) < 88 : m.text_msgbox_topleft == Bottom;
-        if (!whole || Screen is not { } screen) { m.text_msgbox_topleft = _low ? Bottom : Top; return; }
+        _low = usual ? m.link_y_coord - (middle - 80) < 92 : m.text_msgbox_topleft == Bottom;
+        if (!whole || Screen is not { } screen) { m.text_msgbox_topleft = _low ? Bottom : Above; return; }
         for (int i = 0; i < Rows * 32; i++) screen[Away - 4 + i] = Blank;
         m.text_msgbox_topleft = Away;
         if (Game.Launch.Has("GBA_STORY")) _ctx.Log($"Textfeld {(_low ? "unten" : "oben")}, Link {m.link_y_coord - up} im Bild");
@@ -94,7 +101,7 @@ internal sealed class Textbox
         Game.Graphics.DrawHud(_picture, 0, Left, _low ? Lower : Upper);
     }
 
-    private static uint Color(int v)
+    internal static uint Color(int v)
     {
         uint Up(int n) => (uint)((n & 31) << 3 | (n & 31) >> 2);
         return 0xFF000000 | Up(v >> 10) << 16 | Up(v >> 5) << 8 | Up(v);

@@ -126,7 +126,7 @@ internal sealed class Statues : ModSpriteType
     private static void Sparkle(Sprite s) => Garnish(s, 5, s.X + Game.Random.Next(16) - 4, s.Y - s.Z + Game.Random.Next(16) - 4 + 16, 31);
 
     // ein kleiner Effekt des Spiels (Sprite_SpawnPoofGarnish, Sprite_SpawnSimpleSparkleGarnish)
-    private static void Garnish(Sprite s, int kind, int x, int y, int time)
+    internal static void Garnish(Sprite s, int kind, int x, int y, int time)
     {
         var m = Game.Memory;
         int k = 29;

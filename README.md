@@ -38,20 +38,26 @@ This is an **early test version**. Please back up your save before you use it. T
 | **Palace of the Four Sword** | The bonus dungeon inside the Pyramid of Power: 13 rooms with their enemies and puzzles, four tougher bosses, the four swords, and the final fight against the four Links. Inside, the inventory shows which of the four swords you have. |
 | **The lumberjack's riddles** | Ten riddles. Catch each answer with your net and bring it back. Your reward is the Hurricane Spin, a spin attack you can steer. |
 | **The Dark World ending** | Beat the four Links to see it: nine places, nine bosses, and a list of how often you used each item. |
+| **Two shops** | The shield shop beside the Pyramid of Power sells the small shield and the Red Shield, and gives you back a Mirror Shield that a Like Like has eaten. The new shop in the Village of Outcasts sells a bee, a fairy and, if you show the owner one yourself, a golden bee. |
+| **Shovel** | Link keeps it when he gets the flute and digs in all four directions. Sometimes he finds a heart, a small magic jar or a rupee, and three treasures are buried out there. |
 | **Diving** | Press the sword button while swimming to duck under water for a moment. |
 | **Quest book** | The riddles and the palace as two side quests in Triforge's quest book, with your progress and the next step. This is an extra of this mod, the GBA version has nothing like it. |
+| **Achievements** | The 62 achievements of the GBA version on RetroAchievements, rebuilt in Triforge's own achievement list, with the same titles and texts. If you like, there is a bonus set with 19 hard ones. This is not an official set, and there are no RetroAchievements points. |
 | **Sound** | Link's voice, the GBA sound effects and the GBA music. |
 | **Graphics** | The GBA's colors, icons, numbers, HUD layout, dungeon names and screen size. |
+| **Inventory** | The GBA's item menu: green brackets, all four bottles at once, shovel and flute in separate places, and the four swords when you are in the palace. |
 | **Title screen** | The golden subtitle with the GBA's copyright line, the blue sword, the red lettering with its background, and the blinking "Press Start" line. |
 | **Texts** | The GBA's texts for the whole game, in English, French, German, Spanish or Italian. |
 | **Names** | Some people, places and items have other names on the GBA: the wise men are sages, and the Hook Shot is the Hookshot. |
-| **Extras** | Maple in the witch's hut, signs you can cut down with the Master Sword, and a flute bird that flaps its wings in three frames instead of two. |
+| **Extras** | A ninth landing place for the flute above Turtle Rock, four Like Likes beside the pyramid, Maple in the witch's hut, signs you can cut down with the Master Sword, and a flute bird that flaps its wings in three frames instead of two. |
 
 **Pick what you like.** At the top of the mod's menu, a preset sets all switches at once:
 
-- **Only New Content** (default): the palace, the lumberjack's riddles, the quest book, diving, Maple, the bird, cutting signs, and the
-  golden subtitle on the title screen, with the mod's name and version in the corner. Everything else stays as in the Super Nintendo game.
-- **GBA Mode**: also the title screen, texts, names, colors, graphics, HUD, screen size and sound of the GBA.
+- **Only New Content** (default): the palace, the lumberjack's riddles, the quest book, the two shops, the Like Likes beside the pyramid, the
+  shovel with its finds, diving, the ninth landing place, the achievements, Maple, the bird, cutting signs, and the golden subtitle on the
+  title screen, with the mod's name and version in the corner. In widescreen, the text box also moves to the middle. Everything else stays as
+  in the Super Nintendo game.
+- **GBA Mode**: also the title screen, texts, names, colors, graphics, inventory, HUD, screen size and sound of the GBA.
 - **Custom**: your own mix. The menu switches to it by itself as soon as you change a switch.
 
 The presets only change this mod's switches. Triforge's own HD effects stay the way you set them, so turn those off as well if you want the
@@ -126,17 +132,25 @@ The mod's menu is in English, or in German if your game is in German. All switch
 | | Current in HD water (needs Triforge's HD water) | On | On |
 | **New abilities** | Diving with the flippers: off, in the palace, everywhere | Everywhere | Everywhere |
 | | Cutting signs, Maple in the witch's hut, bird with three frames, side quests in the quest book | On | On |
+| | Ninth flute landing place, keeping the shovel, digging in four directions, finds while digging | On | On |
+| | Digging as fast as on the GBA | Off | On |
+| | Like Likes and shield shop at the pyramid, new shop in the Village of Outcasts | On | On |
 | **Sound** | Link's voice, GBA sound effects, GBA music (everywhere, or only in the palace) | Off | On |
 | **Colors and graphics** | GBA colors, GBA icons, Dark World dungeon colors, Link's bare hands | Off | On |
 | | Outside the palace: light gray flash on hit enemies, sparks that keep their color | Off | On |
 | **Title screen** | Golden subtitle with the GBA's copyright line, the mod's name and version in the lower left corner | On | On |
 | | GBA sword, "Press Start" line, red lettering and background | Off | On |
-| **Texts** | GBA texts: new content only, or the whole game | New content only | Whole game |
+| **Texts** | Text box in the middle, in widescreen and in the tall picture | On | On |
+| | GBA texts: new content only, or the whole game | New content only | Whole game |
 | | Changed names, whichever texts you use: in conversations and on signs in English and German, in the inventory in every language of your ROM | Off | On |
 | **HUD** | GBA HUD, GBA numbers, dungeon names (**Nameplates**) | Off | On |
 | | Word above the hearts | On | Off |
+| | GBA inventory | Off | On |
+| | Green GBA brackets in the SNES inventory instead of the circle | Off | Off |
 | **Screen** | GBA screen size: 240 x 160, or a larger 336 x 224 | Off | 240 x 160 |
 | | Filling the black space beside narrow rooms in widescreen | Off | Off |
+| **Achievements** | GBA set with 62 achievements | On | On |
+| | Bonus set with 19 hard achievements | Off | Off |
 
 The GBA music needs about 150 MB. The mod makes it from your ROM in the background the first time you turn it on, or choose GBA Mode, so you
 can keep playing.
@@ -149,24 +163,33 @@ can keep playing.
 | Graphics of the characters, swords, menus, icons and title screen | The palace puzzles, the riddle quest and the Hurricane Spin |
 | Texts and dungeon names | The sequence of the ending |
 | Sound effects, voice and music | The visible current in HD water, which does not exist on the GBA |
+| The house and the lines of the new shop, the inventory, Link's pictures while digging | How the shops and the digging work, and where the furniture stands in the new shop |
+| The icons of the achievements | The conditions of the achievements |
 
 The changed names in the inventory come from your ROM. For conversations and signs, the mod's code contains a short word list, such as
-"wise men" and "sages". It contains no dialogue from the game.
+"wise men" and "sages". It contains no dialogue from the game. The titles and texts of the achievements are not from the game either: they
+come from the set on RetroAchievements.
 
 ## Compatibility
 
 - Needs **Triforge 1.13.0 or newer**. Older versions cannot load the mod (it needs modding API 14.42).
-- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.5.48 with 1.13.0.
+- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.9.9 with 1.13.0 and briefly with 1.14.0.
 - **Multiplayer** is untested.
 - Not tested yet on Linux, macOS and Android. If you try it there, please tell us how it goes in the [issues](../../issues).
 - Mostly tested with the European ROM. The US and Japanese ROMs have only been tested in parts, never through the whole quest.
+- If the mods **Keep The Shovel** or **Turtle Rock Flute Warp** are running too, they take care of the shovel or the ninth landing place. The
+  three buried treasures are there all the same.
 
 ## Known bugs
 
-These are the known problems of the current version, 0.5.48:
+These are the known problems of the current version, 0.9.9:
 
 - **Early test version:** the changes were checked in separate test runs, but this version has not been played through in one go yet. Please use
   a second save file.
+- The newest parts have only been checked in those test runs, not in normal play: the achievements, the Hurricane Spin against the four Links,
+  digging across the border to the next area, and the text box in the middle.
+- Only 22 of the 81 achievements have been unlocked in tests so far. If one does not unlock for you, please tell us.
+- Triforge cuts off ten long achievement texts in its list with "…".
 - GBA sound effects: things that happen off screen are as loud as on screen. On the GBA they get quieter there.
 
 ## Known limitations
@@ -181,9 +204,12 @@ These are the known problems of the current version, 0.5.48:
 - Continuous sounds such as rain and waterfalls stay as they are on the Super Nintendo.
 - With the GBA colors, the fog in the Skull Woods and the Lost Woods only gets brighter if Triforge's **Open world** option is off.
 - Lightning in boss fights and the Ether Medallion flash as on the Super Nintendo.
-- The Like Likes in the palace can take your shield, but the GBA's shops where you can buy a new one are not included.
+- The achievements have no connection to RetroAchievements. If your profile uses RetroAchievements, they rest. Triforge has many of the same
+  goals itself, so you sometimes see two cards.
+- Eleven achievements of the bonus set are missing. They need glitches of the original game or could not be rebuilt reliably.
+- The GBA inventory shows the buttons you use in Triforge (Y and A), not those of the GBA (A and R).
 - The palace is not available in Parallel Worlds and Parallel Remodel, because their pyramid is different.
-- Not included: Four Swords, the ninth flute destination, and the changed room in the Ice Palace.
+- Not included: Four Swords, and the changed room in the Ice Palace.
 
 ## Reporting a problem
 
@@ -193,6 +219,8 @@ Do **not** attach a ROM, anything from the `roms` folder, or a save state.
 ## Credits
 
 - [Lejiww](https://github.com/Lejiww) for [Triforge](https://github.com/Lejiww/Triforge) and its modding API
+- The authors of the [GBA set on RetroAchievements](https://retroachievements.org/game/580), whose titles and texts the achievements use. This mod
+  is not made or approved by RetroAchievements.
 - [Claude](https://claude.com), the AI by Anthropic that this mod was made with
 
 ## Legal
