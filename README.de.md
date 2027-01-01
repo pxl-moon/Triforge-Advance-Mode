@@ -43,11 +43,13 @@ Version neu ist.
 | **Der Abspann der Schattenwelt** | Den siehst du, wenn du die vier Links besiegst: neun Orte, neun Bosse und eine Liste, wie oft du jeden Gegenstand benutzt hast. |
 | **Zwei Läden** | Der Schildladen neben der Pyramide der Macht verkauft den einfachen Schild und den Feuerschild und gibt dir einen Spiegelschild zurück, den ein Raubschleim gefressen hat. Der neue Laden im Dorf der Verstoßenen verkauft eine Biene, eine Fee und, wenn du dem Händler selbst eine zeigst, eine goldene Biene. |
 | **Schaufel** | Link behält sie, wenn er die Flöte bekommt, und gräbt in alle vier Richtungen. Manchmal findet er ein Herz, einen kleinen Zauberkrug oder einen Rubin, und drei Schätze liegen irgendwo vergraben. |
+| **Funkelnde Steine** | Kommst du draußen in ein neues Gebiet, funkelt manchmal ein kleiner Stein, in der Schattenwelt ein Schädel. Schlag mit dem Schwert darauf, dann springen Rubine heraus, nach elf Treffern aber brennende Bomben. |
 | **Tauchen** | Drück beim Schwimmen die Schwerttaste, dann taucht Link kurz unter. |
 | **Quest-Buch** | Die Rätsel und der Palast als zwei Nebenquests in Triforges Quest-Buch, mit deinem Stand und dem nächsten Schritt. Das ist eine Zugabe dieser Mod, auf dem GBA gibt es so etwas nicht. |
 | **Erfolge** | Die 62 Erfolge der GBA-Fassung auf RetroAchievements, nachgebaut in Triforges eigener Erfolgsliste, mit denselben Titeln und Texten. Auf Wunsch gibt es dazu einen Bonus-Satz mit 19 schweren. Das ist kein offizieller Satz, und es gibt keine Punkte bei RetroAchievements. |
 | **Klang** | Links Stimme, die Geräusche und die Musik des GBA. |
 | **Grafik** | Farben, Symbole, Zahlen, Anordnung der Anzeige, Dungeon-Namen und Bildgröße des GBA. |
+| **Kleinigkeiten** | Am Wunschbrunnen schwebt der Gegenstand auf und ab, am Glücksteich steigt eine Bombe oder ein Pfeil aus Link auf, und hält Ganon seinen Dreizack, sind Hand und Unterarm wie auf dem GBA gezeichnet. Auf Wunsch läuft der Stab dabei vor seiner Schulter durch, das ist eine Zugabe dieser Mod. |
 | **Inventar** | Das Gegenstandsmenü des GBA: grüne Klammern, alle vier Flaschen auf einmal, Schaufel und Flöte auf eigenen Plätzen und im Palast die vier Schwerter. |
 | **Titelbild** | Der goldene Schriftzug mit der Jahreszeile des GBA, das blaue Schwert, die rote Schrift mit ihrem Hintergrund und die blinkende Zeile „Drücke Start“. |
 | **Texte** | Die Texte des GBA für das ganze Spiel, auf Deutsch, Englisch, Französisch, Spanisch oder Italienisch. |
@@ -57,10 +59,10 @@ Version neu ist.
 **Such dir aus, was du willst.** Ganz oben im Menü der Mod stellt eine Voreinstellung alle Schalter auf einmal:
 
 - **Only New Content** (ab Werk): der Palast, die Rätsel des Holzfällers, das Quest-Buch, die zwei Läden, die Raubschleime neben der Pyramide,
-  die Schaufel mit ihren Funden, Tauchen, der neunte Landeplatz, die Erfolge, Maple, der Vogel, Schilder zerschlagen und der goldene Schriftzug
-  im Titelbild, mit Name und Version der Mod in der Ecke. Im Breitbild rückt außerdem das Textfeld in die Mitte. Alles andere bleibt wie im
-  Super-Nintendo-Spiel.
-- **GBA Mode**: dazu Titelbild, Texte, Namen, Farben, Grafik, Inventar, Anzeige, Bildgröße und Klang des GBA.
+  die Schaufel mit ihren Funden, die funkelnden Steine, Tauchen, der neunte Landeplatz, die Erfolge, Maple, der Vogel, Schilder zerschlagen
+  und der goldene Schriftzug im Titelbild, mit Name und Version der Mod in der Ecke. Im Breitbild rückt außerdem das Textfeld in die Mitte.
+  Alles andere bleibt wie im Super-Nintendo-Spiel.
+- **GBA Mode**: dazu Titelbild, Texte, Namen, Farben, Grafik, Kleinigkeiten, Inventar, Anzeige, Bildgröße und Klang des GBA.
 - **Custom**: deine eigene Mischung. Das Menü wechselt von selbst dorthin, sobald du einen Schalter änderst.
 
 Die Voreinstellungen ändern nur die Schalter dieser Mod. Triforges eigene HD-Effekte bleiben, wie du sie eingestellt hast. Willst du es ganz
@@ -136,13 +138,15 @@ Das Menü der Mod ist deutsch, wenn dein Spiel deutsch ist, sonst englisch. Die 
 | | Gegner und Bosse blitzen hellgrau, Funken behalten ihre Farbe. Ist das aus, blitzen sie bunt wie auf dem Super Nintendo | Aus | An |
 | | Strömung im HD-Wasser (braucht Triforges HD-Wasser) | An | An |
 | **Neue Möglichkeiten** | Tauchen mit den Flossen: aus, im Palast, überall | Überall | Überall |
-| | Schilder zerschlagen, Maple in der Hexenhütte, Vogel mit drei Flügelbildern, Nebenquests im Quest-Buch | An | An |
+| | Schilder zerschlagen, funkelnde Steine, Maple in der Hexenhütte, Vogel mit drei Flügelbildern, Nebenquests im Quest-Buch | An | An |
 | | Neunter Landeplatz der Flöte, Schaufel behalten, Graben in vier Richtungen, Funde beim Graben | An | An |
 | | Graben so schnell wie auf dem GBA | Aus | An |
 | | Raubschleime und Schildladen an der Pyramide, neuer Laden im Dorf der Verstoßenen | An | An |
 | **Klang** | Links Stimme, GBA-Geräusche, GBA-Musik (überall oder nur im Palast) | Aus | An |
 | **Farben und Grafik** | GBA-Farben, Symbole vom GBA, Farben der Dungeons in der Schattenwelt, Links Hände hautfarben | Aus | An |
 | | Außerhalb des Palasts: getroffene Gegner hellgrau, Funken behalten ihre Farbe | Aus | An |
+| | Schwebender Gegenstand am Wunschbrunnen, Bombe oder Pfeil am Glücksteich, Ganons Arm am Dreizack | Aus | An |
+| | Stab-Fix bei Ganon, nur zusammen mit seinem Arm am Dreizack | An, sobald der Arm an ist | Aus |
 | **Titelbild** | Goldener Schriftzug mit der Jahreszeile des GBA, Name und Version der Mod unten links | An | An |
 | | Schwert vom GBA, „Drücke Start“, rote Schrift und Hintergrund | Aus | An |
 | **Texte** | Textfeld in der Mitte, im Breitbild und im hohen Bild | An | An |
@@ -166,7 +170,7 @@ wählst. Du kannst dabei weiterspielen.
 |---|---|
 | Räume, Wände, Farben und welcher Gegner wo steht | Wie die Bosse, die vier Links und die neuen Gegner laufen und kämpfen |
 | Grafik der Figuren, Schwerter, Menüs, Symbole und des Titelbilds | Die Rätsel im Palast, die Aufgabe des Holzfällers und die Wirbelattacke |
-| Texte und Dungeon-Namen | Der Ablauf des Abspanns |
+| Texte und Dungeon-Namen | Der Ablauf des Abspanns, die funkelnden Steine und die Kleinigkeiten an Brunnen und Teich und bei Ganon |
 | Geräusche, Stimme und Musik | Die sichtbare Strömung im HD-Wasser, die es auf dem GBA nicht gibt |
 | Haus und Sätze des neuen Ladens, das Inventar, Links Bilder beim Graben | Wie die Läden und das Graben ablaufen und wo die Möbel im neuen Laden stehen |
 | Die Symbole der Erfolge | Die Bedingungen der Erfolge |
@@ -178,7 +182,7 @@ vom Satz auf RetroAchievements.
 ## Verträglichkeit
 
 - Braucht **Triforge 1.13.0 oder neuer**. Ältere Fassungen können die Mod nicht laden (sie braucht die Mod-Schnittstelle 14.42).
-- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.9.9 mit 1.13.0 und kurz mit
+- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.10.0 mit 1.13.0 und kurz mit
   1.14.0.
 - Der **Multiplayer** ist ungetestet.
 - Unter Linux, macOS und Android noch nicht getestet. Wenn du sie dort ausprobierst, schreib bitte bei den [Issues](../../issues), wie es
@@ -189,12 +193,13 @@ vom Satz auf RetroAchievements.
 
 ## Bekannte Fehler
 
-Das sind die bekannten Probleme der aktuellen Version 0.9.9:
+Das sind die bekannten Probleme der aktuellen Version 0.10.0:
 
 - **Früher Test:** Geprüft sind die Änderungen in einzelnen Testläufen, aber diese Version wurde noch nicht am Stück durchgespielt. Nimm bitte einen
   zweiten Spielstand.
-- Die neuesten Teile sind nur in diesen Testläufen geprüft, nicht beim normalen Spielen: die Erfolge, die Wirbelattacke gegen die vier Links,
-  das Graben über die Grenze zum nächsten Gebiet und das Textfeld in der Mitte.
+- Die neuesten Teile sind nur in diesen Testläufen geprüft, nicht beim normalen Spielen: alles Neue aus 0.10.0, die Erfolge, die Wirbelattacke
+  gegen die vier Links, das Graben über die Grenze zum nächsten Gebiet und das Textfeld in der Mitte.
+- In der Bildgröße 240 x 160 des GBA verdecken die Herzen am Wunschbrunnen einen Teil des schwebenden Gegenstands.
 - Erst 22 der 81 Erfolge sind in Tests freigeschaltet worden. Wenn einer bei dir nicht kommt, sag bitte Bescheid.
 - Triforge kürzt zehn lange Erfolgstexte in seiner Liste mit „…“.
 - GBA-Geräusche: Was außerhalb des Bilds passiert, ist so laut wie im Bild. Auf dem GBA wird es dort leiser.

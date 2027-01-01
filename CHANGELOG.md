@@ -4,6 +4,30 @@
 
 What changed in each version of Advance Mode, newest first.
 
+## 0.10.0
+
+Every new part has its own switch. This is still an early test version.
+
+**New content, on in both presets**
+
+- **Sparkling rocks:** When you walk into a new area, a small rock sometimes sparkles, in the Dark World a skull. Every sword strike makes
+  rupees pop out, and after eleven hits lit bombs. Where and how often follows the same rule as on the GBA.
+
+**As on the GBA, on in GBA Mode**
+
+- **Wishing well:** The item shown by the fairy floats up and down.
+- **Pond of Happiness:** When you may carry more bombs or arrows, a bomb or an arrow rises from Link afterwards.
+- **Ganon's arm:** When Ganon holds his trident, his hand and forearm are drawn as on the GBA.
+
+**Extra, not from the GBA**
+
+- **Fixed staff:** On the GBA, Ganon's staff already disappears behind his shoulder in this pose. With this switch it passes in front of it,
+  down to his fist. It only works together with Ganon's arm, and it is off in GBA Mode, so that it stays like the original there.
+
+Known: with the GBA screen size of 240 x 160, the hearts partly cover the floating item at the wishing well.
+
+Checked in separate test runs with Triforge 1.13.0, and briefly with 1.14.0. Nothing new in this version has been tried in normal play yet.
+
 ## 0.9.9
 
 Everything new since 0.5.48, and every part has its own switch. This is still an early test version. It includes 0.6.0 to 0.9.8, which were

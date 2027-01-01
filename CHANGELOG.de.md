@@ -4,6 +4,32 @@
 
 Was sich in jeder Version von Advance Mode geändert hat, die neueste zuerst.
 
+## 0.10.0
+
+Jede Neuerung hat ihren eigenen Schalter. Es bleibt ein früher Test.
+
+**Neuer Inhalt, in beiden Voreinstellungen an**
+
+- **Funkelnde Steine:** Kommst du draußen in ein neues Gebiet, funkelt manchmal ein kleiner Stein, in der Schattenwelt ein Schädel. Jeder
+  Schlag mit dem Schwert lässt Rubine herausspringen, nach elf Treffern brennende Bomben. Wo und wie oft, entscheidet dieselbe Regel wie auf
+  dem GBA.
+
+**Wie auf dem GBA, im GBA Mode an**
+
+- **Wunschbrunnen:** Der Gegenstand, den die Fee zeigt, schwebt auf und ab.
+- **Glücksteich:** Darfst du mehr Bomben oder Pfeile tragen, steigt danach eine Bombe oder ein Pfeil aus Link auf.
+- **Ganons Arm:** Hält Ganon seinen Dreizack, sind Hand und Unterarm wie auf dem GBA gezeichnet.
+
+**Zugabe, nicht vom GBA**
+
+- **Stab-Fix:** Auf dem GBA verschwindet Ganons Stab in dieser Haltung schon hinter der Schulter. Mit diesem Schalter läuft er davor durch
+  bis in die Faust. Er wirkt nur zusammen mit Ganons Arm und ist im GBA Mode aus, damit es dort wie im Original bleibt.
+
+Bekannt: In der Bildgröße 240 x 160 des GBA verdecken die Herzen am Wunschbrunnen einen Teil des schwebenden Gegenstands.
+
+Geprüft in einzelnen Testläufen mit Triforge 1.13.0, kurz auch mit 1.14.0. Noch nichts Neues aus dieser Version ist beim normalen Spielen
+ausprobiert.
+
 ## 0.9.9
 
 Alles Neue seit 0.5.48, und jeder Teil hat seinen eigenen Schalter. Es bleibt ein früher Test. 0.6.0 bis 0.9.8 sind hier mit drin, sie sind

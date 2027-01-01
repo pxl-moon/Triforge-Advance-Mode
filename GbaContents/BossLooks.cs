@@ -305,10 +305,21 @@ internal sealed class BossLooks
     // Getroffen wechselt eine Figur auf dem GBA in die Farbreihe 8 (43B548), statt durch die uebrigen zu springen: Farbe 5, die Umrisse, ist darin
     // dunkelgrau, jede andere hellgrau. In der Aufnahme sind beide heller, weil das GBA alle Farben aufhellt
     private static uint[] s_hit = new uint[16];
-    private static Func<uint, uint> Gray(params int[] rows)
+    internal static Func<uint, uint> Gray(params int[] rows)
     {
         var lines = rows.Distinct().Select(row => (int)Game.Memory.main_palette_buffer[128 + 16 * row + 5]).ToArray();
         return c => s_hit[lines.Any(l => Recolor.Red(c) >> 3 == (l & 31) && Recolor.Green(c) >> 3 == (l >> 5 & 31) && Recolor.Blue(c) >> 3 == (l >> 10 & 31)) ? 5 : 1];
+    }
+
+    /// <summary>Dasselbe fuer ein Bild der Farbreihe row, Farbe fuer Farbe.</summary>
+    internal static Func<uint, uint> Struck(int row)
+    {
+        var own = Enumerable.Range(0, 16).Select(i => (int)Game.Memory.main_palette_buffer[128 + 16 * row + i]).ToArray();
+        return c =>
+        {
+            int at = Array.IndexOf(own, (int)(Recolor.Red(c) >> 3 | Recolor.Green(c) >> 3 << 5 | Recolor.Blue(c) >> 3 << 10), 1);
+            return s_hit[at > 0 ? at : 1];
+        };
     }
 
     /// <summary>Das Bild, das das Spiel gezeichnet hat; blitzt die Figur auf, grau.</summary>

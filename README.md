@@ -40,11 +40,13 @@ This is an **early test version**. Please back up your save before you use it. T
 | **The Dark World ending** | Beat the four Links to see it: nine places, nine bosses, and a list of how often you used each item. |
 | **Two shops** | The shield shop beside the Pyramid of Power sells the small shield and the Red Shield, and gives you back a Mirror Shield that a Like Like has eaten. The new shop in the Village of Outcasts sells a bee, a fairy and, if you show the owner one yourself, a golden bee. |
 | **Shovel** | Link keeps it when he gets the flute and digs in all four directions. Sometimes he finds a heart, a small magic jar or a rupee, and three treasures are buried out there. |
+| **Sparkling rocks** | When you walk into a new area, a small rock sometimes sparkles, in the Dark World a skull. Strike it with your sword and rupees pop out, but after eleven hits it throws lit bombs. |
 | **Diving** | Press the sword button while swimming to duck under water for a moment. |
 | **Quest book** | The riddles and the palace as two side quests in Triforge's quest book, with your progress and the next step. This is an extra of this mod, the GBA version has nothing like it. |
 | **Achievements** | The 62 achievements of the GBA version on RetroAchievements, rebuilt in Triforge's own achievement list, with the same titles and texts. If you like, there is a bonus set with 19 hard ones. This is not an official set, and there are no RetroAchievements points. |
 | **Sound** | Link's voice, the GBA sound effects and the GBA music. |
 | **Graphics** | The GBA's colors, icons, numbers, HUD layout, dungeon names and screen size. |
+| **Small details** | The item at the wishing well floats up and down, a bomb or an arrow rises from Link at the Pond of Happiness, and Ganon's hand and forearm are drawn as on the GBA when he holds his trident. His staff can also pass in front of his shoulder, which is an extra of this mod. |
 | **Inventory** | The GBA's item menu: green brackets, all four bottles at once, shovel and flute in separate places, and the four swords when you are in the palace. |
 | **Title screen** | The golden subtitle with the GBA's copyright line, the blue sword, the red lettering with its background, and the blinking "Press Start" line. |
 | **Texts** | The GBA's texts for the whole game, in English, French, German, Spanish or Italian. |
@@ -54,10 +56,10 @@ This is an **early test version**. Please back up your save before you use it. T
 **Pick what you like.** At the top of the mod's menu, a preset sets all switches at once:
 
 - **Only New Content** (default): the palace, the lumberjack's riddles, the quest book, the two shops, the Like Likes beside the pyramid, the
-  shovel with its finds, diving, the ninth landing place, the achievements, Maple, the bird, cutting signs, and the golden subtitle on the
-  title screen, with the mod's name and version in the corner. In widescreen, the text box also moves to the middle. Everything else stays as
-  in the Super Nintendo game.
-- **GBA Mode**: also the title screen, texts, names, colors, graphics, inventory, HUD, screen size and sound of the GBA.
+  shovel with its finds, the sparkling rocks, diving, the ninth landing place, the achievements, Maple, the bird, cutting signs, and the
+  golden subtitle on the title screen, with the mod's name and version in the corner. In widescreen, the text box also moves to the middle.
+  Everything else stays as in the Super Nintendo game.
+- **GBA Mode**: also the title screen, texts, names, colors, graphics, small details, inventory, HUD, screen size and sound of the GBA.
 - **Custom**: your own mix. The menu switches to it by itself as soon as you change a switch.
 
 The presets only change this mod's switches. Triforge's own HD effects stay the way you set them, so turn those off as well if you want the
@@ -131,13 +133,15 @@ The mod's menu is in English, or in German if your game is in German. All switch
 | | Light gray flash on enemies and bosses, sparks that keep their color. When off, they flash in color as on the Super Nintendo | Off | On |
 | | Current in HD water (needs Triforge's HD water) | On | On |
 | **New abilities** | Diving with the flippers: off, in the palace, everywhere | Everywhere | Everywhere |
-| | Cutting signs, Maple in the witch's hut, bird with three frames, side quests in the quest book | On | On |
+| | Cutting signs, sparkling rocks, Maple in the witch's hut, bird with three frames, side quests in the quest book | On | On |
 | | Ninth flute landing place, keeping the shovel, digging in four directions, finds while digging | On | On |
 | | Digging as fast as on the GBA | Off | On |
 | | Like Likes and shield shop at the pyramid, new shop in the Village of Outcasts | On | On |
 | **Sound** | Link's voice, GBA sound effects, GBA music (everywhere, or only in the palace) | Off | On |
 | **Colors and graphics** | GBA colors, GBA icons, Dark World dungeon colors, Link's bare hands | Off | On |
 | | Outside the palace: light gray flash on hit enemies, sparks that keep their color | Off | On |
+| | Floating item at the wishing well, bomb or arrow at the Pond of Happiness, Ganon's trident arm | Off | On |
+| | Fixed staff for Ganon, only together with his trident arm | On as soon as the arm is on | Off |
 | **Title screen** | Golden subtitle with the GBA's copyright line, the mod's name and version in the lower left corner | On | On |
 | | GBA sword, "Press Start" line, red lettering and background | Off | On |
 | **Texts** | Text box in the middle, in widescreen and in the tall picture | On | On |
@@ -161,7 +165,7 @@ can keep playing.
 |---|---|
 | Rooms, walls, colors and enemy placement | How the bosses, the four Links and the new enemies move and fight |
 | Graphics of the characters, swords, menus, icons and title screen | The palace puzzles, the riddle quest and the Hurricane Spin |
-| Texts and dungeon names | The sequence of the ending |
+| Texts and dungeon names | The sequence of the ending, the sparkling rocks, and the small details at the ponds and on Ganon |
 | Sound effects, voice and music | The visible current in HD water, which does not exist on the GBA |
 | The house and the lines of the new shop, the inventory, Link's pictures while digging | How the shops and the digging work, and where the furniture stands in the new shop |
 | The icons of the achievements | The conditions of the achievements |
@@ -173,7 +177,7 @@ come from the set on RetroAchievements.
 ## Compatibility
 
 - Needs **Triforge 1.13.0 or newer**. Older versions cannot load the mod (it needs modding API 14.42).
-- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.9.9 with 1.13.0 and briefly with 1.14.0.
+- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.10.0 with 1.13.0 and briefly with 1.14.0.
 - **Multiplayer** is untested.
 - Not tested yet on Linux, macOS and Android. If you try it there, please tell us how it goes in the [issues](../../issues).
 - Mostly tested with the European ROM. The US and Japanese ROMs have only been tested in parts, never through the whole quest.
@@ -182,12 +186,13 @@ come from the set on RetroAchievements.
 
 ## Known bugs
 
-These are the known problems of the current version, 0.9.9:
+These are the known problems of the current version, 0.10.0:
 
 - **Early test version:** the changes were checked in separate test runs, but this version has not been played through in one go yet. Please use
   a second save file.
-- The newest parts have only been checked in those test runs, not in normal play: the achievements, the Hurricane Spin against the four Links,
-  digging across the border to the next area, and the text box in the middle.
+- The newest parts have only been checked in those test runs, not in normal play: everything new in 0.10.0, the achievements, the Hurricane Spin
+  against the four Links, digging across the border to the next area, and the text box in the middle.
+- With the GBA screen size of 240 x 160, the hearts partly cover the floating item at the wishing well.
 - Only 22 of the 81 achievements have been unlocked in tests so far. If one does not unlock for you, please tell us.
 - Triforge cuts off ten long achievement texts in its list with "…".
 - GBA sound effects: things that happen off screen are as loud as on screen. On the GBA they get quieter there.
