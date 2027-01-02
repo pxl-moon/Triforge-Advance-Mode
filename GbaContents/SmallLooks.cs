@@ -81,7 +81,8 @@ internal sealed class SmallLooks(ModContext ctx)
 
     // ---------------------------------------------------------------- die grosse Bombe aus dem Bombenladen (ROM 116748, 116AFC)
 
-    private const int SlotA = 0x170 / 4, SlotB = 0xB0 / 4;          // die Plaetze des Begleiters in der Bilderliste
+    // die Plaetze des Begleiters in der Bilderliste (Tagalong.kTagalongDraw_SprOffs0 und 1): unter Link, ueber oder neben ihm, jeweils draussen und drinnen
+    private static readonly int[] s_slots = { 0x170 / 4, 0xC0 / 4, 0x1C0 / 4, 0x110 / 4 };
     private readonly Dictionary<int, ModImage> _bombs = new();
     private bool _told;
 
@@ -93,8 +94,8 @@ internal sealed class SmallLooks(ModContext ctx)
         if (m.follower_indicator != SuperBomb || !Grows) { _bombs.Clear(); _told = false; return; }
         bool last = m.super_bomb_indicator_unk2 <= 1 && m.follower_dropped != 0;
         float size = last ? (0x200 - (m.super_bomb_indicator_unk1 << 8) / 60) / 256f : Breath(m.frame_counter);
-        foreach (int slot in new[] { SlotA, SlotB })
-            foreach (var p in Ppu.Pieces(slot, slot + 4).Where(p => (p.Tile & 0xFF) == 0x22 && p.Size == 16).ToArray())
+        foreach (int slot in s_slots)
+            foreach (var p in Ppu.Pieces(slot, slot + 4).Where(p => p.Tile == 0x22 && p.Size == 16).ToArray())
             {
                 var now = Ppu.Picture(p);
                 var key = new HashCode();

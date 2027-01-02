@@ -210,7 +210,7 @@ vom Satz auf RetroAchievements, und die 27 eigenen sind für die Mod geschrieben
 ## Verträglichkeit
 
 - Braucht **Triforge 1.13.0 oder neuer**. Ältere Fassungen können die Mod nicht laden (sie braucht die Mod-Schnittstelle 14.42).
-- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.11.2 mit 1.13.0, 1.14.0 und
+- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.11.3 mit 1.13.0, 1.14.0 und
   1.15.2.
 - Der **Multiplayer** ist ungetestet.
 - Unter Linux, macOS und Android noch nicht getestet. Wenn du sie dort ausprobierst, schreib bitte bei den [Issues](../../issues), wie es
@@ -221,7 +221,7 @@ vom Satz auf RetroAchievements, und die 27 eigenen sind für die Mod geschrieben
 
 ## Bekannte Fehler
 
-Das sind die bekannten Probleme der aktuellen Version 0.11.2:
+Das sind die bekannten Probleme der aktuellen Version 0.11.3:
 
 - **Früher Test:** Geprüft sind die Änderungen in einzelnen Testläufen, aber diese Version wurde noch nicht am Stück durchgespielt. Nimm bitte einen
   zweiten Spielstand.

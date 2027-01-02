@@ -9,5 +9,5 @@
     "sound",
     "achievements"
   ],
-  "changes": "New: many small differences of the GBA version, each with its own switch: items, rooms, enemies, visuals, saving, music. 27 achievements of the mod's own, a tidier menu, and the menu in English, German, Spanish, Russian and Simplified Chinese. Fixed: Link's own colors with \"GBA colors\", the X button in the GBA inventory, the HUD layout per profile. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords."
+  "changes": "The super bomb now pulses and grows wherever it is, not only below Link outdoors. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords."
 }

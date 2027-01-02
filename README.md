@@ -204,7 +204,7 @@ from the set on RetroAchievements, and the 27 of the mod's own were written for 
 ## Compatibility
 
 - Needs **Triforge 1.13.0 or newer**. Older versions cannot load the mod (it needs modding API 14.42).
-- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.11.2 with 1.13.0, 1.14.0 and 1.15.2.
+- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.11.3 with 1.13.0, 1.14.0 and 1.15.2.
 - **Multiplayer** is untested.
 - Not tested yet on Linux, macOS and Android. If you try it there, please tell us how it goes in the [issues](../../issues).
 - Mostly tested with the European ROM. The US and Japanese ROMs have only been tested in parts, never through the whole quest.
@@ -213,7 +213,7 @@ from the set on RetroAchievements, and the 27 of the mod's own were written for 
 
 ## Known bugs
 
-These are the known problems of the current version, 0.11.2:
+These are the known problems of the current version, 0.11.3:
 
 - **Early test version:** the changes were checked in separate test runs, but this version has not been played through in one go yet. Please use
   a second save file.

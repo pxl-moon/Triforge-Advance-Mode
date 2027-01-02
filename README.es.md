@@ -209,7 +209,7 @@ proceden del conjunto de RetroAchievements, y los 27 propios se escribieron para
 ## Compatibilidad
 
 - Necesita **Triforge 1.13.0 o posterior**. Las versiones anteriores no pueden cargar el mod (necesita la API de mods 14.42).
-- Probado solo en **Windows**: durante el desarrollo, sobre todo con Triforge 1.11.0; la versión actual, 0.11.2, con 1.13.0, 1.14.0 y
+- Probado solo en **Windows**: durante el desarrollo, sobre todo con Triforge 1.11.0; la versión actual, 0.11.3, con 1.13.0, 1.14.0 y
   1.15.2.
 - El **multijugador** no está probado.
 - Aún no está probado en Linux, macOS ni Android. Si lo pruebas ahí, cuéntanos qué tal va en los [issues](../../issues).
@@ -219,7 +219,7 @@ proceden del conjunto de RetroAchievements, y los 27 propios se escribieron para
 
 ## Errores conocidos
 
-Estos son los problemas conocidos de la versión actual, 0.11.2:
+Estos son los problemas conocidos de la versión actual, 0.11.3:
 
 - **Versión de prueba temprana:** los cambios se han comprobado en pruebas sueltas, pero esta versión todavía no se ha jugado entera de una vez.
   Usa una segunda partida guardada.

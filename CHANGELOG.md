@@ -2,6 +2,17 @@
 
 What changed in each version of Advance Mode, newest first.
 
+## 0.11.3
+
+A small fix for 0.11.2. This is still an early test version.
+
+**Fixed**
+
+- **The super bomb:** With its switch on, it only pulsed and grew while it was below Link outdoors. Above or beside him, and indoors, it
+  stayed the same size. Now it pulses everywhere and swells to twice its size in its last second.
+
+So far only checked in separate test runs, with Triforge 1.13.0, 1.14.0 and 1.15.2.
+
 ## 0.11.2
 
 A small fix. This is still an early test version.
