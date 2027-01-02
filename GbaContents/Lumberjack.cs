@@ -13,7 +13,9 @@ internal sealed class Lumberjack
 {
     private const RoomId Hut = (RoomId)0x11F;
     private const int X = 88, Y = 320;                          // Raumliste 80,320 und die 8 Punkte seiner Vorbereitung
-    private const int Learned = 0x0B, Offer = 425, Riddles = 434, Caught = 445, Empty = 1;
+    internal const int Learned = 0x0B;
+    internal const string Key = "Raetsel";
+    private const int Offer = 425, Riddles = 434, Caught = 445, Empty = 1;
     private const int LetGo = 0x30;                             // so lange laesst sich, was Link freigelassen hat, nicht wieder fangen
     // Tabelle 173D22, zu jedem Raetsel die Figur: Huhn, Sandkrabbe, rote Rubine, Fisch, Oktoballon, Schleim, Eichhoernchen, falsches Master-Schwert, Apfel, Wackelpeter
     private static readonly byte[] s_answers = { 0x0B, 0x58, 0xDB, 0xD2, 0x10, 0x8F, 0x5A, 0xE8, 0xAC, 0x0D };
@@ -56,7 +58,7 @@ internal sealed class Lumberjack
     // ---------------------------------------------------------------- was in der Spieldatei steht (ROM 16B5, 16B4, 020023F0)
 
     /// <summary>0: noch nicht begonnen, 1 bis 10: das Raetsel, 0B: alle geloest.</summary>
-    public int Riddle { get => _ctx.FileData.Get("Raetsel", 0); set => _ctx.FileData.Set("Raetsel", value); }
+    public int Riddle { get => _ctx.FileData.Get(Key, 0); set => _ctx.FileData.Set(Key, value); }
     /// <summary>0: kein Korb, 1: leer, ab 2: was darin ist, in der Reihenfolge der Raetsel.</summary>
     public int Basket { get => _ctx.FileData.Get("Korb", 0); set => _ctx.FileData.Set("Korb", value); }
     public bool Done => Riddle == Learned;

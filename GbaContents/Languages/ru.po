@@ -392,8 +392,8 @@ msgid "GBA file select"
 msgstr "Выбор сохранения как на GBA"
 
 #. menu help
-msgid "Choose, copy, erase and name files on the GBA's screen. Right on a file opens Triforge's options. Saving, copying and erasing is still done by Triforge itself."
-msgstr "Выбирайте, копируйте, стирайте и называйте сохранения на экране GBA. Кнопка «вправо» на сохранении открывает настройки Triforge. Сохраняет, копирует и стирает по-прежнему сам Triforge."
+msgid "Choose, copy, erase and name files on the GBA's screen. The pyramid and the number of deaths appear once Ganon is beaten, the question mark during the lumberjack's riddles and then the Hurricane Spin. Right on a file opens the GBA's options: text speed and brightness, set separately for each file. SELECT opens Triforge's options. Saving, copying and erasing is still done by Triforge itself."
+msgstr "Выбирайте, копируйте, стирайте и называйте сохранения на экране GBA. Пирамида и число смертей появляются после победы над Ганоном, вопросительный знак — во время загадок дровосека, а затем вместо него — ураганное вращение. Кнопка «вправо» на сохранении открывает настройки GBA: скорость текста и яркость, свои для каждого сохранения. SELECT открывает настройки Triforge. Сохраняет, копирует и стирает по-прежнему сам Triforge."
 
 #. menu label
 msgid "GBA save menu"

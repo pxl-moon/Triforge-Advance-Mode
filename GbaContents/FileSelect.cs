@@ -9,9 +9,10 @@ namespace GbaContents;
 /// <summary>
 /// Die Spielstand-Auswahl des GBA (Startprogramm der ROM: Ablauf 4A30C4, Liste 4A3118, Kopieren 4A312C, Loeschen 4A313C, Name 4A314C; Bilder <see cref="GbaRom.Select"/>). Hier wird nur gezeichnet und
 /// der Cursor gefuehrt: Oeffnen, Kopieren, Loeschen und das Schreiben des Namens macht weiter das Spiel mit seinen eigenen Routinen (SelectFile.Module01 bis Module04), das darunter laeuft.
-/// Beim Loeschen und Kopieren steht der Cursor wie auf dem GBA zuerst auf Abbruch. Die rechte Haelfte eines Felds gehoert auf dem GBA zu Four Swords und bleibt leer; "Optionen" oeffnet Triforges Optionen.
+/// Beim Loeschen und Kopieren steht der Cursor wie auf dem GBA zuerst auf Abbruch. Die rechte Haelfte eines Felds gehoert auf dem GBA zu Four Swords und bleibt leer; die Optionen stehen in FileSelect.Options.cs, Triforges eigene
+/// oeffnet SELECT (auf dem GBA geht es damit zurueck zur Wahl des Spiels, die es hier nicht gibt).
 /// </summary>
-internal sealed class FileSelect(ModContext ctx, Func<bool> byHud)
+internal sealed partial class FileSelect(ModContext ctx, Func<bool> byHud, TextSpeed pace, GbaColors colors, GbaSounds sounds)
 {
     private enum Page { None, List, Source, Target, CopySure, Erase, EraseSure, Name }
     private const int Wide = 240, High = 160, Cancel = 3, Letters = 6, Across = 13, Keys = 5, Empty = 169;       // Empty: so leert NameFile_EraseSave die sechs Buchstaben
@@ -24,16 +25,18 @@ internal sealed class FileSelect(ModContext ctx, Func<bool> byHud)
     private GbaPack _rom;
     private byte[][] _art;
     private string _artIn;
+    private ushort[] _lights;
     private readonly Dictionary<string, ModImage> _pictures = new();
     private Page _page;
     private bool _mine;
+    private const int Whole = 44;                                 // so weit klappt die Tafel in Viererschritten auf: bei 40 faellt das Fenster, und die ganze Tafel samt unterer Kante steht da
     private int _opened, _clock, _calm, _shine, _below = 3;
     private readonly int[] _down = new int[3];                                         // so viele Punkte steht eine Platte noch tiefer als geschlossen
     private Buttons _before;
 
-    public void Set(GbaPack rom) { (_rom, _art) = (rom, null); _pictures.Clear(); _mine = false; }
+    public void Set(GbaPack rom) { (_rom, _art, _lights) = (rom, null, rom.SelectLights()); _pictures.Clear(); _mine = false; }
 
-    public void Start() => Game.Events.Input.Read.Subscribe(Read, HandlerOrder.Last);
+    public void Start() { Game.Events.Input.Read.Subscribe(Read, HandlerOrder.Last); Game.Ui.Hud.AddFixed(Cover); (pace.Own, colors.Own) = (Mine(Text), Mine(Light)); }
 
     private static int Cursor { get => Game.Memory.g_ram[200]; set => Game.Memory.g_ram[200] = (byte)value; }
 
@@ -61,29 +64,32 @@ internal sealed class FileSelect(ModContext ctx, Func<bool> byHud)
             _pictures.Clear();
             (_art, _artIn) = (_rom.Select(_artIn = GbaContentsMod.Language), GbaContentsMod.Language);
         }
+        _cover = _mine && page == Page.None && Game.Memory.main_module_index == 5;
         if (page != Page.None != _mine) { _mine = page != Page.None; Game.Ui.FileSelect.Replace(_mine ? Paint : null); if (!_mine) { _pictures.Clear(); _page = Page.None; } }
-        if (!_mine) return;
+        if (!_mine) { Follow(); return; }
         var m = Game.Memory;
         bool ready = page switch { Page.List => true, Page.Source or Page.Erase => m.submodule_index == 3, Page.Name => m.submodule_index == 3, _ => true };
         if (page != _page && ready)
         {
             if (KlangTest.On) ctx.Log($"AUSWAHLBILD {page}, Cursor {Cursor}");
-            (_page, _opened) = (page, 0);
+            (_page, _opened, _asked) = (page, 0, (-1, 0));
             if (page is Page.Source or Page.Erase) Cursor = Cancel;
             else if (page == Page.Target) Cursor = 2;
             else if (page is Page.CopySure or Page.EraseSure) Cursor = 1;
             else if (page == Page.Name)
             {
                 Names.Begin();
+                for (int row = 0; row < 2; row++) Keep(row, Math.Min(Cursor, 2), -1);          // ein neuer Spielstand faengt ohne eigene Werte an
                 for (int i = 0; i < Letters; i++) if ((Saved(Math.Min(Cursor, 2), 985 + 2 * i) | Saved(Math.Min(Cursor, 2), 986 + 2 * i) << 8) != Empty) Names.Wipe(i);
             }
         }
-        if (_page == Page.List && Cursor > 4) Cursor = 0;                                // Triforges sechster Punkt (Optionen) liegt hier auf Rechts
+        if (_page == Page.List && Cursor > 4) Cursor = 0;                                // Triforges sechster Punkt (Optionen) liegt hier auf SELECT
         if (_page == Page.List && Cursor is 3 or 4) _below = Cursor;
         _clock++;
+        Follow();
         int open = Opened;
         if (open != _slotOpen) (_slotOpen, _opened) = (open, 0);
-        _opened = Math.Min(_opened + 4, 40);
+        _opened = Math.Min(_opened + 4, Whole);
         for (int i = 0; i < 3; i++) { int to = open >= 0 && i > open ? 32 : 0; _down[i] += Math.Clamp(to - _down[i], i == open || to == 0 ? -4 : -32, 32); }
         // das Eis glitzert: eine Welle durch sieben Farbsaetze, danach eine Pause von wechselnder Laenge (auf dem GBA 120 bis 250 Bilder)
         if (--_calm < 0) { _shine = (_shine + 1) % 12; _calm = _shine == 0 ? 112 + 8 * Random.Shared.Next(18) : 7; }
@@ -124,6 +130,7 @@ internal sealed class FileSelect(ModContext ctx, Func<bool> byHud)
         if (_page == Page.Name) { Names.Read(e, held, fresh); return; }
         bool go = (fresh & (Buttons.A | Buttons.Start)) != 0, back = (fresh & Buttons.B) != 0, up = (fresh & Buttons.Up) != 0, down = (fresh & Buttons.Down) != 0, left = (fresh & Buttons.Left) != 0, right = (fresh & Buttons.Right) != 0;
         e.Held = Buttons.None;
+        if (_page == Page.List && Choosing) { Choose(fresh); return; }
         int from = Cursor;
         switch (_page)
         {
@@ -131,7 +138,8 @@ internal sealed class FileSelect(ModContext ctx, Func<bool> byHud)
                 if (up) Cursor = from == 0 ? _below : from > 2 ? 2 : from - 1;
                 else if (down) Cursor = from > 2 ? 0 : from == 2 ? _below : from + 1;
                 else if (from > 2 && (left || right)) Cursor = 7 - from;
-                else if (right) { Game.Memory.sound_effect_1 = 0x2C; Game.Ui.OpenOptions(); }      // wie Triforges eigener Punkt OPTIONS
+                else if (right && Game.Ui.FileSelect.FileExists(from + 1)) { Open(from); return; }
+                else if ((fresh & Buttons.Select) != 0) { Game.Memory.sound_effect_1 = 0x2C; Game.Ui.OpenOptions(); }      // wie Triforges eigener Punkt OPTIONS
                 break;
             case Page.Source or Page.Erase:
                 if (up || down) for (int i = 0, n = from; i < 4; i++) { n = n + (down ? 1 : 3) & 3; if (n == Cancel || Game.Ui.FileSelect.FileExists(n + 1)) { Cursor = n; break; } }
@@ -147,6 +155,9 @@ internal sealed class FileSelect(ModContext ctx, Func<bool> byHud)
                 break;
         }
         if (Cursor != from && !back) Game.Memory.sound_effect_2 = 0x20;
+        // die Optionen gehoeren zum Spielstand: sie werden mitkopiert und mitgeloescht
+        if (go && from == 0 && _page is Page.CopySure or Page.EraseSure)
+            for (int row = 0; row < 2; row++) if (_page == Page.CopySure) Keep(row, Copied, Kept(row, Source)); else Keep(row, Doomed, -1);
         if (go || back && _page != Page.List) e.Held = Buttons.A;
     }
 
@@ -160,6 +171,10 @@ internal sealed class FileSelect(ModContext ctx, Func<bool> byHud)
     private float _scale;
     private Rectangle _view;
     private UiPainter _p;
+
+    // Beim Laden des Spielstands (Modul 5) macht das SNES den Schirm sofort schwarz, in Triforge erst ein Bild spaeter. So lange stuende dort die Auswahl des Spiels mit den Kacheln der naechsten Schrift
+    private bool _cover;
+    private void Cover(UiPainter p) { if (_cover) p.Fill(p.GameView, Color.Black); }
 
     private void Paint(UiPainter p)
     {
@@ -188,28 +203,55 @@ internal sealed class FileSelect(ModContext ctx, Func<bool> byHud)
         if (open >= 0)
         {
             int top = 32 * open + 32;
-            _p.Clip(Place(x + 20, y + top, 192, _opened));
+            _p.Clip(Place(x + 20, y + top, 200, _opened < Whole ? _opened : 48));
                 Put(Panel(wide, high, x + 20, y + top), x + 20, y + top);
                 if (Game.Ui.FileSelect.FileExists(open + 1))
                 {
-                    int full = Saved(open, 876) >> 3, now = Saved(open, 877);
-                    Put(Cached($"Herzen{full}-{now}", () => Hearts(full, now)), x + 52, y + top + 16);
+                    // wie weit dieser Spielstand ist (11358): die Pyramide, wenn Ganon besiegt ist und der Palast offen steht (im Original gehoert dazu auch Four Swords), daneben, wie oft Link gestorben ist,
+                    // und das Fragezeichen fuer die Raetsel des Holzfaellers. Dann ruecken die Herzen eine Reihe tiefer
+                    int full = Saved(open, 876) >> 3, now = Saved(open, 877), deaths = Saved(open, 1029) | Saved(open, 1030) << 8;
+                    int riddle = Riddle(open);
+                    bool won = deaths != 0xFFFF, riddles = riddle > 0;
+                    Put(Cached($"Herzen{full}-{now}", () => Hearts(full, now)), x + 52, y + top + (won || riddles ? 24 : 16));
                     Person(open, x, y + top);
-                    int deaths = Saved(open, 1029) | Saved(open, 1030) << 8;
-                    if (deaths != 0xFFFF) Put(Cached($"Tode{deaths}", () => Number(Math.Min(deaths, 999))), x + 180, y + top + 16);
-            }
+                    if (won)
+                    {
+                        Put(Cached("Pyramide", () => Cells(2, 0x90A1, 0x90A2, 0x90A3, 0x90A4)), x + 76, y + top + 8);
+                        int most = Math.Min(deaths, 999);
+                        Put(Cached($"Tode{most}", () => Cells(3, 0x5096 + most / 100, 0x5096 + most / 10 % 10, 0x5096 + most % 10)), x + 108, y + top + 16);
+                    }
+                    // Im Original steht das Fragezeichen schon da, sobald die Raetsel moeglich sind, und bleibt fuer immer; die Wirbelattacke erscheint rechts bei Four Swords. Auf Wunsch des Nutzers
+                    // kommt es hier mit dem ersten Raetsel, und ist das letzte geloest, tritt das Zeichen der Wirbelattacke an seine Stelle
+                    if (riddles) Put(riddle >= Lumberjack.Learned ? Cached("Wirbel", () => Cells(2, 0x10A9, 0x10AA, 0x10AB, 0x10AC)) : Cached("Raetsel", () => Cells(2, 0x90A5, 0x90A6, 0x90A7, 0x90A8)), x + 92, y + top + 8);
+                    // rechts vom Strich steht auf dem GBA, wie weit Four Swords ist. Der Platz bleibt hier frei
+                    Put(Cached("Strich", () => Cells(1, 0x8047, 0x8067, 0x8067, 0x8087)), x + 132, y + top + 8);
+                }
             _p.Clip(_view);
-            if (_page == Page.List && _opened >= 40)
-            {
-                Put(Piece(360, 32, 16, 8), x + 165, y + top + 40); Put(Piece(368, 16, 16, 8), x + 197, y + top + 40);
-                Put(Piece((_clock & 32) != 0 ? 196 : 192, 16, 16, 8), x + 213, y + top + 40);
-            }
         }
         // unten die Knoepfe
         if (_page is Page.List) { Knob(x + 40, foot, 266, 256, Cursor == 3); Knob(x + 136, foot, 298, 288, Cursor == 4); }
         else if (_page is Page.CopySure or Page.EraseSure) { var (a, b) = _page == Page.CopySure ? (266, 256) : (298, 288); Knob(x + 40, foot, a, b, Cursor == 0); Knob(x + 136, foot, 308, 276, Cursor == 1); }
         else Knob(x + 88, foot, 308, 276, Cursor == (_page == Page.Target ? 2 : Cancel));
-        for (int i = 2; i >= 0; i--) Plate(i, x + Left(i), y + Top(i), Colors(i), Game.Ui.FileSelect.FileName(i + 1), Colors(i) == Lit);
+        // beim dritten Spielstand ragt das Schild ueber den Knopf zum Loeschen
+        if (open >= 0 && _page == Page.List && _opened >= 40 && !Choosing && Game.Ui.FileSelect.FileExists(open + 1))
+        {
+            int top = 32 * open + 32;
+            Put(Piece(360, 32, 16, 8), x + 165, y + top + 40); Put(Piece(368, 16, 16, 8), x + 197, y + top + 40);
+            Put(Piece((_clock & 32) != 0 ? 196 : 192, 16, 16, 8), x + 213, y + top + 40);
+        }
+        // der Kasten der Optionen liegt ueber allem ausser der Platte seines Spielstands
+        bool box = _stage != Stage.Shut;
+        for (int i = 2; i >= 0; i--) if (!box || i != _of) One(i);
+        if (box) { PaintOptions(x, y, wide); One(_of); }
+        void One(int i) => Plate(i, x + Left(i), y + Top(i), Colors(i), Game.Ui.FileSelect.FileName(i + 1), Colors(i) == Lit);
+    }
+
+    // Die Raetsel stehen in der Datei, die Triforge je Spielstand fuer die Mod fuehrt; sie wird nur gelesen, wenn eine andere Tafel aufgeht oder die Seite wechselt
+    private (int Slot, int Riddle) _asked = (-1, 0);
+    private int Riddle(int slot)
+    {
+        if (_asked.Slot != slot) _asked = (slot, ctx.FileData.GetOf(slot + 1, Lumberjack.Key, 0));
+        return _asked.Riddle;
     }
 
     private int Top(int slot) => 18 + 32 * slot + _down[slot];
@@ -311,9 +353,9 @@ internal sealed class FileSelect(ModContext ctx, Func<bool> byHud)
     // ---------------------------------------------------------------- Bausteine
 
     private int Phase => _shine == 0 ? 0 : _shine < 7 ? _shine + 1 : 13 - _shine;
-    private uint Shade(Part palette, int row, int color) { var all = _art[(int)palette]; int i = (row * 16 + color) * 2; int v = all[i] | all[i + 1] << 8; uint Up(int n) => (uint)((n & 31) << 3 | (n & 31) >> 2); return 0xFF000000 | Up(v >> 10) << 16 | Up(v >> 5) << 8 | Up(v); }
+    private uint Shade(Part palette, int row, int color) { var all = _art[(int)palette]; int i = (row * 16 + color) * 2; int v = all[i] | all[i + 1] << 8; uint Up(int n) { n = Lit5(n); return (uint)(n << 3 | n >> 2); } return 0xFF000000 | Up(v >> 10) << 16 | Up(v >> 5) << 8 | Up(v); }
 
-    private ModImage Cached(string key, Func<ModImage> build) => _pictures.TryGetValue(key, out var made) ? made : _pictures[key] = build();
+    private ModImage Cached(string key, Func<ModImage> build) => _pictures.TryGetValue(key = _bright + key, out var made) ? made : _pictures[key] = build();
 
     private ModImage Piece(int tile, int wide, int high, int colors, bool turned = false) => Cached($"{tile}.{wide}.{high}.{colors}{turned}", () =>
     {
@@ -323,14 +365,14 @@ internal sealed class FileSelect(ModContext ctx, Func<bool> byHud)
         return new ModImage(wide, high, to);
     });
 
-    private void Lay(uint[] to, int across, int left, int top, int tile, int wide, int high, int colors)
+    private void Lay(uint[] to, int across, int left, int top, int tile, int wide, int high, int colors, bool turned = false, bool upside = false)
     {
         var all = _art[(int)Part.Pieces];
         for (int y = 0; y < high; y++)
             for (int x = 0; x < wide; x++)
             {
                 int i = (tile + y / 8 * (wide / 8) + x / 8) * 64 + y % 8 * 8 + x % 8, c = all[i >> 1] >> (i & 1) * 4 & 15;
-                if (c != 0) to[(top + y) * across + left + x] = Shade(Part.PieceColors, colors, c);
+                if (c != 0) to[(top + (upside ? high - 1 - y : y)) * across + left + (turned ? wide - 1 - x : x)] = Shade(Part.PieceColors, colors, c);
             }
     }
 
@@ -367,7 +409,7 @@ internal sealed class FileSelect(ModContext ctx, Func<bool> byHud)
         return new ModImage(wide, high, to);
     });
 
-    private ModImage Panel(int wide, int high, int x, int y) => Cached($"Feld{wide}.{high}.{x}.{y}.{Phase}", () => Blend(_art[(int)Part.Frame], 192, 40, wide, high, x, y));
+    private ModImage Panel(int wide, int high, int x, int y) => Cached($"Feld{wide}.{high}.{x}.{y}.{Phase}", () => Blend(_art[(int)Part.Frame], 200, 48, wide, high, x, y));
 
     // der Rahmen liegt halb durchsichtig auf dem Eis: 12 Sechzehntel von ihm und 8 vom Eis (BLDALPHA 80C)
     private ModImage Blend(byte[] map, int w, int h, int wide, int high, int left, int top)
@@ -405,8 +447,15 @@ internal sealed class FileSelect(ModContext ctx, Func<bool> byHud)
         return new ModImage(80, 16, to);
     }
 
-    // wie oft Link gestorben ist, zeigt das SNES-Spiel nach dem Durchspielen; hier in der Schrift der Namen
-    private ModImage Number(int n) { var to = new uint[24 * 16]; string s = n.ToString(); for (int i = 0; i < s.Length; i++) Letter(to, 24, 8 * (i + 3 - s.Length), 0, s[i], Shade(Part.Colors, 3, 4)); return new ModImage(24, 16, to); }
+    // Zellen, wie sie in der Karte der Tafel stehen: Kachel und Farbreihe, so viele nebeneinander
+    private ModImage Cells(int across, params int[] cells)
+    {
+        int wide = 8 * across;
+        var to = new uint[64 * cells.Length];
+        for (int i = 0; i < cells.Length; i++)
+            for (int p = 0; p < 64; p++) { uint c = Dot(cells[i], p & 7, p >> 3, Part.Tiles, (row, n) => Shade(Part.Colors, row, n)); if (c != 0) to[(i / across * 8 + p / 8) * wide + i % across * 8 + p % 8] = c; }
+        return new ModImage(wide, 64 * cells.Length / wide, to);
+    }
 
     private Rectangle Place(int x, int y, int w, int h)
     {

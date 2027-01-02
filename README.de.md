@@ -48,7 +48,7 @@ was in jeder Version neu ist.
 | **Gegenstände** | Der Hammer zerschlägt Büsche und kleine Steine. Pfeile und das goldene Schwert zerschlagen Krüge. Der rote Bumerang schneidet Gras, Büsche und Schilder, Feuerstab und Lampe brennen Gras und Büsche ab. Link findet den Bogen mit zehn Pfeilen, und den Flug mit der Flöte kannst du abbrechen. |
 | **Räume und Gebiete** | Das umgebaute Blockrätsel im Eispalast, die geänderten Stellen in Ganons Turm, im Sumpfpalast und im Schildkrötenfelsen, und draußen die Grabsteine, über die Link springen kann, der Brückenrest neben der Pyramide und mehr. |
 | **Gegner und Bosse** | Das goldene Schwert verletzt Mothula, und im Kampf gegen Ganon gehen beide Fackeln aus. Sandkriecher, Goriyas, Krähen, die Skelette im Ostpalast und die spuckenden Bäume verhalten sich wie auf dem GBA. |
-| **Speichern und Starten** | Die Spielstandauswahl des GBA mit ihrer Musik, sein Speichermenü mit einem dritten Punkt, seine Startorte, und du spielst mit den Herzen weiter, mit denen du gespeichert hast. |
+| **Speichern und Starten** | Die Spielstandauswahl des GBA mit ihrer Musik, ihren Optionen für Textgeschwindigkeit und Helligkeit (Rechts auf einem Spielstand; jeder behält seine eigenen) und ihren Fortschritts-Symbolen, sein Speichermenü mit einem dritten Punkt, seine Startorte, und du spielst mit den Herzen weiter, mit denen du gespeichert hast. Triforges eigene Optionen liegen in der Auswahl auf Select. |
 | **Quest-Buch** | Die Rätsel und der Palast als zwei Nebenquests in Triforges Quest-Buch, mit deinem Stand und dem nächsten Schritt. Das ist eine Zugabe dieser Mod, auf dem GBA gibt es so etwas nicht. |
 | **Erfolge** | Die 62 Erfolge der GBA-Fassung auf RetroAchievements, nachgebaut in Triforges eigener Erfolgsliste, mit denselben Titeln und Texten. Auf Wunsch gibt es dazu einen Bonus-Satz mit 19 schweren. Das ist kein offizieller Satz, und es gibt keine Punkte bei RetroAchievements. Dazu kommen 27 eigene Erfolge dieser Mod, vom Sprung über einen Grabstein bis zu den vier Schwertern. |
 | **Klang** | Links Stimme, die Geräusche und die Musik des GBA. |
@@ -210,7 +210,7 @@ vom Satz auf RetroAchievements, und die 27 eigenen sind für die Mod geschrieben
 ## Verträglichkeit
 
 - Braucht **Triforge 1.13.0 oder neuer**. Ältere Fassungen können die Mod nicht laden (sie braucht die Mod-Schnittstelle 14.42).
-- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.11.3 mit 1.13.0, 1.14.0 und
+- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.11.4 mit 1.13.0, 1.14.0 und
   1.15.2.
 - Der **Multiplayer** ist ungetestet.
 - Unter Linux, macOS und Android noch nicht getestet. Wenn du sie dort ausprobierst, schreib bitte bei den [Issues](../../issues), wie es
@@ -221,7 +221,7 @@ vom Satz auf RetroAchievements, und die 27 eigenen sind für die Mod geschrieben
 
 ## Bekannte Fehler
 
-Das sind die bekannten Probleme der aktuellen Version 0.11.3:
+Das sind die bekannten Probleme der aktuellen Version 0.11.4:
 
 - **Früher Test:** Geprüft sind die Änderungen in einzelnen Testläufen, aber diese Version wurde noch nicht am Stück durchgespielt. Nimm bitte einen
   zweiten Spielstand.

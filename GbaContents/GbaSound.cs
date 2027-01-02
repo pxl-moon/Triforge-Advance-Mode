@@ -46,10 +46,15 @@ internal sealed partial class GbaSound
             silent = me._sounding ? 0 : silent + 1;
             if (kind != Kind.Ambient && silent > (kind == Kind.Effect ? 60 : 240)) break;
         }
-        // die Stille am Ende weg
-        int end = all.Count;
+        return kind == Kind.Effect ? Trim(all.ToArray()) : all.ToArray();
+    }
+
+    /// <summary>Die Stille am Ende weg.</summary>
+    public static short[] Trim(short[] all)
+    {
+        int end = all.Length;
         while (end > 2 && all[end - 1] == 0 && all[end - 2] == 0) end -= 2;
-        return all.GetRange(0, kind == Kind.Effect ? end : all.Count).ToArray();
+        return all[..end];
     }
 
     // der Treiber ist in allen Fassungen derselbe, nur ein Stueck verschoben (Kennung der ROM: AZLP, AZLE, AZLJ)

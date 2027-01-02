@@ -49,7 +49,7 @@ anglais) indique les nouveautés de chaque version.
 | **Objets** | Le marteau écrase les buissons et les petites pierres. Les flèches et l'épée dorée cassent les pots. Le boomerang rouge tranche l'herbe, les buissons et les panneaux, et la Baguette de Feu et la lanterne brûlent l'herbe et les buissons. Link trouve l'arc avec dix flèches, et vous pouvez annuler un vol avec la Flûte. |
 | **Salles et zones** | L'énigme des blocs refaite au Palais de Glace, les endroits modifiés dans la Tour de Ganon, le palais du marais et le Rocher de la Tortue, et dehors les tombes par-dessus lesquelles Link peut sauter, le pont cassé près de la Pyramide, et plus encore. |
 | **Ennemis et boss** | L'épée dorée blesse Mothula, et les deux torches s'éteignent pendant le combat contre Ganon. Les Geldmen, les Goriyas, les corbeaux, les squelettes du Palais de l'Est et les arbres cracheurs se comportent comme sur GBA. |
-| **Sauvegarde et départ** | Le choix du fichier de la GBA avec sa musique, son menu de sauvegarde avec une troisième entrée, ses points de départ, et vous reprenez avec les cœurs que vous aviez en sauvegardant. |
+| **Sauvegarde et départ** | Le choix du fichier de la GBA avec sa musique, ses options de vitesse du texte et de luminosité (appuyez sur Droite sur un fichier ; chaque fichier garde les siennes) et ses symboles de progression, son menu de sauvegarde avec une troisième entrée, ses points de départ, et vous reprenez avec les cœurs que vous aviez en sauvegardant. Dans le choix du fichier, les options de Triforge s'ouvrent avec Select. |
 | **Carnet de quêtes** | Les énigmes et le palais sous forme de deux quêtes annexes dans le carnet de quêtes de Triforge, avec votre progression et la prochaine étape. C'est un ajout de ce mod, la version GBA n'a rien de tel. |
 | **Succès** | Les 62 succès de la version GBA sur RetroAchievements, recréés dans la propre liste de succès de Triforge, avec les mêmes titres et les mêmes textes. Si vous le souhaitez, il existe aussi une série bonus de 19 succès difficiles. Ce n'est pas une série officielle, et elle ne rapporte aucun point RetroAchievements. Le mod a aussi 27 succès bien à lui, du saut par-dessus une tombe aux quatre épées. |
 | **Son** | La voix de Link, les effets sonores et la musique de la GBA. |
@@ -213,7 +213,7 @@ non plus du jeu : ils proviennent de la série sur RetroAchievements, et les 27 
 ## Compatibilité
 
 - Nécessite **Triforge 1.13.0 ou plus récent**. Les versions plus anciennes ne peuvent pas charger le mod (il lui faut l'API de modding 14.42).
-- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.11.3 avec 1.13.0, 1.14.0
+- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.11.4 avec 1.13.0, 1.14.0
   et 1.15.2.
 - Le **multijoueur** n'a pas été testé.
 - Pas encore testé sous Linux, macOS et Android. Si vous l'essayez sur ces systèmes, dites-nous dans les [issues](../../issues) comment cela se
@@ -224,7 +224,7 @@ non plus du jeu : ils proviennent de la série sur RetroAchievements, et les 27 
 
 ## Bugs connus
 
-Voici les problèmes connus de la version actuelle, 0.11.3 :
+Voici les problèmes connus de la version actuelle, 0.11.4 :
 
 - **Version de test précoce :** les changements ont été vérifiés lors de tests séparés, mais cette version n'a pas encore été jouée d'une traite.
   Utilisez une deuxième sauvegarde.

@@ -45,7 +45,7 @@ This is an **early test version**. Please back up your save before you use it. T
 | **Items** | The hammer smashes bushes and small rocks. Arrows and the golden sword break pots. The red boomerang cuts grass, bushes and signs, and the Fire Rod and the lamp burn grass and bushes. Link finds the bow with ten arrows, and you can cancel a flight with the flute. |
 | **Rooms and areas** | The rebuilt block puzzle in the Ice Palace, the changed spots in Ganon's Tower, the Swamp Palace and Turtle Rock, and outdoors the gravestones Link can hop over, the broken bridge by the pyramid and more. |
 | **Enemies and bosses** | The golden sword hurts Mothula, and both torches go out in Ganon's fight. Geldmen, Goriyas, crows, the skeletons of the Eastern Palace and the spitting trees behave as on the GBA. |
-| **Saving and starting** | The GBA's file select with its music, its save menu with a third entry, its starting places, and you go on with the hearts you saved with. |
+| **Saving and starting** | The GBA's file select with its music, its options for text speed and brightness (press Right on a file; each file keeps its own) and its progress symbols, its save menu with a third entry, its starting places, and you go on with the hearts you saved with. In the file select, Triforge's own options are on Select. |
 | **Quest book** | The riddles and the palace as two side quests in Triforge's quest book, with your progress and the next step. This is an extra of this mod, the GBA version has nothing like it. |
 | **Achievements** | The 62 achievements of the GBA version on RetroAchievements, rebuilt in Triforge's own achievement list, with the same titles and texts. If you like, there is a bonus set with 19 hard ones. This is not an official set, and there are no RetroAchievements points. The mod also has 27 achievements of its own, from hopping over a gravestone to the four swords. |
 | **Sound** | Link's voice, the GBA sound effects and the GBA music. |
@@ -204,7 +204,7 @@ from the set on RetroAchievements, and the 27 of the mod's own were written for 
 ## Compatibility
 
 - Needs **Triforge 1.13.0 or newer**. Older versions cannot load the mod (it needs modding API 14.42).
-- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.11.3 with 1.13.0, 1.14.0 and 1.15.2.
+- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.11.4 with 1.13.0, 1.14.0 and 1.15.2.
 - **Multiplayer** is untested.
 - Not tested yet on Linux, macOS and Android. If you try it there, please tell us how it goes in the [issues](../../issues).
 - Mostly tested with the European ROM. The US and Japanese ROMs have only been tested in parts, never through the whole quest.
@@ -213,7 +213,7 @@ from the set on RetroAchievements, and the 27 of the mod's own were written for 
 
 ## Known bugs
 
-These are the known problems of the current version, 0.11.3:
+These are the known problems of the current version, 0.11.4:
 
 - **Early test version:** the changes were checked in separate test runs, but this version has not been played through in one go yet. Please use
   a second save file.

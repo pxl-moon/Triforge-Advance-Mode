@@ -2,6 +2,34 @@
 
 What changed in each version of Advance Mode, newest first.
 
+## 0.11.4
+
+The GBA's file select gets its options page and its progress symbols, plus three fixes. This is still an early test version.
+
+**New**
+
+- **Options in the GBA file select:** Pressing Right on a file now opens the page for text speed (slow, normal, fast) and brightness (dark,
+  normal, bright), as on the GBA, with the graphics and sounds from your ROM. Every file keeps its own settings, and you see the brightness
+  right away. Files you don't change keep following the mod menu, where GBA colors "Off" is the same as "dark".
+- **Progress in the file select:** As on the GBA, every file now shows the pyramid and the number of deaths once Ganon is beaten. During the
+  lumberjack's riddles you see the question mark, and once all riddles are solved, the Hurricane Spin symbol takes its place. The number now
+  uses the GBA's own digits.
+
+**Fixed**
+
+- **Broken title screen:** After "Save and Quit" and after the intro story, the GBA title screen was scrambled. It now shows correctly there
+  too.
+- **File frame:** The bottom edge, the right edge and the corner diamonds were missing.
+- **Red flash:** When you opened a file, the SNES file select showed up with garbled letters for a single frame.
+
+**Changed**
+
+- **Triforge's options** are now on Select in the GBA file select.
+
+The GBA file select is on in "GBA Mode" and has its own switch in the mod menu.
+
+So far only checked in separate test runs, with Triforge 1.13.0, 1.14.0 and 1.15.2 and with the European, US and Japanese ROMs.
+
 ## 0.11.3
 
 A small fix for 0.11.2. This is still an early test version.

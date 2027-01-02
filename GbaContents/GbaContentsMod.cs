@@ -190,7 +190,7 @@ public sealed partial class GbaContentsMod : Mod
         Colors = new GbaColors(ctx, () => { if (_ready) Switch(Chosen); });
         (_tunes, _fixes, _klang) = (new PlaceMusic(ctx, () => _hud.On), new SoundFixes(ctx, () => _hud.On), new KlangTest(ctx));
         (_save, _starts, _pace) = (new SaveMenu(ctx, () => _hud.On), new StartPlaces(ctx, () => _hud.On), new TextSpeed(ctx, () => _hud.On));
-        _files = new FileSelect(ctx, () => _hud.On); _files.Start(); _sounds.Select = () => _files.Music;
+        _files = new FileSelect(ctx, () => _hud.On, _pace, Colors, _sounds); _files.Start(); _sounds.Select = () => _files.Music; _sounds.Quiet = () => _files.Quiet;
         _save.Start(); _starts.Start();
         _fixes.Start();                                                              // vor den Toenen: er tauscht den Ton der Schritte, GbaSounds setzt danach den der ROM ein
         _sounds.Start();
@@ -278,6 +278,7 @@ public sealed partial class GbaContentsMod : Mod
             Colors.Frame();
             if (Here == null && Colors.Sparks) Sparks();
             _klang.Frame(); _tunes.Frame(); _fixes.Frame(); _save.Frame(); _starts.Frame(); _pace.Frame(); _files.Frame();
+            if (_ready && Colors.Stale) Switch(Chosen);                                 // der Spielstand hat eine eigene Helligkeit
             _sounds.Frame(Here != null || Ending.Runs);
             Ending.Frame();
             List();
@@ -411,7 +412,7 @@ public sealed partial class GbaContentsMod : Mod
             .Add("SaveMenu", () => _save.On, v => _save.On = v, false, true)
             .Add("StartPlaces", () => _starts.On, v => _starts.On = v, false, true)
             .Add("StartHearts", () => _starts.Hearts, v => _starts.Hearts = v, false, true)
-            .Add("TextSpeed", () => _pace.On, v => _pace.On = v, false, true)
+            .Add("TextSpeed", () => _pace.All, v => _pace.All = v, false, true)
             .Add("PyramidLikeLikes", () => _prowlers.On, v => _prowlers.On = v, true, true)
             .Add("ShieldShop", () => _shops.Shields, v => _shops.Shields = v, true, true)
             .Add("BeeShop", () => _shops.Bees, v => _shops.Bees = v, true, true)
@@ -446,7 +447,7 @@ public sealed partial class GbaContentsMod : Mod
             .Add("GbaEffects", () => _sounds.Effects, v => _sounds.Effects = v, false, true)
             .Add("GbaMusic", () => _sounds.Music, v => _sounds.Music = v, false, true)
             .Add("GbaMusicPalace", () => _sounds.Music && _sounds.OnlyPalace, v => _sounds.OnlyPalace = v, false, false)
-            .Add("GbaColors", () => (int)Colors.Chosen, v => Colors.Chosen = (GbaColors.Level)v, (int)GbaColors.Level.Snes, (int)GbaColors.Level.Gba)
+            .Add("GbaColors", () => (int)Colors.Base, v => Colors.Base = (GbaColors.Level)v, (int)GbaColors.Level.Snes, (int)GbaColors.Level.Gba)
             .Add("GbaIcons", () => _icons.On, v => _icons.On = v, false, true)
             .Add("GbaDungeonColors", () => Colors.Dungeons, v => Colors.Dungeons = v, false, true)
             .Add("GbaHands", () => Colors.Hands, v => Colors.Hands = v, false, true)

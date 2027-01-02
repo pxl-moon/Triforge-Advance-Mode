@@ -58,7 +58,8 @@ internal sealed class Title(ModContext ctx)
         _lit = 0;
         // beim Uebergang zur Vorgeschichte blendet dasselbe Bild noch aus
         bool leaving = m.main_module_index == Attract && m.attract_state == 0 && _stage > 0;
-        int step = leaving ? 8 : m.submodule_index;
+        // Wer aus dem Spiel oder aus der Vorgeschichte zum Titel kommt, sieht ihn ohne den Schriftzug des Herstellers: dann heissen die Schritte 2 und 3 im Spiel 10 und 11 (und 9 ist wieder 3)
+        int step = leaving ? 8 : m.submodule_index switch { 9 or 11 => Built, 10 => Built - 1, var n => n };
         if (Test != null) Log(m, step);
         if (Game.Launch.Has("GBA_AUSWAHL") && Game.Ui.Title.IsWaiting && ++_waited == 90) ctx.Log($"AUSWAHL {Game.Ui.Title.ToFileSelect()}");       // Testschalter: weiter zur Auswahl der Spielstaende
         if (_rom == null || !Game.Ui.Title.IsShown && !leaving || step < Built) { _stage = _blink = 0; return; }

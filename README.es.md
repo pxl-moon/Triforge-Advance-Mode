@@ -46,7 +46,7 @@ muestra las novedades de cada versión.
 | **Objetos** | El martillo aplasta arbustos y rocas pequeñas. Las flechas y la Espada Dorada rompen vasijas. El bumerán rojo corta hierba, arbustos y carteles, y el Cetro de Fuego y la linterna queman hierba y arbustos. Link encuentra el arco con diez flechas, y puedes cancelar un vuelo con la Ocarina. |
 | **Salas y zonas** | El puzle de bloques rehecho en el Palacio del Hielo, los lugares cambiados en la Torre de Ganon, las Ruinas del Pantano y la Roca de la Tortuga, y en el exterior las tumbas sobre las que Link puede saltar, el puente roto junto a la Pirámide y más. |
 | **Enemigos y jefes** | La Espada Dorada daña a Mothula, y en el combate contra Ganon se apagan las dos antorchas. Los Geldman, los Goriyas, los cuervos, los esqueletos del Palacio del Este y los árboles que escupen se comportan como en GBA. |
-| **Guardar y empezar** | La selección de partida de GBA con su música, su menú de guardado con una tercera opción, sus lugares de inicio, y sigues con los corazones que tenías al guardar. |
+| **Guardar y empezar** | La selección de partida de GBA con su música, sus opciones de velocidad del texto y brillo (pulsa Derecha sobre una partida; cada una guarda las suyas) y sus símbolos de progreso, su menú de guardado con una tercera opción, sus lugares de inicio, y sigues con los corazones que tenías al guardar. En la selección de partida, las opciones de Triforge se abren con Select. |
 | **Libro de misiones** | Los acertijos y el palacio como dos misiones secundarias en el libro de misiones de Triforge, con tu progreso y el siguiente paso. Es un extra de este mod, la versión de GBA no tiene nada parecido. |
 | **Logros** | Los 62 logros de la versión de GBA en RetroAchievements, recreados en la propia lista de logros de Triforge, con los mismos títulos y textos. Si quieres, hay además un conjunto extra con 19 difíciles. No es un conjunto oficial y no da puntos de RetroAchievements. El mod tiene además 27 logros propios, desde saltar sobre una tumba hasta conseguir las cuatro espadas. |
 | **Sonido** | La voz de Link, los efectos de sonido y la música de GBA. |
@@ -209,7 +209,7 @@ proceden del conjunto de RetroAchievements, y los 27 propios se escribieron para
 ## Compatibilidad
 
 - Necesita **Triforge 1.13.0 o posterior**. Las versiones anteriores no pueden cargar el mod (necesita la API de mods 14.42).
-- Probado solo en **Windows**: durante el desarrollo, sobre todo con Triforge 1.11.0; la versión actual, 0.11.3, con 1.13.0, 1.14.0 y
+- Probado solo en **Windows**: durante el desarrollo, sobre todo con Triforge 1.11.0; la versión actual, 0.11.4, con 1.13.0, 1.14.0 y
   1.15.2.
 - El **multijugador** no está probado.
 - Aún no está probado en Linux, macOS ni Android. Si lo pruebas ahí, cuéntanos qué tal va en los [issues](../../issues).
@@ -219,7 +219,7 @@ proceden del conjunto de RetroAchievements, y los 27 propios se escribieron para
 
 ## Errores conocidos
 
-Estos son los problemas conocidos de la versión actual, 0.11.3:
+Estos son los problemas conocidos de la versión actual, 0.11.4:
 
 - **Versión de prueba temprana:** los cambios se han comprobado en pruebas sueltas, pero esta versión todavía no se ha jugado entera de una vez.
   Usa una segunda partida guardada.

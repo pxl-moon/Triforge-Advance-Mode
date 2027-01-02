@@ -12,9 +12,18 @@ internal sealed class TextSpeed(ModContext ctx, Func<bool> byHud)
 {
     private static readonly int[] s_open = { 4, 1, 0 }, s_scroll = { 1, 1, 2 };
 
-    public bool On { get => ctx.Settings.Get("TextSpeed", byHud()); set => ctx.Settings.Set("TextSpeed", value); }
+    /// <summary>Die Geschwindigkeit des laufenden Spielstands, in der Auswahl eingestellt; sie geht der allgemeinen vor.</summary>
+    public PerFile Own { private get; set; }
+    private int Mine => Own?.Get() ?? -1;
+
+    public bool On { get => Mine >= 0 || All; set { if (!value && Mine >= 0) Own.Set(-1); ctx.Settings.Set("TextSpeed", value); } }
+    /// <summary>Der Schalter aus dem Menue allein, fuer die Voreinstellungen: was ein Spielstand fuer sich hat, lassen sie stehen.</summary>
+    public bool All { get => ctx.Settings.Get("TextSpeed", byHud()); set => ctx.Settings.Set("TextSpeed", value); }
     /// <summary>0 langsam, 1 normal, 2 schnell.</summary>
-    public int Pace { get => Math.Clamp(ctx.Settings.Get("TextPace", 1), 0, 2); set => ctx.Settings.Set("TextPace", value); }
+    public int Pace { get => Mine is >= 0 and var mine ? mine : Common; set { if (Mine >= 0) Own.Set(value); else ctx.Settings.Set("TextPace", value); } }
+    private int Common => Math.Clamp(ctx.Settings.Get("TextPace", 1), 0, 2);
+    /// <summary>Was ein Spielstand ohne eigenen Wert hat.</summary>
+    public int Usual => All ? Common : 1;
 
     private int _seen = -1;     // die Geschwindigkeit nach unserem letzten Blick; -1: der Text ist noch nicht eingerichtet
 

@@ -392,8 +392,8 @@ msgid "GBA file select"
 msgstr "GBA 存档选择画面"
 
 #. menu help
-msgid "Choose, copy, erase and name files on the GBA's screen. Right on a file opens Triforge's options. Saving, copying and erasing is still done by Triforge itself."
-msgstr "在 GBA 版的画面中选择、复制、删除存档以及为其命名。在存档上按右可打开 Triforge 的选项。保存、复制和删除仍由 Triforge 本身完成。"
+msgid "Choose, copy, erase and name files on the GBA's screen. The pyramid and the number of deaths appear once Ganon is beaten, the question mark during the lumberjack's riddles and then the Hurricane Spin. Right on a file opens the GBA's options: text speed and brightness, set separately for each file. SELECT opens Triforge's options. Saving, copying and erasing is still done by Triforge itself."
+msgstr "在 GBA 版的画面中选择、复制、删除存档以及为其命名。击败加农后会显示金字塔和死亡次数；樵夫的谜题进行期间显示问号，全部解开后改为旋风回旋斩。在存档上按右可打开 GBA 版的选项：文字速度和亮度，每个存档分别设置。按 SELECT 可打开 Triforge 的选项。保存、复制和删除仍由 Triforge 本身完成。"
 
 #. menu label
 msgid "GBA save menu"

@@ -210,6 +210,7 @@ public sealed class GbaPack
     public GbaRom.Speech Text(int number, string language) => Part($"Rede{number}{language}", r => r.Text(number, language),
         (w, x) => { w.Write(x.Text); List(w, x.Answers, (o, s) => o.Write(s)); }, r => new GbaRom.Speech(r.ReadString(), List(r, i => i.ReadString()).ToArray()));
     public string Asked(int number, string language) => Part($"Frage{number}{language}", r => r.Asked(number, language), (w, x) => w.Write(x), r => r.ReadString());
+    public ushort[] SelectLights() => Words("Auswahlhelligkeit", r => r.SelectLights());
     public byte[][] Select(string language) => Part("Auswahl" + language, r => r.Select(language), (w, x) => List(w, x, Bytes), r => List(r, Bytes).ToArray());
     public string Exact(int number, string language) => Part($"Text{number}{language}", r => r.Exact(number, language), (w, x) => w.Write(x), r => r.ReadString());
     public (byte[] Pixels, int Width)[] Letters(int[] codes) => Part<(byte[] Pixels, int Width)[]>("Buchstaben" + string.Join("-", codes), r => r.Letters(codes), (w, x) => List(w, x, (o, l) => { Bytes(o, l.Pixels); o.Write(l.Width); }), r => List(r, i => (Pixels: Bytes(i), Width: i.ReadInt32())).ToArray());

@@ -73,6 +73,35 @@ internal sealed class GbaSounds(ModContext ctx)
         return _select;
     }
 
+    // ---------------------------------------------------------------- die Optionen in der Spielstand-Auswahl
+
+    private static readonly int[] s_desk = { 0x3D, 0x3E, 0x44 };                       // Toene des Startprogramms: Zeiger, uebernommen, der Kasten faehrt
+    private static string DeskName(int number) => $"s{number:X2}";
+    /// <summary>Ein Ton der Spielstand-Auswahl; false: es gibt ihn (noch) nicht, oder es klingt wie auf dem SNES.</summary>
+    public bool Desk(int number) => Effects && _pack != null && _done.ContainsKey(DeskName(number)) && Game.Sound.PlayEffectAt(_pack.Tone(DeskName(number)), 0, Loud);
+
+    /// <summary>Ist die Optionsseite offen? Dann verstummt das Lied der Auswahl wie auf dem GBA in 48 Bildern, bleibt stehen und kommt danach ebenso wieder.</summary>
+    public Func<bool> Quiet { private get; set; }
+    private const int Fade = 48;
+    private static readonly System.Reflection.FieldInfo s_loud = Inner.Field("Audio", "s_modVolume"), s_at = Inner.Field("Audio", "s_modPos");
+    private int _faded, _stands = -1;
+    private float _full;
+    private void Fading(bool select)
+    {
+        if (s_loud?.FieldType != typeof(float) || s_at?.FieldType != typeof(int)) return;
+        bool plays = (int)Game.Sound.LastMusic == Fairy;
+        int to = plays && select && Quiet?.Invoke() == true ? Fade : 0;
+        if (_faded == 0) { if (to == 0) return; _full = (float)s_loud.GetValue(null); }
+        // inzwischen laeuft ein anderes Lied: seine Lautstaerke ist schon die richtige
+        if (!plays) { _faded = 0; return; }
+        _faded = select ? _faded + Math.Sign(to - _faded) : 0;
+        s_loud.SetValue(null, _full * (1f - _faded / (float)Fade));
+        if (_faded < Fade) _stands = -1;
+        else if (_stands < 0) _stands = (int)s_at.GetValue(null);
+        else s_at.SetValue(null, _stands);
+        if (KlangTest.On && _faded % 24 == 0) ctx.Log($"AUSWAHLLIED leiser um {_faded} von {Fade}, Stelle {s_at.GetValue(null)}");
+    }
+
     private bool Get(string key) => ctx.Settings.Get(key, false) || Game.Launch.Has("GBA_KLANG") && Game.Launch.Get("GBA_KLANG").Split(',').Contains(key);      // Testschalter: GbaVoice,GbaEffects,GbaMusic,GbaMusicPalace
     private void Put(string key, bool on) { ctx.Settings.Set(key, on); Prepare(); }
 
@@ -104,6 +133,7 @@ internal sealed class GbaSounds(ModContext ctx)
             for (int n = Hop; n <= Dying; n++) names.Add(Name(n));
         }
         if (Effects) names.AddRange(_first.Concat(_second).Where(n => n != 0xFF).Select(n => Name(n)));
+        if (Effects && Quiet != null) names.AddRange(s_desk.Select(DeskName));
         if (Music) names.AddRange((OnlyPalace ? s_palace : s_palace.Concat(s_music.Keys)).Select(Track));
         if (Music && !OnlyPalace && Select?.Invoke() == true) names.Insert(0, SelectName);
         foreach (string name in names.Distinct()) if (_asked.Add(name)) { if (File.Exists(_pack.Tone(name))) _done[name] = true; else _todo.Enqueue(name); }
@@ -132,6 +162,7 @@ internal sealed class GbaSounds(ModContext ctx)
     private static void Make(GbaPack pack, byte[] rom, string name)
     {
         if (name == SelectName) pack.Write(name, GbaSound.RenderSelect(rom, SelectFrom + Settle + SelectRound), GbaSound.Rate * GbaSound.MusicFineness);
+        else if (name[0] == 's') pack.Write(name, GbaSound.Trim(GbaSound.RenderSelect(rom, 120, 48, Convert.ToInt32(name[1..], 16))), GbaSound.Rate * GbaSound.MusicFineness);
         else if (name[0] == 'm')
         {
             var (_, from, round) = s_music.Values.First(m => m.Piece == Convert.ToInt32(name[1..], 16));
@@ -237,6 +268,7 @@ internal sealed class GbaSounds(ModContext ctx)
         _here = palace;
         SecondHalf();
         bool select = Selecting();
+        Fading(select);
         foreach (var (track, (piece, from, round)) in s_music)
         {
             string name = Track(track);

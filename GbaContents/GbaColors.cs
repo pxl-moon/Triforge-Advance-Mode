@@ -18,11 +18,27 @@ internal sealed class GbaColors(ModContext ctx, Action again)
     private Level _shown;
     private bool _dark, _hands, _ground;
 
+    /// <summary>Die Helligkeit des laufenden Spielstands, in der Auswahl eingestellt; sie geht der allgemeinen vor. Dunkel ist die Kurve, die nichts aendert, hell die dritte (2A75D6).</summary>
+    public PerFile Own { private get; set; }
+    private int Mine => Own?.Get() ?? -1;
+    /// <summary>Die Einstellung aus dem Menue allein, fuer die Voreinstellungen: was ein Spielstand fuer sich hat, lassen sie stehen.</summary>
+    public Level Base
+    {
+        get => (Level)Math.Clamp(ctx.Settings.Get("GbaColors", (int)Level.Snes), 0, 2);
+        set { if (value == Base) return; ctx.Settings.Set("GbaColors", (int)value); if (Mine < 0) again(); }
+    }
+    /// <summary>
+    /// Beginnt ein Spielstand mit einer anderen Helligkeit als der, mit der die Bilder geladen sind? Beim Laden ist der Schirm schwarz, da faellt es nicht auf. Im Titel und in der Auswahl bleibt alles,
+    /// wie es ist: dort waere der Ruck mitten im Aufbau zu sehen.
+    /// </summary>
+    public bool Stale => _curves != null && _loaded != Chosen && Game.Memory.main_module_index is >= 5 and not StoryModule;
+    private Level _loaded;
+
     /// <summary>Welche Kurve gilt; ab Werk ist auf dem GBA die mittlere eingestellt.</summary>
     public Level Chosen
     {
-        get => Game.Launch.Has("GBA_FARBSTUFE") ? (Level)int.Parse(Game.Launch.Get("GBA_FARBSTUFE")) : (Level)ctx.Settings.Get("GbaColors", (int)Level.Snes);       // Testschalter
-        set { if (value == Chosen) return; ctx.Settings.Set("GbaColors", (int)value); again(); }
+        get => Game.Launch.Has("GBA_FARBSTUFE") ? (Level)int.Parse(Game.Launch.Get("GBA_FARBSTUFE")) : Mine is >= 0 and var mine ? (Level)mine : Base;       // Testschalter
+        set { if (value == Chosen) return; if (Mine < 0) { Base = value; return; } Own.Set((int)value); again(); }
     }
 
     /// <summary>Das SNES-Spiel vergisst am Eingang, aus welcher Welt Link kommt, und nimmt drinnen immer die Figurenfarben der Lichtwelt. Das GBA merkt es sich.</summary>
@@ -43,7 +59,8 @@ internal sealed class GbaColors(ModContext ctx, Action again)
     public void Set(GbaPack rom)
     {
         (_curves, _rooms, _areas, _ice) = (rom.Curves(), rom.RoomColors(), rom.AreaColors(), rom.IceColors());
-        GbaPack.Bright = Chosen == Level.Snes ? null : Curve(Chosen);
+        _loaded = Chosen;
+        GbaPack.Bright = _loaded == Level.Snes ? null : Curve(_loaded);
         Paint();
     }
 
@@ -52,7 +69,7 @@ internal sealed class GbaColors(ModContext ctx, Action again)
         if (_curves == null) return;
         ByHand();
         if (_dark != Dark() || _hands != Hands) Paint();
-        Woods(Chosen != Level.Snes);
+        Woods(_loaded != Level.Snes);
         if (Game.Launch.Has("GBA_FARBWAHL") && Game.Memory.frame_counter % 128 == 0 && Game.World.IsPlaying)       // Testschalter: was gerade gilt
             ctx.Log($"FARBEN {Chosen} dunkel {_dark} {(Game.World.IsIndoors ? "drinnen" : "draussen")} Hand {Game.Memory.main_palette_buffer[HandOnScreen]:X4} Reihe 2: {string.Join(" ", Enumerable.Range(161, 15).Select(i => $"{Game.Memory.main_palette_buffer[i]:X4}"))}");
     }
@@ -66,7 +83,7 @@ internal sealed class GbaColors(ModContext ctx, Action again)
     private void ByHand()
     {
         var m = Game.Memory;
-        var level = Chosen;
+        var level = _loaded;
         int now = m.main_module_index;
         bool story = level != Level.Snes && now == StoryModule && Wall(m);
         if (!story) Bare(m);
@@ -195,7 +212,7 @@ internal sealed class GbaColors(ModContext ctx, Action again)
 
     private void Paint()
     {
-        var level = Chosen;
+        var level = _loaded;
         bool dark = Dark(), hands = Hands;
         if (_own == null && level == Level.Snes && !dark && !hands) return;
         Woods(false);

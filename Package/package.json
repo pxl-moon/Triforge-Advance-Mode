@@ -9,5 +9,5 @@
     "sound",
     "achievements"
   ],
-  "changes": "The super bomb now pulses and grows wherever it is, not only below Link outdoors. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords."
+  "changes": "New in the GBA file select: text speed and brightness for each file, and progress symbols. Fixed: the scrambled GBA title screen after \"Save and Quit\" and after the intro story. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords."
 }

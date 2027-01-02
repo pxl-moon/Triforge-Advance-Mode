@@ -13,12 +13,12 @@ internal sealed partial class GbaSound
     };
 
     /// <summary>Die Musik der Spielstand-Auswahl. Sie laeuft auf dem GBA mit einem anderen Treiber als die des Spiels; auch hier rechnet er selbst.</summary>
-    public static short[] RenderSelect(byte[] rom, int frames, int gain = 18)
+    public static short[] RenderSelect(byte[] rom, int frames, int gain = 18, int song = SelectSong)
     {
         var me = new GbaSound(rom) { _fineness = MusicFineness };
         var at = Second(rom);
         me.Call(at.Init);
-        me.Call(at.Start, SelectSong);
+        me.Call(at.Start, (uint)song);
         uint info = me.Read32(0x03007FF0);
         var all = new List<short>();
         for (int f = 0; f < frames; f++)

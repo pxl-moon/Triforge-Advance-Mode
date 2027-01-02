@@ -48,7 +48,7 @@ inglese) elenca le novità di ogni versione.
 | **Oggetti** | Il martello schiaccia cespugli e piccole pietre. Le frecce e la spada dorata rompono i vasi. Il boomerang rosso taglia erba, cespugli e cartelli, mentre la Bacchetta del Fuoco e la lanterna bruciano erba e cespugli. Link trova l'arco con dieci frecce, e puoi annullare un volo con l'Ocarina. |
 | **Stanze e zone** | L'enigma dei blocchi rifatto nel Forte Ghiaccio, i punti cambiati nella Torre di Ganon, nel palazzo della palude e nella Rocca Tartaruga, e all'aperto le tombe oltre cui Link può saltare, il ponte rotto accanto alla Piramide e altro ancora. |
 | **Nemici e boss** | La spada dorata ferisce Mothula, e nello scontro con Ganon si spengono entrambe le torce. Geldman, Goriya, corvi, gli scheletri del Palazzo dell'Est e gli alberi che sputano si comportano come sul GBA. |
-| **Salvare e iniziare** | La scelta del file del GBA con la sua musica, il suo menu di salvataggio con una terza voce, i suoi punti di partenza, e riprendi con i cuori che avevi quando hai salvato. |
+| **Salvare e iniziare** | La scelta del file del GBA con la sua musica, le sue opzioni per velocità del testo e luminosità (premi Destra su un file; ogni file conserva le proprie) e i suoi simboli dei progressi, il suo menu di salvataggio con una terza voce, i suoi punti di partenza, e riprendi con i cuori che avevi quando hai salvato. Nella scelta del file, le opzioni di Triforge si aprono con Select. |
 | **Libro delle missioni** | Gli indovinelli e il palazzo come due missioni secondarie nel libro delle missioni di Triforge, con i tuoi progressi e il prossimo passo. È un extra di questa mod, la versione GBA non ha nulla di simile. |
 | **Obiettivi** | I 62 obiettivi della versione GBA su RetroAchievements, ricreati nell'elenco di obiettivi di Triforge, con gli stessi titoli e testi. Se vuoi, c'è anche un set bonus con 19 obiettivi difficili. Non è un set ufficiale e non dà punti RetroAchievements. La mod ha anche 27 obiettivi tutti suoi, dal salto oltre una tomba alle quattro spade. |
 | **Suono** | La voce di Link, gli effetti sonori e la musica del GBA. |
@@ -209,7 +209,7 @@ gioco: vengono dal set su RetroAchievements, e i 27 propri della mod sono stati 
 ## Compatibilità
 
 - Richiede **Triforge 1.13.0 o successivo**. Le versioni precedenti non possono caricare la mod (serve l'API di modding 14.42).
-- Provata solo su **Windows**: durante lo sviluppo soprattutto con Triforge 1.11.0, la versione attuale 0.11.3 con 1.13.0, 1.14.0 e 1.15.2.
+- Provata solo su **Windows**: durante lo sviluppo soprattutto con Triforge 1.11.0, la versione attuale 0.11.4 con 1.13.0, 1.14.0 e 1.15.2.
 - Il **multigiocatore** non è stato provato.
 - Non ancora provata su Linux, macOS e Android. Se la provi lì, raccontaci come va nelle [issue](../../issues).
 - Provata soprattutto con la ROM europea. Le ROM americana e giapponese sono state provate solo in parte, mai per tutta l'avventura.
@@ -218,7 +218,7 @@ gioco: vengono dal set su RetroAchievements, e i 27 propri della mod sono stati 
 
 ## Bug noti
 
-Questi sono i problemi noti della versione attuale, 0.11.3:
+Questi sono i problemi noti della versione attuale, 0.11.4:
 
 - **Versione di prova iniziale:** le modifiche sono state controllate in prove separate, ma questa versione non è ancora stata giocata
   dall'inizio alla fine. Usa un secondo salvataggio.
