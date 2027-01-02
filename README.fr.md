@@ -213,7 +213,7 @@ non plus du jeu : ils proviennent de la série sur RetroAchievements, et les 27 
 ## Compatibilité
 
 - Nécessite **Triforge 1.13.0 ou plus récent**. Les versions plus anciennes ne peuvent pas charger le mod (il lui faut l'API de modding 14.42).
-- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.11.4 avec 1.13.0, 1.14.0
+- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.11.5 avec 1.13.0
   et 1.15.2.
 - Le **multijoueur** n'a pas été testé.
 - Pas encore testé sous Linux, macOS et Android. Si vous l'essayez sur ces systèmes, dites-nous dans les [issues](../../issues) comment cela se
@@ -224,7 +224,7 @@ non plus du jeu : ils proviennent de la série sur RetroAchievements, et les 27 
 
 ## Bugs connus
 
-Voici les problèmes connus de la version actuelle, 0.11.4 :
+Voici les problèmes connus de la version actuelle, 0.11.5 :
 
 - **Version de test précoce :** les changements ont été vérifiés lors de tests séparés, mais cette version n'a pas encore été jouée d'une traite.
   Utilisez une deuxième sauvegarde.
@@ -242,7 +242,8 @@ Voici les problèmes connus de la version actuelle, 0.11.4 :
   qu'ils sont dans votre jeu.
 - Avec la ROM japonaise, le mod ne peut pas encore lire les textes. Les nouveaux personnages disent alors de courtes phrases écrites pour le mod,
   et tous les autres textes restent tels qu'ils sont dans votre jeu.
-- L'écran titre bouge toujours comme sur Super Nintendo. Seuls son lettrage, son épée et son arrière-plan changent.
+- L'écran titre bouge toujours comme sur Super Nintendo. Seuls son lettrage, son épée et son arrière-plan changent. Le jeu Super Nintendo
+  japonais garde son propre écran titre. Avec ce jeu, seul le début a été vérifié pour l'instant.
 - Quand vous passez d'une salle du palais à la suivante, l'écran devient brièvement noir au lieu de défiler.
 - La liste de la fin ne compte que ce que vous faites après l'installation du mod.
 - Les sons continus comme la pluie et les cascades restent ceux de la Super Nintendo.

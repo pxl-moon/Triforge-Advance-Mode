@@ -210,7 +210,7 @@ vom Satz auf RetroAchievements, und die 27 eigenen sind für die Mod geschrieben
 ## Verträglichkeit
 
 - Braucht **Triforge 1.13.0 oder neuer**. Ältere Fassungen können die Mod nicht laden (sie braucht die Mod-Schnittstelle 14.42).
-- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.11.4 mit 1.13.0, 1.14.0 und
+- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.11.5 mit 1.13.0 und
   1.15.2.
 - Der **Multiplayer** ist ungetestet.
 - Unter Linux, macOS und Android noch nicht getestet. Wenn du sie dort ausprobierst, schreib bitte bei den [Issues](../../issues), wie es
@@ -221,7 +221,7 @@ vom Satz auf RetroAchievements, und die 27 eigenen sind für die Mod geschrieben
 
 ## Bekannte Fehler
 
-Das sind die bekannten Probleme der aktuellen Version 0.11.4:
+Das sind die bekannten Probleme der aktuellen Version 0.11.5:
 
 - **Früher Test:** Geprüft sind die Änderungen in einzelnen Testläufen, aber diese Version wurde noch nicht am Stück durchgespielt. Nimm bitte einen
   zweiten Spielstand.
@@ -238,7 +238,8 @@ Das sind die bekannten Probleme der aktuellen Version 0.11.4:
   Spiel.
 - Bei der Japan-ROM kann die Mod die Texte noch nicht lesen. Die neuen Figuren sagen dann kurze Sätze, die für die Mod geschrieben sind, und
   alle anderen Texte bleiben wie in deinem Spiel.
-- Das Titelbild bewegt sich weiter wie auf dem Super Nintendo. Nur Schrift, Schwert und Hintergrund ändern sich.
+- Das Titelbild bewegt sich weiter wie auf dem Super Nintendo. Nur Schrift, Schwert und Hintergrund ändern sich. Das japanische
+  Super-Nintendo-Spiel behält sein eigenes Titelbild. Mit diesem Spiel ist bisher nur der Anfang geprüft.
 - Wenn du im Palast von einem Raum in den nächsten gehst, wird das Bild kurz schwarz, statt weiterzuschieben.
 - Die Liste im Abspann zählt nur, was du nach dem Einrichten der Mod machst.
 - Dauergeräusche wie Regen und Wasserfälle bleiben wie auf dem Super Nintendo.

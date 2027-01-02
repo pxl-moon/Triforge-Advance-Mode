@@ -46,14 +46,14 @@ internal sealed class Digits
         foreach (var part in Enumerable.Range(0, 10).Select(d => (Sheet, Tile: First + d, Picture: d)).Append((Sheet, 0x77, 10)).Append((Sheet - 1, 0x51, 11)).Append((Sheet, 0x7A, 12)).GroupBy(p => p.Item1))
         {
             var sheet = Game.Graphics.SpriteSheets[(SpriteSheetId)part.Key];
-            byte[] pixels = (byte[])sheet.Indexes.Clone(), own = sheet.OriginalIndexes;
+            byte[] pixels = Unseen.Peek(() => (byte[])sheet.Indexes.Clone()), own = Unseen.Peek(() => sheet.OriginalIndexes);
             foreach (var (_, tile, picture) in part)
                 for (int i = 0; i < 64; i++)
                 {
                     int at = (tile / 16 * 8 + i / 8) * 128 + tile % 16 * 8 + i % 8;
                     pixels[at] = want ? _digits[picture][i] : own[at];
                 }
-            sheet.Replace(pixels);
+            Unseen.Peek(() => sheet.Replace(pixels));
         }
         Upload();
         _ctx.Log("Zahlen: " + (want ? "GBA" : "wie im Spiel") + (s_upload == null ? " (nach dem naechsten Start)" : ""));
@@ -79,7 +79,7 @@ internal sealed class Digits
         if (_picture == null || look != _look)
         {
             _look = look;
-            byte[] sheet = Game.Graphics.SpriteSheets[(SpriteSheetId)Sheet].Indexes;
+            byte[] sheet = Unseen.Peek(() => Game.Graphics.SpriteSheets[(SpriteSheetId)Sheet].Indexes);
             for (int i = 0; i < _corner.Length; i++)
             {
                 int x = i % Wide, y = i / Wide, c = sheet[(0x7A / 16 * 8 + y) * 128 + 0x7A % 16 * 8 + x];
@@ -95,7 +95,7 @@ internal sealed class Digits
 
     private void Upload()
     {
-        try { s_kept?.SetValue(null, null); s_upload?.Invoke(null, null); }
+        try { s_kept?.SetValue(null, null); Unseen.Peek(() => { s_upload?.Invoke(null, null); }); }
         catch (TargetInvocationException e) { _ctx.LogWarning("Zahlen erst nach dem naechsten Start: " + e.InnerException?.Message); }
     }
 }

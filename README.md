@@ -204,7 +204,7 @@ from the set on RetroAchievements, and the 27 of the mod's own were written for 
 ## Compatibility
 
 - Needs **Triforge 1.13.0 or newer**. Older versions cannot load the mod (it needs modding API 14.42).
-- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.11.4 with 1.13.0, 1.14.0 and 1.15.2.
+- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.11.5 with 1.13.0 and 1.15.2.
 - **Multiplayer** is untested.
 - Not tested yet on Linux, macOS and Android. If you try it there, please tell us how it goes in the [issues](../../issues).
 - Mostly tested with the European ROM. The US and Japanese ROMs have only been tested in parts, never through the whole quest.
@@ -213,7 +213,7 @@ from the set on RetroAchievements, and the 27 of the mod's own were written for 
 
 ## Known bugs
 
-These are the known problems of the current version, 0.11.4:
+These are the known problems of the current version, 0.11.5:
 
 - **Early test version:** the changes were checked in separate test runs, but this version has not been played through in one go yet. Please use
   a second save file.
@@ -230,7 +230,8 @@ These are the known problems of the current version, 0.11.4:
   game.
 - With the Japanese ROM, the mod cannot read the texts yet. The new characters then say short sentences written for the mod, and all other
   texts stay as they are in your game.
-- The title screen still moves as on the Super Nintendo. Only its lettering, sword and background change.
+- The title screen still moves as on the Super Nintendo. Only its lettering, sword and background change. The Japanese Super Nintendo game
+  keeps its own title screen. With that game, only the start has been checked so far.
 - When you move from one palace room to the next, the screen briefly goes black instead of scrolling.
 - The list in the ending only counts what you do after installing the mod.
 - Continuous sounds such as rain and waterfalls stay as they are on the Super Nintendo.

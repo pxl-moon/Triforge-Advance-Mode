@@ -2,6 +2,18 @@
 
 What changed in each version of Advance Mode, newest first.
 
+## 0.11.5
+
+Two fixes for the Japanese SNES game. This is still an early test version.
+
+**Fixed**
+
+- **The Japanese game starts again:** With the Japanese SNES game, the intro got stuck while the mod was on.
+- **Japanese title screen:** The Japanese game now keeps its own title screen. The title screen options are off and grayed out there.
+
+So far only checked in separate test runs, with Triforge 1.13.0 and 1.15.2. With the Japanese game, only the start has been checked: the
+intro, the title screen, the file select, the starting places and the menu page.
+
 ## 0.11.4
 
 The GBA's file select gets its options page and its progress symbols, plus three fixes. This is still an early test version.

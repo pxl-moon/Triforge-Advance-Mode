@@ -27,12 +27,12 @@ internal sealed class WitchChin(ModContext ctx, Func<bool> byHud)
         _wait = 60;
         if (!On && !_mine) return;
         var sheet = Game.Graphics.SpriteSheets[(SpriteSheetId)Sheet];
-        var raw = sheet.Raw.ToArray();
+        var raw = Unseen.Peek(() => sheet.Raw.ToArray());
         if (raw.Length != 1536 || (raw[First] & Dots) != Dots || (raw[Third] & Dots) != 0) return;       // nicht die Zeichnung des Spiels
         bool brown = (raw[First + 1] & Dots) == Dots;
         if (On == brown || !brown && (raw[First + 1] & Dots) != 0) return;
         raw[First + 1] ^= Dots;
-        sheet.ReplaceRaw(raw);
+        Unseen.Peek(() => sheet.ReplaceRaw(raw));
         _mine = On;
         ctx.Log("Hexenkinn: " + (On ? "braun" : "weiss"));
     }

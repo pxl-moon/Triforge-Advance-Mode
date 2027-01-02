@@ -209,7 +209,7 @@ proceden del conjunto de RetroAchievements, y los 27 propios se escribieron para
 ## Compatibilidad
 
 - Necesita **Triforge 1.13.0 o posterior**. Las versiones anteriores no pueden cargar el mod (necesita la API de mods 14.42).
-- Probado solo en **Windows**: durante el desarrollo, sobre todo con Triforge 1.11.0; la versión actual, 0.11.4, con 1.13.0, 1.14.0 y
+- Probado solo en **Windows**: durante el desarrollo, sobre todo con Triforge 1.11.0; la versión actual, 0.11.5, con 1.13.0 y
   1.15.2.
 - El **multijugador** no está probado.
 - Aún no está probado en Linux, macOS ni Android. Si lo pruebas ahí, cuéntanos qué tal va en los [issues](../../issues).
@@ -219,7 +219,7 @@ proceden del conjunto de RetroAchievements, y los 27 propios se escribieron para
 
 ## Errores conocidos
 
-Estos son los problemas conocidos de la versión actual, 0.11.4:
+Estos son los problemas conocidos de la versión actual, 0.11.5:
 
 - **Versión de prueba temprana:** los cambios se han comprobado en pruebas sueltas, pero esta versión todavía no se ha jugado entera de una vez.
   Usa una segunda partida guardada.
@@ -236,7 +236,8 @@ Estos son los problemas conocidos de la versión actual, 0.11.4:
 - Si tu ROM de GBA no incluye el idioma de tu juego, los nuevos personajes hablan en inglés y todos los demás textos quedan como están en tu juego.
 - Con la ROM japonesa, el mod todavía no puede leer los textos. Los nuevos personajes dicen entonces frases cortas escritas para el mod, y todos
   los demás textos quedan como están en tu juego.
-- La pantalla de título se sigue moviendo como en Super Nintendo. Solo cambian las letras, la espada y el fondo.
+- La pantalla de título se sigue moviendo como en Super Nintendo. Solo cambian las letras, la espada y el fondo. El juego japonés de Super
+  Nintendo conserva su propia pantalla de título. Con ese juego, por ahora solo se ha comprobado el comienzo.
 - Cuando pasas de una sala del palacio a la siguiente, la pantalla se pone negra un momento en lugar de desplazarse.
 - La lista del final solo cuenta lo que haces después de instalar el mod.
 - Los sonidos continuos, como la lluvia y las cascadas, quedan como en Super Nintendo.

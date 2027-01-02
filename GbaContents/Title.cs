@@ -37,6 +37,12 @@ internal sealed class Title(ModContext ctx)
     public bool Start { get => Forced("start") ?? ctx.Settings.Get("TitleStart", false); set => ctx.Settings.Set("TitleStart", value); }
     public bool Rest { get => Forced("rest") ?? ctx.Settings.Get("TitleRest", false); set => ctx.Settings.Set("TitleRest", value); }
 
+    /// <summary>
+    /// Das japanische Spiel hat einen anderen Ablauf (Ending.Module00_Intro_TitleCard: der Schriftzug, dann das blaue Schild, kein Schwert und kein Hintergrund). Bis die Mod das japanische Titelbild des GBA
+    /// kann, bleibt dort alles, wie es ist; die Einstellungen selbst bleiben stehen.
+    /// </summary>
+    public static bool Kept => Test is null or "log" && Game.Edition.Language == "ja";
+
     /// <summary>Unten links klein der Name und die Fassung der Mod.</summary>
     public bool Label { get => Forced("name") ?? ctx.Settings.Get("TitleLabel", true); set => ctx.Settings.Set("TitleLabel", value); }
 
@@ -69,7 +75,7 @@ internal sealed class Title(ModContext ctx)
         if (step > Seen) Hilt(m);
         if (_gold || _rest) Years(m);
         if (Label) Sign(m);
-        if (Start && !leaving && Game.Ui.Title.IsWaiting) Prompt(m); else _blink = 0;
+        if (Start && !Kept && !leaving && Game.Ui.Title.IsWaiting) Prompt(m); else _blink = 0;
     }
 
     // ---------------------------------------------------------------- was in den Bildspeicher kommt
@@ -78,7 +84,7 @@ internal sealed class Title(ModContext ctx)
     {
         _stage = 1;
         _waiting.Clear();
-        (_gold, _sword, _rest, _blade) = (Gold, Blade, Rest, false);
+        (_gold, _sword, _rest, _blade) = (Gold && !Kept, Blade && !Kept, Rest && !Kept, false);
         if (!_gold && !_sword && !_rest) return;
         _colors = _rom.TitleColors();
         byte[] tiles = _rom.TitleGraphics();

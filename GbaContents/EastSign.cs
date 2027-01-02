@@ -55,14 +55,14 @@ internal sealed class EastSign(ModContext ctx)
         for (int i = 0; i < s_sheets.Length; i++)
         {
             var sheet = Game.Graphics.BackgroundSheets[(BackgroundSheetId)s_sheets[i]];
-            if (sheet.Raw.Length != 0x600) return;
-            var raw = sheet.Raw.ToArray();
+            var raw = Unseen.Peek(() => sheet.Raw.ToArray());
+            if (raw.Length != 0x600) return;
             var now = raw[At..(At + Length)];
             if (!_own.TryGetValue(i, out var own)) _own[i] = own = now;
             var to = Chosen != Kind.Own && _signs.TryGetValue(Chosen, out var signs) ? signs[i] : own;
             if (now.SequenceEqual(to) || !now.SequenceEqual(own) && !_signs.Values.Any(s => now.SequenceEqual(s[i]))) continue;       // ein anderes Bild, etwa von einer anderen Mod, bleibt
             to.CopyTo(raw, At);
-            sheet.ReplaceRaw(raw);
+            Unseen.Peek(() => sheet.ReplaceRaw(raw));
             ctx.Log($"Zeichen im Ostpalast, Blatt {s_sheets[i]:X}: {(to == own ? Kind.Own : Chosen)}");
         }
     }

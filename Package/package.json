@@ -9,5 +9,5 @@
     "sound",
     "achievements"
   ],
-  "changes": "New in the GBA file select: text speed and brightness for each file, and progress symbols. Fixed: the scrambled GBA title screen after \"Save and Quit\" and after the intro story. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords."
+  "changes": "Two fixes for the Japanese SNES game: the intro no longer gets stuck, and the game keeps its own title screen. Still an early test version. You need your own GBA ROM of A Link to the Past & Four Swords."
 }

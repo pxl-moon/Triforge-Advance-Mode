@@ -209,7 +209,7 @@ gioco: vengono dal set su RetroAchievements, e i 27 propri della mod sono stati 
 ## Compatibilità
 
 - Richiede **Triforge 1.13.0 o successivo**. Le versioni precedenti non possono caricare la mod (serve l'API di modding 14.42).
-- Provata solo su **Windows**: durante lo sviluppo soprattutto con Triforge 1.11.0, la versione attuale 0.11.4 con 1.13.0, 1.14.0 e 1.15.2.
+- Provata solo su **Windows**: durante lo sviluppo soprattutto con Triforge 1.11.0, la versione attuale 0.11.5 con 1.13.0 e 1.15.2.
 - Il **multigiocatore** non è stato provato.
 - Non ancora provata su Linux, macOS e Android. Se la provi lì, raccontaci come va nelle [issue](../../issues).
 - Provata soprattutto con la ROM europea. Le ROM americana e giapponese sono state provate solo in parte, mai per tutta l'avventura.
@@ -218,7 +218,7 @@ gioco: vengono dal set su RetroAchievements, e i 27 propri della mod sono stati 
 
 ## Bug noti
 
-Questi sono i problemi noti della versione attuale, 0.11.4:
+Questi sono i problemi noti della versione attuale, 0.11.5:
 
 - **Versione di prova iniziale:** le modifiche sono state controllate in prove separate, ma questa versione non è ancora stata giocata
   dall'inizio alla fine. Usa un secondo salvataggio.
@@ -236,7 +236,8 @@ Questi sono i problemi noti della versione attuale, 0.11.4:
   gioco.
 - Con la ROM giapponese la mod non può ancora leggere i testi. I nuovi personaggi dicono allora brevi frasi scritte per la mod, e tutti gli altri
   testi rimangono come sono nel tuo gioco.
-- La schermata del titolo si muove ancora come sul Super Nintendo. Cambiano solo la scritta, la spada e lo sfondo.
+- La schermata del titolo si muove ancora come sul Super Nintendo. Cambiano solo la scritta, la spada e lo sfondo. Il gioco giapponese per
+  Super Nintendo mantiene la propria schermata del titolo. Con quel gioco, per ora è stato controllato solo l'inizio.
 - Quando passi da una stanza del palazzo alla successiva, lo schermo diventa nero per un momento invece di scorrere.
 - L'elenco nel finale conta solo ciò che fai dopo aver installato la mod.
 - I suoni continui, come la pioggia e le cascate, rimangono quelli del Super Nintendo.

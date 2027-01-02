@@ -37,9 +37,12 @@ internal sealed class BossLooks
         foreach (var (number, raw) in _figures)
         {
             var sheet = Game.Graphics.SpriteSheets[(SpriteSheetId)number];
-            if (on) { _before[number] = sheet.IsChanged ? sheet.Raw.ToArray() : null; if (raw.Length == sheet.Raw.Length) sheet.ReplaceRaw(raw); }
-            else if (_before[number] is { } old) sheet.ReplaceRaw(old);
-            else sheet.Reset();
+            Unseen.Peek(() =>
+            {
+                if (on) { _before[number] = sheet.IsChanged ? sheet.Raw.ToArray() : null; if (raw.Length == sheet.Raw.Length) sheet.ReplaceRaw(raw); }
+                else if (_before[number] is { } old) sheet.ReplaceRaw(old);
+                else sheet.Reset();
+            });
         }
         if (!on) _before.Clear();
     }
