@@ -31,7 +31,7 @@ internal sealed class Swords
     public int Taken { get => _ctx.FileData.Get(TakenKey, 0); private set => _ctx.FileData.Set(TakenKey, value); }
     public bool HasAll => (Taken & 15) == 15;
     public int Count => System.Numerics.BitOperations.PopCount((uint)Taken & 15);
-    public void Take(int i) => Taken |= 1 << i;
+    public void Take(int i) { Taken |= 1 << i; Deeds.Tell("sword"); }
     private bool Broken { get => _ctx.FileData.Get(BrokenKey, 0) != 0; set => _ctx.FileData.Set(BrokenKey, value ? 1 : 0); }
 
     public void Frame(GbaContentsMod.Place p)

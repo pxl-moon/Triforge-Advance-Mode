@@ -544,6 +544,7 @@ internal sealed class FourLinks : ModSpriteType
             memory.set_when_damaging_enemies = 0x90;
             s.PlaySound(SoundEffect.Tink);
             Log("Klingen treffen sich");
+            Deeds.Tell("clash", m.Who);
             return;
         }
         // C47BC: trifft Link ihn mitten im Hieb, wird nur er zurueckgestossen und Link nicht. Deshalb dreht sich die Wirbelattacke dabei weiter

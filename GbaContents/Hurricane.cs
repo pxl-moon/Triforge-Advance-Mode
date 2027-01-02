@@ -81,6 +81,10 @@ internal sealed class Hurricane
         if (Test && (_whirls || _spun)) _ctx.Log($"WIRBEL {(_whirls ? "Runde" : "Drehung")} Stoss {m.link_incapacitated_timer} Schritt {m.step_counter_for_spin_attack} Warten {m.link_delay_timer_spin_attack} bei {Game.Link.X & 511},{Game.Link.Y & 511} Weg {_way} Magie {m.link_magic_power} Tempo {m.link_speed_setting} x {Game.Perks.SpinSpeed.Now:0.00} = {(sbyte)m.link_actual_vel_x},{(sbyte)m.link_actual_vel_y}");
     }
 
+    /// <summary>Darf er beim Wirbeln ueber eine Absprungkante springen? Auf dem GBA geht das (9D608: jeder neue Zustand beendet den Wirbel, der Zaehler 9B18C laeuft wie beim Gehen), wohl aus Versehen; in Triforge von selbst auch.</summary>
+    public bool Ledges { get => _ctx.Settings.Get("SpinLedges", false); set => _ctx.Settings.Set("SpinLedges", value); }
+    private const int LedgeWait = 19;            // so lange muss Link gegen die Kante druecken
+
     private void Stop() => _whirls = _again = _ready = _spun = false;
 
     // ROM 9DE74: beim SNES-Spiel endet das Zaehlen bei 64. Hier geht es bis 96 weiter, dann kommt der Ton noch einmal, und das Schwert funkelt alle 8 Bilder
@@ -94,11 +98,14 @@ internal sealed class Hurricane
         else if (_charge > Full && (_charge & 7) == 0) Shine();
     }
 
+    private int _rounds;                                                                       // wie oft er in dieser einen Wirbelattacke schon nachgesetzt hat
+
     private void Spin()
     {
         var m = Game.Memory;
-        if (!_spun) { _spun = true; _ready = _charge >= Full; _charge = 0; if (Test) _ctx.Log($"WIRBEL beginnt, bereit: {_ready}"); }
+        if (!_spun) { _spun = true; _rounds = 0; _ready = _charge >= Full; _charge = 0; if (Test) _ctx.Log($"WIRBEL beginnt, bereit: {_ready}"); }
         if (!_ready) return;
+        if (!Ledges) m.link_timer_jump_ledge = LedgeWait;          // der Zaehler faengt immer wieder von vorn an, Link bleibt oben
         int step = m.step_counter_for_spin_attack;
         // ROM 169848: in jeder Runde ein Schritt je zwei Bilder, der letzte sechs. Die deutsche SNES-Fassung hat eigene, kuerzere Zeiten; damit liefen Schwert und Funken auseinander
         if (_whirls && step != _step && step >= First) m.link_delay_timer_spin_attack = (byte)(step == Last ? Long : Short);
@@ -113,6 +120,7 @@ internal sealed class Hurricane
         _again = false;
         if (!_whirls) _way = (m.joypad1H_last & 15) is > 0 and var pad ? pad : s_ways[m.link_direction_facing >> 1 & 3];
         _whirls = true;
+        Deeds.Tell("round", ++_rounds);
         m.step_counter_for_spin_attack = (byte)(_step = First - 1);
         Game.Sound.PlayEffect(SoundEffect.Spin);
         Sparks();

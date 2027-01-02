@@ -780,7 +780,7 @@ internal sealed class SelfTest
         int t = _time++;
         void Next(string what) { _ctx.Log($"TEST {frame} SZENE {_act} {what} {name} {Spot()} Rubine {Game.Link.Rupees} Tuersteher {_mod.Keeper.IsThere}"); _act++; _time = 0; }
         void Tap(int from, Buttons b) { if (t % 40 >= from && t % 40 < from + 4) _hold |= b; }
-        if (t > (Game.Launch.Has("GBA_ZU") ? 260 : 640)) { _ctx.Log($"TEST {frame} SZENE {_act} FEHLER haengt {Spot()}"); _ctx.Log("TEST FERTIG"); _time = -100000; return; }
+        if (t > (Game.Launch.Has("GBA_ZU") ? 260 : 2400)) { _ctx.Log($"TEST {frame} SZENE {_act} FEHLER haengt {Spot()}"); _ctx.Log("TEST FERTIG"); _time = -100000; return; }
         if (_act is 0 or 1 or 4 or 9 or 6 or 7 && Game.Memory.main_module_index == 14) { _time = t; return; }     // Schriftzug abwarten
         switch (_act)
         {

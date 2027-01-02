@@ -179,9 +179,11 @@ internal sealed class Doorkeeper
         if (answer != 0 || Game.Link.Rupees < Price) { Game.Texts.Show(_refuse); return; }
         if (Game.Launch.Has("GBA_HOLZ")) _ctx.Log($"TUERSTEHER nimmt {Price} von {Game.Link.Rupees}, laesst durch: {Worthy()}, Ganon {Game.Memory.death_var2:X4}");
         Game.Link.Rupees -= Price;                                          // die ROM nimmt das Geld, bevor sie nachsieht, wen sie vor sich hat
+        Deeds.Tell("paid");
         if (!Worthy()) { Game.Texts.Show(_reject); return; }
         Paid = true;
         Admits();
+        if (Fair) Deeds.Tell("hero");
         Game.Texts.Show(_thanks);
         _leaving = 1;
     }

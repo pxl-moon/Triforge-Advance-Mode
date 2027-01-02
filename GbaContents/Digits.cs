@@ -72,7 +72,7 @@ internal sealed class Digits
     {
         var m = Game.Memory;
         int tile = m.Word(Corner) & 0x3FF;
-        if (tile is not (Half or Quarter) || !Game.Graphics.IsHudShown) return;
+        if (tile is not (Half or Quarter) || !Game.Graphics.IsHudShown || BsHud.On || BsHud.MeterLies) return;      // die Magieleiste der Sendung hat ihre eigene Ecke
         string laid = new PictureSettings.HudPlaces().HudLayout ?? "";
         if (!laid.Contains("Magic:") && !laid.Contains("ItemBox:")) return;
         int look = HashCode.Combine(tile, _shown, m.main_palette_buffer[Colors + 1], m.main_palette_buffer[Colors + 2], m.main_palette_buffer[Colors + 3]);

@@ -44,8 +44,8 @@ public sealed partial class GbaRom
         {
             string sha1 = Convert.ToHexString(SHA1.HashData(file));
             if (s_known.FirstOrDefault(k => k.Sha1 == sha1) is { } at) return new GbaRom(file, at);
-            problem = () => Say.Two($"Diese ROM ist verändert oder unbekannt.\nIhre Prüfsumme (SHA-1): {sha1}\nEs gehen nur diese drei Fassungen, unverändert:\n",
-                $"This ROM has been changed or is unknown.\nIts checksum (SHA-1): {sha1}\nOnly these three versions work, unchanged:\n") + string.Join("\n", s_known.Select(k => $"{Say.Region(k.Name)}: {k.Sha1}"));
+            problem = () => Say.Two("Diese ROM ist verändert oder unbekannt.\nIhre Prüfsumme (SHA-1): {0}\nEs gehen nur diese drei Fassungen, unverändert:\n",
+                "This ROM has been changed or is unknown.\nIts checksum (SHA-1): {0}\nOnly these three versions work, unchanged:\n", sha1) + string.Join("\n", s_known.Select(k => $"{Say.Region(k.Name)}: {k.Sha1}"));
         }
         return null;
     }
@@ -80,16 +80,26 @@ public sealed partial class GbaRom
 
     /// <summary>
     /// Die Buchstaben der Etage (<see cref="FloorSign.Letters"/>), je 8 x 16, Farbnummern: 6 weiss, 7 schwarzer Rand. Sie liegen in den Blaettern des Menues,
-    /// oben und unten getrennt: 561 und 563 deutsch, 554 englisch, in jeder Fassung an derselben Stelle der Tabelle.
+    /// oben und unten getrennt: 561 deutsch, 558 franzoesisch, 564 spanisch, 567 italienisch, 555 englisch, die Ziffern in 554; in jeder Fassung an derselben Stelle der Tabelle.
+    /// Die Ziffern stehen in der Tabelle 16F88C (oben) und 16F8A2 (unten): 3 und 8 sind oben und unten dieselbe Kachel, unten gespiegelt (hier: negativ).
     /// </summary>
     public byte[] FloorLetters()
     {
-        var pieces = new (int Sheet, int Upper, int Lower)[] { (561, 0x0D, 0x1D), (561, 0x0E, 0x1E), (561, 0x0F, 0x1F), (554, 0x1E, 0x20), (554, 0x0F, 0x1F), (554, 0x08, 0x18), (554, 0x09, 0x19) };
-        var to = new byte[pieces.Length * 128];
-        for (int n = 0; n < pieces.Length; n++)
+        var pieces = new List<(int Sheet, int Upper, int Lower)> { (561, 0x0D, 0x1D), (561, 0x0E, 0x1E), (561, 0x0F, 0x1F), (554, 0x1E, 0x20), (554, 0x0F, 0x1F),
+            (554, 0x08, 0x18), (554, 0x09, 0x19), (554, 0x09, -0x09), (554, 0x0A, 0x1A), (554, 0x0B, 0x1B), (554, 0x0C, 0x1C), (554, 0x0D, 0x18), (554, 0x1D, -0x1D), (555, 0x0F, 0x1F) };
+        for (int i = 0x0A; i < 0x10; i++) pieces.Add((558, i, i + 16));
+        for (int i = 0x0C; i < 0x10; i++) pieces.Add((564, i, i + 16));
+        for (int i = 0x0C; i < 0x10; i++) pieces.Add((567, i, i + 16));
+        var to = new byte[pieces.Count * 128];
+        for (int n = 0; n < pieces.Count; n++)
         {
             var data = Unpack(Pointer(_at.Sheets + 4 * pieces[n].Sheet));
-            for (int i = 0; i < 128; i++) to[n * 128 + i] = (byte)(data[(i < 64 ? pieces[n].Upper : pieces[n].Lower) * 32 + (i & 63) / 2] >> (i & 1) * 4 & 15);
+            for (int i = 0; i < 128; i++)
+            {
+                int tile = i < 64 ? pieces[n].Upper : pieces[n].Lower, k = i & 63;
+                if (tile < 0) (tile, k) = (-tile, k ^ 56);
+                to[n * 128 + i] = (byte)(data[tile * 32 + k / 2] >> (k & 1) * 4 & 15);
+            }
         }
         return to;
     }
@@ -103,11 +113,11 @@ public sealed partial class GbaRom
         public bool IsTrap => Column >= 0xE0;
     }
 
-    /// <summary>Was die 16 Waffenarten einer Figur antun (je eine Zeile 0 bis 7 der Schadenstabelle). Es liegt genau vor dieser Tabelle, 16 Byte je Figur; ohne Fund: null.</summary>
-    public byte[] Wounds(int type)
+    /// <summary>Was die 16 Waffenarten jeder Figur antun (je eine Zeile 0 bis 7 der Schadenstabelle). Es liegt genau vor dieser Tabelle, 16 Byte je Figur; ohne Fund: null.</summary>
+    public byte[] Wounds()                            // alle auf einmal
     {
         int table = _rom.AsSpan().IndexOf(new byte[] { 0, 1, 32, 255, 252, 251, 0, 0, 0, 2, 64, 4 }) - 0x1000;
-        return table < 0 ? null : _rom[(table + 16 * type)..(table + 16 * type + 16)];
+        return table < 0 ? null : _rom[table..(table + 0x1000)];
     }
 
     /// <summary>Die Figuren eines Raums (16-Pixel-Kacheln).</summary>

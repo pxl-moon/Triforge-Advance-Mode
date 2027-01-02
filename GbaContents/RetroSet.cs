@@ -7,7 +7,7 @@ namespace GbaContents;
 
 /// <summary>
 /// Die Erfolge der GBA-Fassung auf RetroAchievements (Spiel 580) in Triforges eigener Liste: der normale Satz mit 62 und, mit eigenem Schalter, ein Teil des Bonus-Satzes.
-/// Titel und Texte sind die von dort. Die Bedingungen sind nach den Texten nachgebaut, und mit einem RA-Konto hat das nichts zu tun. Die Symbole kommen aus der GBA-ROM.
+/// Titel und Texte sind die von dort, in anderen Sprachen uebersetzt (Languages/*.po). Die Bedingungen sind nach den Texten nachgebaut, und mit einem RA-Konto hat das nichts zu tun. Die Symbole kommen aus der GBA-ROM.
 /// Testhilfen schalten nichts frei.
 /// </summary>
 internal sealed class RetroSet
@@ -45,6 +45,9 @@ internal sealed class RetroSet
     /// <summary>Die ROM ist gelesen: erst jetzt gibt es den Inhalt und die Symbole.</summary>
     public void Set() { _ready = true; Register(); }
 
+    /// <summary>Broadcast Mode laesst den Satz in seiner Zukunft ruhen, dann ruhen auch die eigenen Erfolge.</summary>
+    internal bool Ready => _ready;
+
     private void Register()
     {
         if (!_ready) return;
@@ -55,13 +58,13 @@ internal sealed class RetroSet
     private void Put(Feat[] feats, bool on)
     {
         foreach (var f in feats)
-            if (on && !_all.ContainsKey(f.Id)) _all[f.Id] = _ctx.Achievements.Add(f.Id, f.Title, f.Text, 0, false, _picture(f.Icon), 0);
+            if (on && !_all.ContainsKey(f.Id)) _all[f.Id] = _ctx.Achievements.Add(f.Id, Say.Of(f.Title), Say.Of(f.Text), 0, false, _picture(f.Icon), 0);
             else if (!on && _all.ContainsKey(f.Id) && Forget(f.Id)) _all.Remove(f.Id);
     }
 
     // Nicht Teil der Mod-Schnittstelle: Triforge kennt kein Abmelden. Was erreicht ist, bleibt in der Spieldatei und ist beim Wiedereinschalten sofort da.
     // Fehlt der Zugriff nach einem Update, verschwinden sie erst beim naechsten Start
-    private bool Forget(string id)
+    internal bool Forget(string id)
     {
         const BindingFlags any = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
         var book = Type.GetType("Triforge.Engine.Achievements.AchievementBook, Triforge.Engine");
@@ -213,6 +216,12 @@ internal sealed class RetroSet
     public void Jumped() => _ctx.FileData.Set(HelpKey, 1);
 
     /// <summary>Ein Raetsel aus den Testhilfen; von vorn angefangen gilt es wieder.</summary>
+    /// <summary>Im Palast zaehlt gerade nichts: eine Testhilfe war im Spiel, oder die Gegner sind aus.</summary>
+    internal bool Helped => _ctx.FileData.Get(HelpKey, 0) != 0 || !_mod.Enemies;
+
+    /// <summary>Eine Loesung fuer den Holzfaeller kam aus den Testhilfen.</summary>
+    internal bool Riddled => _ctx.FileData.Get(RiddleKey, 0) != 0;
+
     public void Solved(bool helped) => _ctx.FileData.Set(RiddleKey, helped ? 1 : 0);
 
     private static readonly Dictionary<string, string> s_bosses = new() { ["CDb"] = "arrghus2", ["ADb"] = "mothula2", ["ECb"] = "blind2", ["69b"] = "helmasaur2", ["8A"] = "dark_links" };

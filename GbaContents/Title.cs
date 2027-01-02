@@ -46,6 +46,9 @@ internal sealed class Title(ModContext ctx)
     /// <summary>Ein geladener Spielstand bringt seine eigenen Bilder mit.</summary>
     public void Forget() => _stage = 0;
 
+    /// <summary>Alles fuer das Titelbild gleich mit ins Paket (<see cref="GbaPack.Save"/>): sonst oeffnet jeder Start dafuer die ganze ROM.</summary>
+    public void Read(GbaPack rom) { rom.TitleColors(); rom.TitleGraphics(); rom.TitleMaps(GbaContentsMod.Language is "en" or "ja"); rom.TitleYears(); rom.MenuLetters(); rom.TitleSword(); rom.TitleStart(GbaContentsMod.Language); }
+
     public void Set(GbaPack rom) { (_rom, _stage) = (rom, 0); (_start, _startIn, _labelText, _lit) = (null, null, null, 0); }
 
     /// <summary>Jedes Bild, nachdem das Spiel gerechnet hat.</summary>

@@ -46,26 +46,32 @@ anglais) indique les nouveautés de chaque version.
 | **Pelle** | Link la garde quand il reçoit la Flûte et creuse dans les quatre directions. Il trouve parfois un cœur, un petit pot de magie ou un rubis, et trois trésors sont enterrés quelque part. |
 | **Pierres scintillantes** | Quand vous entrez dans une nouvelle zone, une petite pierre scintille parfois ; dans le Monde des Ténèbres, c'est un crâne. Frappez-la avec votre épée et des rubis en jaillissent, mais après onze coups, elle lance des bombes allumées. |
 | **Plongée** | En nageant, appuyez sur le bouton de l'épée pour plonger un court instant sous l'eau. |
+| **Objets** | Le marteau écrase les buissons et les petites pierres. Les flèches et l'épée dorée cassent les pots. Le boomerang rouge tranche l'herbe, les buissons et les panneaux, et la Baguette de Feu et la lanterne brûlent l'herbe et les buissons. Link trouve l'arc avec dix flèches, et vous pouvez annuler un vol avec la Flûte. |
+| **Salles et zones** | L'énigme des blocs refaite au Palais de Glace, les endroits modifiés dans la Tour de Ganon, le palais du marais et le Rocher de la Tortue, et dehors les tombes par-dessus lesquelles Link peut sauter, le pont cassé près de la Pyramide, et plus encore. |
+| **Ennemis et boss** | L'épée dorée blesse Mothula, et les deux torches s'éteignent pendant le combat contre Ganon. Les Geldmen, les Goriyas, les corbeaux, les squelettes du Palais de l'Est et les arbres cracheurs se comportent comme sur GBA. |
+| **Sauvegarde et départ** | Le choix du fichier de la GBA avec sa musique, son menu de sauvegarde avec une troisième entrée, ses points de départ, et vous reprenez avec les cœurs que vous aviez en sauvegardant. |
 | **Carnet de quêtes** | Les énigmes et le palais sous forme de deux quêtes annexes dans le carnet de quêtes de Triforge, avec votre progression et la prochaine étape. C'est un ajout de ce mod, la version GBA n'a rien de tel. |
-| **Succès** | Les 62 succès de la version GBA sur RetroAchievements, recréés dans la propre liste de succès de Triforge, avec les mêmes titres et les mêmes textes. Si vous le souhaitez, il existe aussi une série bonus de 19 succès difficiles. Ce n'est pas une série officielle, et elle ne rapporte aucun point RetroAchievements. |
+| **Succès** | Les 62 succès de la version GBA sur RetroAchievements, recréés dans la propre liste de succès de Triforge, avec les mêmes titres et les mêmes textes. Si vous le souhaitez, il existe aussi une série bonus de 19 succès difficiles. Ce n'est pas une série officielle, et elle ne rapporte aucun point RetroAchievements. Le mod a aussi 27 succès bien à lui, du saut par-dessus une tombe aux quatre épées. |
 | **Son** | La voix de Link, les effets sonores et la musique de la GBA. |
-| **Graphismes** | Les couleurs, les icônes, les chiffres, la disposition de l'affichage, les noms des donjons et la taille d'image de la GBA. En 240 x 160, l'image reste fixe pendant la plupart des combats de boss, comme sur GBA. |
+| **Graphismes** | Les couleurs, les icônes, les chiffres, la disposition de l'affichage, les noms des donjons et la taille d'image de la GBA. En 240 x 160, l'image reste fixe pendant la plupart des combats de boss, comme sur GBA. Les salles sombres reçoivent le cône de lumière de la GBA, et les éclairs d'Agahnim assombrissent la salle au lieu de clignoter en blanc. |
 | **Petits détails** | L'objet de la fontaine aux vœux flotte de haut en bas, les fées des fontaines apparaissent un peu plus bas, une bombe ou une flèche s'élève de Link à l'Etang du Bonheur, et la main et l'avant-bras de Ganon sont dessinés comme sur GBA quand il tient son trident. Le manche peut aussi passer devant son épaule, ce qui est un ajout de ce mod. Autre ajout : les deux points blancs sous le visage de la sorcière sont bruns, comme son menton. |
 | **Inventaire** | Le menu d'objets de la GBA : crochets verts, les quatre flacons à la fois, la pelle et la Flûte à des places séparées, et les quatre épées quand vous êtes dans le palais. |
 | **Écran titre** | Le sous-titre doré avec la ligne de copyright de la GBA, l'épée bleue, le lettrage rouge avec son arrière-plan et la ligne clignotante « Press Start ». |
 | **Textes** | Les textes de la GBA pour tout le jeu, en français, anglais, allemand, espagnol ou italien. |
 | **Noms** | Certains personnages, lieux et objets portent un autre nom sur GBA. En anglais, par exemple, les « wise men » deviennent les « sages » et le « Hook Shot » devient le « Hookshot ». |
-| **Extras** | Un neuvième point d'atterrissage pour la Flûte au-dessus du Rocher de la Tortue, quatre Like Like à côté de la Pyramide, Maple dans la cabane de la sorcière, des panneaux que l'on peut trancher avec Excalibur, et un oiseau de la Flûte qui bat des ailes en trois images au lieu de deux. |
+| **Extras** | Un neuvième point d'atterrissage pour la Flûte au-dessus du Rocher de la Tortue, quatre Like Like à côté de la Pyramide, Maple dans la cabane de la sorcière, des panneaux que l'on peut trancher avec Excalibur, et un oiseau de la Flûte qui bat des ailes en trois images au lieu de deux. Deux corrections de ce mod : le message de la salle secrète pleine de rubis, retiré sur GBA, est de retour (**Chris Houlihan Room Fix**), et les noms d'étage sont justes avec la ROM SNES allemande (**German Floor Fix**). |
 
 **Choisissez ce qui vous plaît.** En haut du menu du mod, un préréglage règle tous les interrupteurs d'un coup :
 
-- **Only New Content** (par défaut) : le palais, les énigmes du bûcheron, le carnet de quêtes, les deux boutiques, les Like Like à côté de
-  la Pyramide, la pelle avec ses trouvailles, les pierres scintillantes, la bombe ou la flèche à l'Etang du Bonheur, la plongée, le neuvième
-  point d'atterrissage, les succès, Maple, l'oiseau, les panneaux à trancher, la correction du menton de la sorcière et le sous-titre doré
-  de l'écran titre, avec le nom et la version du mod dans le coin. En écran large, la zone de texte se place aussi au milieu. Tout le reste
-  est comme dans le jeu Super Nintendo.
-- **GBA Mode** : en plus, l'écran titre, les textes, les noms, les couleurs, les graphismes, les petits détails, l'inventaire, l'affichage, la
-  taille d'image et le son de la GBA.
+- **Only New Content** (par défaut) : ce que le jeu Super Nintendo n'a pas, et ce que la version GBA a corrigé. C'est-à-dire le palais, les
+  énigmes du bûcheron, le carnet de quêtes, les deux boutiques, les Like Like à côté de la Pyramide, la pelle avec ses trouvailles, les
+  pierres scintillantes, la bombe ou la flèche à l'Etang du Bonheur, la plongée, le neuvième point d'atterrissage, les succès, Maple,
+  l'oiseau, les panneaux à trancher, le saut par-dessus les tombes, le marteau sur les buissons et les pierres, l'épée dorée sur les pots et
+  sur Mothula, les éclairs plus sombres d'Agahnim, les corrections de ce mod et le sous-titre doré de l'écran titre, avec le nom et la
+  version du mod dans le coin. En écran large, la zone de texte se place aussi au milieu. Tout le reste est comme dans le jeu Super
+  Nintendo.
+- **GBA Mode** : en plus, l'écran titre, les textes, les noms, les couleurs, les graphismes, les petits détails, les objets, les salles, les
+  ennemis, la sauvegarde, l'inventaire, l'affichage, la taille d'image et le son de la GBA.
 - **Custom** : votre propre mélange. Le menu passe de lui-même sur ce choix dès que vous changez un interrupteur.
 
 Les préréglages ne changent que les interrupteurs de ce mod. Les effets HD propres à Triforge restent tels que vous les avez réglés.
@@ -111,9 +117,9 @@ de lui-même. Vous n'avez pas besoin de choisir la ROM une deuxième fois.
 > **Ne partagez pas le dossier du mod une fois votre ROM choisie.** Son sous-dossier `roms` contient une copie de votre ROM et les données qui
 > en ont été extraites.
 
-**Supprimer le mod :** si vous avez utilisé **GBA Mode** ou l'interrupteur **GBA HUD**, choisissez d'abord le préréglage **Only New Content**.
-Votre propre disposition de l'affichage est alors rétablie. Si vous supprimez le mod alors que le GBA HUD est encore activé, l'affichage garde
-la disposition de la GBA.
+**Supprimer le mod :** si vous avez utilisé **GBA Mode** ou réglé **HUD** sur GBA, choisissez d'abord le préréglage **Only New Content**.
+Votre propre disposition de l'affichage est alors rétablie. Si vous supprimez le mod alors que le GBA HUD est encore activé, l'affichage
+garde la disposition de la GBA.
 
 ## Comment entrer dans le palais
 
@@ -133,8 +139,11 @@ passer tout le monde, ou sauter directement dans le palais.
 
 ## Réglages
 
-Le menu du mod est en anglais, ou en allemand si votre jeu est en allemand. Les noms des groupes sont donc donnés ici tels qu'ils apparaissent
-dans le menu anglais, et les interrupteurs sont groupés de la même façon :
+Le menu du mod, ses quêtes et ses succès existent en anglais, allemand, espagnol, russe et chinois simplifié. Ils suivent la langue choisie
+dans le lanceur de Triforge. Si c'est l'anglais, ils suivent la langue de votre jeu quand celui-ci est en allemand ou en espagnol.
+
+Les noms des groupes sont donnés ici tels qu'ils apparaissent dans le menu anglais, et les interrupteurs sont groupés de la même façon, sur
+neuf pages :
 
 | Groupe | Réglage | Only New Content (par défaut) | GBA Mode |
 |---|---|---|---|
@@ -142,31 +151,44 @@ dans le menu anglais, et les interrupteurs sont groupés de la même façon :
 | | Boss : leur façon de combattre, leurs couleurs et leurs graphismes | Activé | Activé |
 | | Éclair gris clair sur les ennemis et les boss, étincelles qui gardent leur couleur. Désactivé, ils clignotent en couleur comme sur Super Nintendo | Désactivé | Activé |
 | | Courant dans l'eau HD (nécessite l'eau HD de Triforge) | Activé | Activé |
-| **New abilities** | Plongée avec les Palmes : désactivée, dans le palais, partout | Partout | Partout |
-| | Panneaux à trancher, pierres scintillantes, Maple dans la cabane de la sorcière, oiseau en trois images, quêtes annexes dans le carnet de quêtes | Activé | Activé |
-| | Maple dans la boutique de magie BS (grisé : nécessite Broadcast Mode, pas encore sorti) | – | – |
-| | Neuvième point d'atterrissage de la Flûte, pelle conservée, creuser dans quatre directions, trouvailles en creusant | Activé | Activé |
+| **Game content** | Plongée avec les Palmes : désactivée, dans le palais, partout | Partout | Partout |
+| | Panneaux à trancher, pelle conservée, creuser dans quatre directions, trouvailles en creusant | Activé | Activé |
 | | Creuser aussi vite que sur GBA | Désactivé | Activé |
-| | Like Like et boutique de boucliers à la Pyramide, nouvelle boutique au Village des Bandits | Activé | Activé |
-| **Sound** | Voix de Link, effets sonores de la GBA, musique de la GBA (partout ou seulement dans le palais) | Désactivé | Activé |
-| **Colors and graphics** | Couleurs de la GBA, icônes de la GBA, couleurs des donjons du Monde des Ténèbres, mains nues de Link | Désactivé | Activé |
+| | Pierres scintillantes, neuvième point d'atterrissage de la Flûte, boutique de boucliers à la Pyramide, nouvelle boutique au Village des Bandits, bombe ou flèche à l'Etang du Bonheur | Activé | Activé |
+| | Maple dans la cabane de la sorcière, Like Like à la Pyramide, quêtes annexes dans le carnet de quêtes | Activé | Activé |
+| | Maple dans la boutique de magie BS (grisé : nécessite Broadcast Mode, pas encore sorti) | – | – |
+| | Choix du fichier, menu de sauvegarde et points de départ de la GBA, et cœurs conservés | Désactivé | Activé |
+| **Game content > Items** | Magie en trouvant un objet magique, arc avec dix flèches, l'attaque tournoyante coupe l'herbe sous Link, le marteau écrase buissons et pierres, l'épée dorée casse les pots, annuler le vol de la Flûte | Activé | Activé |
+| | Les flèches et la poudre magique cassent les pots, le boomerang rouge tranche, le feu brûle herbe et buissons, la lanterne blesse les ennemis, dégâts des armes de la GBA, l'attaque Tourbillon saute des rebords | Désactivé | Activé |
+| **Game content > Rooms and areas** | Cimetière : sauter par-dessus les tombes, allure régulière sur l'escalier de la Tour de Ganon, Chris Houlihan Room Fix | Activé | Activé |
+| | Énigme des blocs refaite au Palais de Glace ; changements dans la Tour de Ganon, le palais du marais, le Rocher de la Tortue et la salle secrète ; dehors, rebords à côté des cimes des arbres, pont cassé près de la Pyramide, cabane de la sorcière, poule du village, roi Zora et rubis rouges dans les arbres | Désactivé | Activé |
+| **Game content > Enemy behavior** | Mothula : l'épée dorée fonctionne, Ganon : les deux torches s'éteignent | Activé | Activé |
+| | Aucun objet pendant la mort d'un boss ; Geldmen, Goriyas, squelettes qui surgissent, corbeaux du Monde de la Lumière et arbres cracheurs comme sur GBA | Désactivé | Activé |
+| **Display** | **HUD** : Original ou GBA (et Broadcast, une fois le futur Broadcast Mode installé) | Original | GBA |
+| | Chiffres, icônes et inventaire de la GBA, noms des donjons (**Nameplates**), noms des étages comme sur GBA | Désactivé | Activé |
+| | Mot au-dessus des cœurs | Activé | Désactivé |
+| | German Floor Fix : les bons noms d'étage avec la ROM SNES allemande | Activé | Activé |
+| | Taille d'image de la GBA : 240 x 160, ou plus grande avec 336 x 224 | Désactivé | 240 x 160 |
+| | Curseur de la GBA dans l'inventaire SNES, remplir l'espace noir à côté des salles étroites en écran large | Désactivé | Désactivé |
+| **Graphics and colors** | Couleurs de la GBA, couleurs des donjons du Monde des Ténèbres, mains nues de Link | Désactivé | Activé |
 | | Hors du palais : éclair gris clair sur les ennemis touchés, étincelles qui gardent leur couleur | Désactivé | Activé |
-| | Bombe ou flèche à l'Etang du Bonheur | Activé | Activé |
+| | Oiseau en trois images | Activé | Activé |
 | | Objet flottant à la fontaine aux vœux, fées des fontaines plus basses, bras de Ganon tenant le trident | Désactivé | Activé |
 | | Manche corrigé pour Ganon, uniquement avec son bras tenant le trident | Activé dès que le bras est activé | Désactivé |
 | | Correction du menton de la sorcière | Activé | Désactivé |
+| **Graphics and colors > Small visual differences** | Les éclairs d'Agahnim assombrissent la salle, sa barrière ne clignote pas, la carte du monde ne penche pas au bord | Activé | Activé |
+| | Cône de lumière dans les salles sombres, super bombe qui palpite et grossit, nuages de la carte du Monde des Ténèbres, symbole du Palais de l'Est, lances dans l'introduction et les autres petites différences | Désactivé | Activé |
+| | Flash blanc du Médaillon d'Ether | Désactivé | Désactivé |
+| **Music and sound** | Voix de Link, effets sonores de la GBA, musique de la GBA (partout ou seulement dans le palais) | Désactivé | Activé |
+| | Le thème des fées continue ; sons pour les portails sous les pierres, les objets des arbres et les chutes dans les trous | Activé | Activé |
+| | Musique de plaine à la bibliothèque, au sud de Cocorico et à la forge ; musique du choix du fichier ; pas dans le marais qui sonnent comme de l'eau | Désactivé | Activé |
+| **Texts and names** | Textes de la GBA : seulement les nouveautés, ou tout le jeu | Seulement les nouveautés | Tout le jeu |
+| | Noms modifiés, quels que soient les textes choisis : dans les conversations et sur les panneaux en anglais et en allemand, dans l'inventaire dans toutes les langues de votre ROM | Désactivé | Activé |
+| | Zone de texte au milieu, en écran large et dans l'image haute | Activé | Activé |
+| | Vitesse du texte de la GBA | Désactivé | Activé |
 | **Title screen** | Sous-titre doré avec la ligne de copyright de la GBA, nom et version du mod en bas à gauche | Activé | Activé |
 | | Épée de la GBA, ligne « Press Start », lettrage rouge et arrière-plan | Désactivé | Activé |
-| **Texts** | Zone de texte au milieu, en écran large et dans l'image haute | Activé | Activé |
-| | Textes de la GBA : seulement les nouveautés, ou tout le jeu | Seulement les nouveautés | Tout le jeu |
-| | Noms modifiés, quels que soient les textes choisis : dans les conversations et sur les panneaux en anglais et en allemand, dans l'inventaire dans toutes les langues de votre ROM | Désactivé | Activé |
-| **HUD** | GBA HUD, chiffres de la GBA, noms des donjons (**Nameplates**) | Désactivé | Activé |
-| | Mot au-dessus des cœurs | Activé | Désactivé |
-| | Inventaire de la GBA | Désactivé | Activé |
-| | Crochets verts de la GBA dans l'inventaire SNES au lieu du cercle | Désactivé | Désactivé |
-| **Screen** | Taille d'image de la GBA : 240 x 160, ou plus grande avec 336 x 224 | Désactivé | 240 x 160 |
-| | Remplir l'espace noir à côté des salles étroites en écran large | Désactivé | Désactivé |
-| **Achievements** | Série GBA de 62 succès | Activé | Activé |
+| **Achievements** | Série GBA de 62 succès, et les 27 succès propres à ce mod | Activé | Activé |
 | | Série bonus de 19 succès difficiles | Désactivé | Désactivé |
 
 La musique de la GBA occupe environ 150 Mo. Le mod la crée à partir de votre ROM en arrière-plan la première fois que vous l'activez ou que vous
@@ -181,17 +203,18 @@ choisissez GBA Mode ; vous pouvez donc continuer à jouer.
 | Textes et noms des donjons | Le déroulement de la fin, les pierres scintillantes et les petits détails à la fontaine, à l'étang et sur Ganon |
 | Effets sonores, voix et musique | Le courant visible dans l'eau HD, qui n'existe pas sur GBA |
 | La maison et les répliques de la nouvelle boutique, l'inventaire, les images de Link quand il creuse | Le fonctionnement des boutiques et de la pelle, et l'emplacement des meubles dans la nouvelle boutique |
-| Les icônes des succès | Les conditions des succès |
+| Les salles et zones modifiées, le choix du fichier, les noms d'étage | Le comportement des objets et des ennemis, le menu de sauvegarde, le cône de lumière dans les salles sombres |
+| Les icônes des 62 + 19 succès | Les conditions des succès |
 
-Les noms modifiés dans l'inventaire viennent de votre ROM. Pour les conversations et les panneaux, le code du mod contient une courte liste de
-mots, par exemple « wise men » et « sages ». Il ne contient aucun dialogue du jeu. Les titres et les textes des succès ne viennent pas non plus
-du jeu : ils proviennent de la série sur RetroAchievements.
+Les noms modifiés dans l'inventaire viennent de votre ROM. Pour les conversations et les panneaux, le code du mod contient une courte liste
+de mots, par exemple « wise men » et « sages ». Il ne contient aucun dialogue du jeu. Les titres et les textes des succès ne viennent pas
+non plus du jeu : ils proviennent de la série sur RetroAchievements, et les 27 succès propres au mod ont été écrits pour lui.
 
 ## Compatibilité
 
 - Nécessite **Triforge 1.13.0 ou plus récent**. Les versions plus anciennes ne peuvent pas charger le mod (il lui faut l'API de modding 14.42).
-- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.10.6 avec 1.13.0 et
-  brièvement avec 1.14.0.
+- Testé uniquement sous **Windows** : pendant le développement surtout avec Triforge 1.11.0, la version actuelle 0.11.2 avec 1.13.0, 1.14.0
+  et 1.15.2.
 - Le **multijoueur** n'a pas été testé.
 - Pas encore testé sous Linux, macOS et Android. Si vous l'essayez sur ces systèmes, dites-nous dans les [issues](../../issues) comment cela se
   passe.
@@ -201,14 +224,16 @@ du jeu : ils proviennent de la série sur RetroAchievements.
 
 ## Bugs connus
 
-Voici les problèmes connus de la version actuelle, 0.10.6 :
+Voici les problèmes connus de la version actuelle, 0.11.2 :
 
 - **Version de test précoce :** les changements ont été vérifiés lors de tests séparés, mais cette version n'a pas encore été jouée d'une traite.
   Utilisez une deuxième sauvegarde.
 - Les parties les plus récentes n'ont été vérifiées que lors de ces tests, pas en jeu normal : toutes les nouveautés depuis la 0.10.0, les
   succès, l'attaque Tourbillon contre les quatre Link, creuser au-delà de la limite de la zone voisine et la zone de texte au milieu.
-- Seuls 22 des 81 succès ont été débloqués lors des tests jusqu'ici. Si l'un d'eux ne se débloque pas chez vous, dites-le-nous.
-- Triforge coupe dix longs textes de succès dans sa liste avec « … ».
+- Les 108 succès n'ont pas encore tous été débloqués lors des tests. Si l'un d'eux ne se débloque pas chez vous, dites-le-nous.
+- Triforge coupe certains longs textes de succès dans sa liste avec « … ».
+- Avec le HUD de la GBA, le « Y » de l'option de Triforge « A Y beside the first item » reste à gauche au lieu d'être à côté de la case de
+  l'objet.
 - Effets sonores de la GBA : ce qui se passe hors de l'écran est aussi fort qu'à l'écran. Sur GBA, le son y est plus faible.
 
 ## Limites connues
@@ -223,13 +248,13 @@ Voici les problèmes connus de la version actuelle, 0.10.6 :
 - Les sons continus comme la pluie et les cascades restent ceux de la Super Nintendo.
 - Avec les couleurs de la GBA, le brouillard de la Forêt de Squelettes et des Bois Perdus ne s'éclaircit que si l'option **Open world** de
   Triforge est désactivée.
-- Les éclairs dans les combats de boss et le Médaillon d'Ether clignotent comme sur Super Nintendo.
+- Les points de départ de la GBA ne savent où vous avez sauvegardé que si la partie a été sauvegardée avec la version 0.11 ou plus récente.
 - Les succès n'ont aucun lien avec RetroAchievements. Si votre profil utilise RetroAchievements, ils sont mis en pause. Triforge a lui-même une
   bonne partie des mêmes objectifs, c'est pourquoi vous voyez parfois deux notifications.
 - Onze succès de la série bonus manquent. Ils demandent des bugs du jeu original ou n'ont pas pu être recréés de façon fiable.
 - L'inventaire de la GBA montre les boutons que vous utilisez dans Triforge (Y et A), pas ceux de la GBA (A et R).
 - Le palais n'est pas disponible dans Parallel Worlds et Parallel Remodel, car leur pyramide est différente.
-- Non inclus : Four Swords et la salle modifiée du Palais de Glace.
+- Non inclus : Four Swords.
 
 ## Signaler un problème
 

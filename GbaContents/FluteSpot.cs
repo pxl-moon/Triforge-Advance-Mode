@@ -10,7 +10,7 @@ namespace GbaContents;
 /// </summary>
 internal sealed class FluteSpot
 {
-    private const int Interface = 14, FluteMap = 10, Choosing = 5, Loading = 6, Rock = 0x47, Opened = 0x20, Events = 0xF280, Chosen = 0x1AF0, Last = 7, Ninth = 8;
+    private const int Interface = 14, FluteMap = 10, Choosing = 5, Loading = 6, Rock = 0x47, Opened = 0x20, Events = 0xF280, Chosen = 0x1AF0, Last = 7, Ninth = 8, Peak = 7;
     private const Buttons Back = Buttons.Up | Buttons.Left, On_ = Buttons.Down | Buttons.Right;
     private const int MoveSound = 32;
     private static readonly string[] s_columns = { "ScreenIndex", "Map16LoadSrcOff", "ScrollX", "ScrollY", "LinkXCoord", "LinkYCoord", "CameraXScroll", "CameraYScroll", "Unk1", "Unk3" };
@@ -19,7 +19,7 @@ internal sealed class FluteSpot
     private readonly ModContext _ctx;
     private int[] _spot;                     // Gebiet, X, Y
     private int _row = -1;
-    private bool _ninth;
+    private bool _ninth, _flies;
     private bool? _other;                    // die Mod "Turtle Rock Flute Warp" laeuft mit: dann macht sie den Platz
     private Buttons _before, _used;
 
@@ -62,12 +62,13 @@ internal sealed class FluteSpot
     public void Frame()
     {
         var m = Game.Memory;
+        if (_flies && !Shown && Game.World.IsPlaying) { _flies = false; if (!Game.World.IsIndoors && m.overworld_screen_index == Peak) Deeds.Tell("ticket"); }
         if (!Shown || !There) { _ninth = false; return; }
         if (m.overworld_map_state > Choosing && _ninth)
         {
             // bestaetigt: beim Laden liest das Spiel die Zeile, deren Nummer hier steht
             _ninth = false;
-            if (m.overworld_map_state == Loading && Row() is >= 0 and var row) m.SetByte(Chosen, (byte)row);
+            if (m.overworld_map_state == Loading && Row() is >= 0 and var row) { m.SetByte(Chosen, (byte)row); _flies = true; }
             return;
         }
         if (m.overworld_map_state != Choosing) return;

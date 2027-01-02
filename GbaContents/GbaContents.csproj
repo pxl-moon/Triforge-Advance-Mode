@@ -9,7 +9,7 @@
     <RootNamespace>GbaContents</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
-    <Version>0.10.6</Version>
+    <Version>0.11.2</Version>
     <Deterministic>true</Deterministic>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <GenerateDependencyFile>false</GenerateDependencyFile>
@@ -20,6 +20,7 @@
     <Reference Include="Triforge.Api"><HintPath>$(TriforgeDir)/Triforge.Api.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Triforge.Presentation"><HintPath>$(TriforgeDir)/Triforge.Presentation.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="MonoGame.Framework"><HintPath>$(TriforgeDir)/MonoGame.Framework.dll</HintPath><Private>false</Private></Reference>
+    <EmbeddedResource Include="Languages/*.po" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
     <Using Include="Triforge.Api.Game" Alias="Game" />
   </ItemGroup>
   <Target Name="CheckTriforge" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(TriforgeDir)/Triforge.Api.dll')">

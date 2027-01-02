@@ -10,6 +10,7 @@ internal static class Inner
 
     private static Type In(string type) => s_game?.GetType("Triforge.ZeldaGame." + type);
     public static MethodInfo Method(string type, string name, int takes) => In(type)?.GetMethods(All).FirstOrDefault(m => m.Name == name && m.GetParameters().Length == takes);
+    public static FieldInfo Field(string type, string name) => In(type)?.GetField(name, All);
     public static Array Table(string type, string name) => In(type)?.GetField(name, All)?.GetValue(null) as Array;
 
     /// <summary>Ein Wert aus einer Tabelle, deren Zeilen mehrere Felder haben.</summary>

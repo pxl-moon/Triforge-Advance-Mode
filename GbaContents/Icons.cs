@@ -51,8 +51,8 @@ internal sealed class Icons
     {
         if (_pictures == null || !On || !Game.Graphics.IsHudShown) return;
         var m = Game.Memory;
-        Look(Bar, BarRows, BarTop * 8 - 1);
-        if (m.link_item_bow < Silver)
+        if (!BsHud.On) Look(Bar, BarRows, BarTop * 8 - 1);          // im HUD der Sendung stehen ihre eigenen Bilder
+        if (m.link_item_bow < Silver && !BsHud.On)
         {
             var (x, y) = Game.Ui.Hud.NumberAt(HudPart.Arrows);
             Game.Graphics.DrawHud(_pictures, _words.Length / 4, x, y - 8 - 1);
@@ -78,9 +78,21 @@ internal sealed class Icons
                     if (found < 0 || color) found = n;
                     if (color) break;
                 }
-                if (found >= 0) Game.Graphics.DrawHud(_pictures, found, x * 8, top + y * 8);
+                if (found >= 0 && Moved(map, x, y) is { } moved) Game.Graphics.DrawHud(_pictures, found, (x + moved.X) * 8, top + (y + moved.Y) * 8);
             }
     }
+
+    // Verschiebt eine andere Mod das Feld des gewaehlten Gegenstands (HudDrawings.SetPart), zieht das Bild mit um; die Karte des Spiels aendert sich dabei nicht
+    private static (int X, int Y)? Moved(int map, int x, int y)
+    {
+        if (map != Bar) return (0, 0);
+        var box = HudDrawings.PartArea(HudPart.ItemBox);
+        if (x < box.X || x >= box.X + box.Width || y < box.Y || y >= box.Y + box.Height) return (0, 0);
+        return s_moves?.Invoke(Game.Ui.Hud, new object[] { HudPart.ItemBox }) is System.Runtime.CompilerServices.ITuple { Length: 3 } at ? at[2] is true ? null : ((int)at[0], (int)at[1]) : (0, 0);
+    }
+
+    // die Abfrage gibt es erst seit Triforge 1.14
+    private static readonly System.Reflection.MethodInfo s_moves = typeof(HudDrawings).GetMethod("PartMoved", new[] { typeof(HudPart) });
 
     private static int Tile(int word) => s_moved.GetValueOrDefault(word & 0x3FF, word & 0x3FF);
     private bool Same(int n, int part, int word) => (_words[4 * n + part] & 0xFFF) == (Tile(word) | word >> 4 & 0xC00);

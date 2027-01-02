@@ -51,7 +51,7 @@ internal sealed class Shops
         Game.World.Entrances.DoorFrame = () => Game.World.Room == _room ? (DoorFrame, 0) : frame?.Invoke();
         Game.Events.World.RoomEntered.Subscribe(e => _seen = false);
         Game.Events.Text.Showing.Subscribe(Says);
-        _thief.Stole += shield => { if (shield == 3) Stolen = true; };
+        _thief.Stole += shield => { Deeds.Tell("stolen"); if (shield == 3) Stolen = true; };
     }
 
     /// <summary>Die Schalter im Menue: neuer Inhalt, ab Werk an.</summary>
@@ -194,6 +194,7 @@ internal sealed class Shops
         if (ware.Kind == Kind.Golden) Game.Texts.Show(_words[2]); else if (ware.Kind == Kind.Fairy) Game.Texts.Show(_words[3]); else Game.Texts.Show((MessageId)(ware.Kind == Kind.Bee ? ForBee : ForShield));
         for (int k = 0; k < 5; k++) if (m.Byte(AncillaType + k) == Receipt) m.SetByte(AncillaWait + k, 1);
         if (ware.Kind == Kind.Mirror) Stolen = false;
+        if (bottled) Deeds.Tell("ware", ware.Kind == Kind.Bee ? 0 : ware.Kind == Kind.Fairy ? 1 : 2);
         _ctx.Log($"Laden: {ware.Kind} fuer {ware.Price} gekauft");
         return true;
     }

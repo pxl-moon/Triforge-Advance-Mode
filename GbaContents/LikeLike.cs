@@ -256,6 +256,7 @@ internal sealed class LikeLike : ModSpriteType
             _alive.Remove(s);
             if (was.State == Holds) Free();
             if (Game.Launch.Has("GBA_TEST")) _ctx.Log($"RAUBSCHLEIM nicht mehr da, Zustand {s.State}, hatte Schild {was.Shield}, zuletzt {was.X & 511},{was.Y & 511}");
+            if (was.Shield != 0) Deeds.Tell("gotcha");
             if (was.Shield != 0) _drops.Add((was.X, was.Y, was.Floor, was.Shield, Game.World.Room, 30));      // so lange dauert die Wolke
         }
         // nach einem geladenen Spielstand liegt er wieder da, aber ohne unser Bild; fuer den Spiegelschild hat das Spiel keins

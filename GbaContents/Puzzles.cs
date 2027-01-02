@@ -26,6 +26,7 @@ internal sealed class Puzzles
     private GbaContentsMod.Place _p;
     private bool _stars, _switch, _stairs;
     private int _pegs, _tile, _wait, _x, _y, _age;
+    private bool _foes;                       // in 79b war seit dem Betreten noch ein Gegner da
     // die Gitter gehoeren zum ganzen Raum der ROM, der Boss- und der Schwertraum teilen sie sich
     private int _room = -1, _step;
     private bool _down, _due, _closing, _walked;
@@ -43,7 +44,7 @@ internal sealed class Puzzles
         string name = p.Part.Name;
         bool same = p.Part.Room == _room;
         Release();
-        (_p, _room, _age, _switch) = (p, p.Part.Room, 0, false);
+        (_p, _room, _age, _switch, _foes) = (p, p.Part.Room, 0, false, false);
         if (!same)
         {
             foreach (var (part, at) in _changed.ToArray()) if (_mod.Of(part) is { } was) Picture(was, at, false);
@@ -118,9 +119,11 @@ internal sealed class Puzzles
         string boss = Array.Find(Palace.BossRooms, b => _gates[0].Part[..2] == b[..2]);
         if (boss != null || _room == 0x79)
         {
+            if (name == "79b" && _age > 4 && !_foes && !AllBeaten()) _foes = true;
             // Marken 15 und 25 (Boss besiegt) und 03 (alle Gegner in 79b besiegt)
             if (!_down || !(boss != null ? _mod.Bosses.IsBeaten(boss) : name == "79b" && _age > 30 && AllBeaten())) return;
             Game.Sound.PlayEffect(SoundEffect.Secret);
+            if (boss == null && _foes) Deeds.Tell("cleared");
             Move(false);
         }
         else if (_switch == _down) Move(!_switch);                      // Marken 16 und 42: offen, solange der Schalter gedrueckt ist
@@ -149,8 +152,8 @@ internal sealed class Puzzles
         // solange Link durch die Tuer hereinlaeuft, haelt ihn im Original nichts auf, auch kein geschlossenes Gitter
         if (_mod.Arrival.Walking || _walked) foreach (var gate in _gates) if (gate.Part == p.Part.Name) Solid(gate.At, _mod.Arrival.Walking || gate.Open);
         _walked = _mod.Arrival.Walking;
-        Arrows();
-        GoldenSword();
+        Arrows(_pots.Count > 0);
+        GoldenSword(_pots.Count > 0);
         Lifted();
         Switch();
         Stars();
@@ -164,8 +167,8 @@ internal sealed class Puzzles
 
     // Wo ein Pfeil trifft (je Flugrichtung) und wo das Schwert trifft (je Hieb und Blickrichtung), in Pixeln: Tabellen der ROM
     private static readonly int[] s_arrowX = { 8, 8, 0, 16, 4, 4, 0, 16, 4, 4, 4, 12, 12, 12, 4, 12 }, s_arrowY = { 0, 16, 5, 5, 0, 16, 4, 4, 4, 12, 5, 5, 4, 12, 12, 12 };
-    private static readonly int[] s_swordX = { 8, 8, 8, 8, 6, 8, -1, 22, 8, 8, -2, 20, 6, 8, -1, 22, 8, 8, 8, 8, 8, 8, 0, 15, 6, 8, -10, 29, 6, 8, -6, 22, 6, 8, -4, 22, -4, 22, -4, 22 };
-    private static readonly int[] s_swordY = { 20, 20, 20, 20, 4, 28, 16, 16, -2, 22, 20, 20, 4, 24, 16, 16, 16, 16, 16, 16, 20, 20, 23, 23, -4, 36, 16, 16, 4, 28, 16, 16, 4, 28, 16, 16, 4, 4, 28, 28 };
+    internal static readonly int[] s_swordX = { 8, 8, 8, 8, 6, 8, -1, 22, 8, 8, -2, 20, 6, 8, -1, 22, 8, 8, 8, 8, 8, 8, 0, 15, 6, 8, -10, 29, 6, 8, -6, 22, 6, 8, -4, 22, -4, 22, -4, 22 };       // internal
+    internal static readonly int[] s_swordY = { 20, 20, 20, 20, 4, 28, 16, 16, -2, 22, 20, 20, 4, 24, 16, 16, 16, 16, 16, 16, 20, 20, 23, 23, -4, 36, 16, 16, 4, 28, 16, 16, 4, 28, 16, 16, 4, 4, 28, 28 };       // internal
     private static readonly int[] s_spin = { 37, 35, 39, 33, 38, 34, 36, 32 };
     private const int Poke = 4, Blow = 24, Dash = 28;
     private int _blow, _turn;
@@ -173,26 +176,30 @@ internal sealed class Puzzles
 
     // Auf dem GBA zerschiesst ein Pfeil einen Krug und ist dann weg; ein Silberpfeil fliegt weiter. Ohne das kaeme man an den Schalter hinter der Grube nicht heran.
     // Geprueft wird die Stelle des naechsten Bildes: dort bliebe der Pfeil sonst im Krug stecken
-    private void Arrows()
+    internal void Arrows(bool pots)
     {
-        if (_pots.Count == 0) return;
+        if (!pots) return;
         var m = Game.Memory;
+        for (int k = 0; k < _pierced.Length; k++) if (m.ancilla_type[k] != 0x09) _pierced[k] = 0;
         foreach (var shot in Game.Actors.OfType<Ancilla>().Where(a => a.Exists && (int)a.Id == 0x09).ToArray())
         {
             int k = shot.Slot, way = m.ancilla_dir[k];
             if (way >= s_arrowX.Length) continue;
             int x = shot.X + (m.ancilla_x_subpixel[k] + (sbyte)m.ancilla_x_vel[k] * 16 >> 8), y = shot.Y + (m.ancilla_y_subpixel[k] + (sbyte)m.ancilla_y_vel[k] * 16 >> 8);
-            if (Game.World.Break(x + s_arrowX[way], y + s_arrowY[way], shot.Floor) != null && m.link_item_bow <= 2) shot.Remove();
+            if (Game.World.Break(x + s_arrowX[way], y + s_arrowY[way], shot.Floor) == null) continue;
+            if (m.link_item_bow <= 2) shot.Remove(); else Deeds.Tell("pots", ++_pierced[k]);
         }
     }
 
+    private readonly int[] _pierced = new int[10];              // wie viele Kruege dieser Silberpfeil schon getroffen hat
+
     // auf dem GBA zerbricht das goldene Schwert die Kruege: beim Hieb, bei der Wirbelattacke, im Lauf und beim Antippen
-    private void GoldenSword()
+    internal void GoldenSword(bool pots)
     {
         var m = Game.Memory;
         int blow = m.button_b_frames, turn = m.link_player_handler_state == 3 ? m.state_for_spin_attack : 0;
         bool tap = Game.Actors.OfType<Ancilla>().Any(a => a.Exists && (int)a.Id == 0x1B);
-        if (_pots.Count > 0 && m.link_sword_type == 4)
+        if (pots && m.link_sword_type == 4)
         {
             int way = m.link_direction_facing >> 1 & 3;
             if (blow == 5 && _blow != 5) Hit(Blow + way);

@@ -2,6 +2,76 @@
 
 What changed in each version of Advance Mode, newest first.
 
+## 0.11.2
+
+A small fix. This is still an early test version.
+
+**Fixed**
+
+- **The X button in the GBA inventory:** With Triforge's option "Items on L and R" on, X could not be assigned while it was still empty; the
+  item went to Y instead. Now it works.
+
+So far only checked in separate test runs, with Triforge 1.13.0, 1.14.0 and 1.15.2.
+
+## 0.11.1
+
+A small fix, not released on its own.
+
+**Fixed**
+
+- **Link's own colors with "GBA colors":** Triforge lets you pick colors for Link's clothes and hair, and since 1.15 also for his swords and
+  shields. With "GBA colors" on, they had no effect. Now they show.
+
+## 0.11.0
+
+A big update, not released on its own. Needs Triforge 1.13.0 or newer. This is still an early test version.
+
+0.11 adds the many small differences between the SNES and GBA versions. Each has its own switch. "GBA Mode" turns almost all of them on;
+"Only New Content" turns on only bug fixes and improvements.
+
+**New**
+
+- **Tidier menu:** nine pages instead of one long list, with sub-pages for items, rooms and areas, enemies and visual details.
+- **Choose your HUD:** Original or GBA, plus Broadcast when the upcoming Broadcast Mode is installed. Only one is ever shown.
+- **Items:** The hammer smashes bushes and small rocks. Arrows and the golden sword break pots; while Link carries the golden sword, magic
+  powder, fire and the red boomerang do too. The red boomerang cuts signs, grass and bushes. The fire rod and the lamp burn grass and
+  bushes, and the lamp hurts enemies. The spin attack also cuts the grass under Link. The bow comes with ten arrows, magic items refill your
+  magic when found, and flute flights can be canceled. Weapon damage can follow the GBA's table.
+- **Rooms and areas:** rebuilt block puzzle in the Ice Palace, Ganon's Tower (Moldorm's ledge, the room with the pots), the Swamp Palace
+  alcove, crystal switches and cave at Turtle Rock, secret room with a brown floor. Outdoors: hopping over graves, the broken bridge by the
+  pyramid, ledges beside treetops, standing closer behind statues and hedges, the stairs to Ganon's Tower, the witch's hut, the village hen,
+  King Zora, fewer red rupees from trees.
+- **Enemies and bosses:** The golden sword works on Mothula. Both torches go out in Ganon's fight. Geldmen, Goriyas, crows and the Eastern
+  Palace skeletons behave as on the GBA. Trees only spit after Link talks to them. Items rest while a boss dies.
+- **Visuals:** light cone in all dark rooms, Agahnim's lightning darkens the room, his barrier doesn't flicker, Eastern Palace symbol by
+  region, the super bomb pulses and grows, the world map no longer tilts at the edge, GBA clouds on the Dark World map, spears in the intro,
+  no dust after blowing up a wall, no ripples around bombs in shallow water, the color of Octorok stone splinters. "GBA colors" now include
+  the reddish stones on cave slopes and the hedge edge along the tree wall in the maze at the Palace of Darkness. The Ether medallion's
+  white flash is off everywhere and can be turned on.
+- **Floor names as on the GBA:** The sign in the top right names the floor in the GBA's letters and spelling, in every language: GF, 1F, B1F
+  with the European ROM, 1F, 2F, B1F with the American and Japanese ones.
+- **Chris Houlihan Room Fix:** The GBA removed Chris Houlihan's message from the secret room full of rupees. The fix puts it back. On in
+  both presets.
+- **Music and sound:** overworld music at the library, south of Kakariko and at the smithy. The fairy song keeps playing. Sounds for portals
+  under rocks, items from trees, holes and swamp steps.
+- **Saving and starting:** the GBA's file select with its music, a save menu with a third option, starting places, continuing with the
+  hearts you saved with, text speed.
+- **27 achievements of its own:** They appear in Triforge's own list, no account needed. Test options unlock nothing.
+- **More languages:** The menu, options, quest book and all 108 achievements are available in English, German, Spanish, Russian and
+  Simplified Chinese. The mod follows the language chosen in the launcher. If that is English, it follows the game's language when that is
+  German or Spanish.
+- **Triforge 1.15.2:** tested, along with 1.13.0 and 1.14.0.
+
+**Fixed**
+
+- **German Floor Fix:** With the German SNES ROM, Triforge shows wrong floor names, such as SK instead of 1S. The floor sign and the dungeon
+  map are right now. The fix only acts as long as Triforge has the error.
+- **Turning the GBA HUD off:** Other switches, such as the GBA inventory, no longer flip along with it.
+- **Several profiles:** A profile with its own HUD layout keeps it, even if another profile uses the GBA HUD.
+- **Together with the upcoming Broadcast Mode:** While the Broadcast HUD is shown, the GBA HUD rests completely, with no double icon and no
+  "½". If it is set to appear only in the future, the GBA HUD returns in Link's time. When another mod moves the item box, the GBA icon
+  moves with it.
+
 ## 0.10.6
 
 A small update to 0.10.5. This is still an early test version.

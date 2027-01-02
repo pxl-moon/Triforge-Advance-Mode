@@ -43,27 +43,33 @@ muestra las novedades de cada versión.
 | **Pala** | Link la conserva cuando recibe la Ocarina y cava en las cuatro direcciones. A veces encuentra un corazón, un frasco pequeño de magia o una rupia, y hay tres tesoros enterrados por ahí. |
 | **Piedras brillantes** | Cuando entras en una zona nueva, a veces brilla una piedra pequeña; en el Mundo de las Tinieblas, una calavera. Golpéala con la espada y saltarán rupias, pero tras once golpes lanza bombas encendidas. |
 | **Buceo** | Mientras nadas, pulsa el botón de la espada para sumergirte un momento. |
+| **Objetos** | El martillo aplasta arbustos y rocas pequeñas. Las flechas y la Espada Dorada rompen vasijas. El bumerán rojo corta hierba, arbustos y carteles, y el Cetro de Fuego y la linterna queman hierba y arbustos. Link encuentra el arco con diez flechas, y puedes cancelar un vuelo con la Ocarina. |
+| **Salas y zonas** | El puzle de bloques rehecho en el Palacio del Hielo, los lugares cambiados en la Torre de Ganon, las Ruinas del Pantano y la Roca de la Tortuga, y en el exterior las tumbas sobre las que Link puede saltar, el puente roto junto a la Pirámide y más. |
+| **Enemigos y jefes** | La Espada Dorada daña a Mothula, y en el combate contra Ganon se apagan las dos antorchas. Los Geldman, los Goriyas, los cuervos, los esqueletos del Palacio del Este y los árboles que escupen se comportan como en GBA. |
+| **Guardar y empezar** | La selección de partida de GBA con su música, su menú de guardado con una tercera opción, sus lugares de inicio, y sigues con los corazones que tenías al guardar. |
 | **Libro de misiones** | Los acertijos y el palacio como dos misiones secundarias en el libro de misiones de Triforge, con tu progreso y el siguiente paso. Es un extra de este mod, la versión de GBA no tiene nada parecido. |
-| **Logros** | Los 62 logros de la versión de GBA en RetroAchievements, recreados en la propia lista de logros de Triforge, con los mismos títulos y textos. Si quieres, hay además un conjunto extra con 19 difíciles. No es un conjunto oficial y no da puntos de RetroAchievements. |
+| **Logros** | Los 62 logros de la versión de GBA en RetroAchievements, recreados en la propia lista de logros de Triforge, con los mismos títulos y textos. Si quieres, hay además un conjunto extra con 19 difíciles. No es un conjunto oficial y no da puntos de RetroAchievements. El mod tiene además 27 logros propios, desde saltar sobre una tumba hasta conseguir las cuatro espadas. |
 | **Sonido** | La voz de Link, los efectos de sonido y la música de GBA. |
-| **Gráficos** | Los colores, los iconos, los números, la disposición de los indicadores, los nombres de las mazmorras y el tamaño de imagen de GBA. Con 240 x 160, la imagen queda fija en la mayoría de los combates contra jefes, como en GBA. |
+| **Gráficos** | Los colores, los iconos, los números, la disposición de los indicadores, los nombres de las mazmorras y el tamaño de imagen de GBA. Con 240 x 160, la imagen queda fija en la mayoría de los combates contra jefes, como en GBA. Las salas oscuras reciben el cono de luz de GBA, y los rayos de Agahnim oscurecen la sala en lugar de parpadear en blanco. |
 | **Pequeños detalles** | El objeto de la fuente de los deseos flota arriba y abajo, las hadas de los estanques aparecen un poco más abajo, una bomba o una flecha se eleva desde Link en el Estanque de la Felicidad, y la mano y el antebrazo de Ganon están dibujados como en GBA cuando sostiene el tridente. El mango también puede pasar por delante del hombro, lo cual es un extra de este mod. Otro extra: los dos puntos blancos bajo la cara de la bruja son marrones, como su barbilla. |
 | **Inventario** | El menú de objetos de GBA: corchetes verdes, las cuatro botellas a la vez, la pala y la Ocarina en lugares separados, y las cuatro espadas cuando estás en el palacio. |
 | **Pantalla de título** | El subtítulo dorado con la línea de copyright de GBA, la espada azul, las letras rojas con su fondo y la línea parpadeante «Press Start». |
 | **Textos** | Los textos de GBA para todo el juego, en español, inglés, francés, alemán o italiano. |
 | **Nombres** | Algunas personas, lugares y objetos se llaman de otra forma en GBA. En inglés, por ejemplo, los «wise men» pasan a ser «sages» y el «Hook Shot» pasa a ser «Hookshot». |
-| **Extras** | Un noveno punto de aterrizaje para la Ocarina sobre la Roca de la Tortuga, cuatro Like Like junto a la Pirámide, Maple en la cabaña de la bruja, carteles que puedes cortar con la Espada Maestra y un pájaro de la Ocarina que bate las alas en tres imágenes en lugar de dos. |
+| **Extras** | Un noveno punto de aterrizaje para la Ocarina sobre la Roca de la Tortuga, cuatro Like Like junto a la Pirámide, Maple en la cabaña de la bruja, carteles que puedes cortar con la Espada Maestra y un pájaro de la Ocarina que bate las alas en tres imágenes en lugar de dos. Dos correcciones de este mod: vuelve el mensaje de la sala secreta llena de rupias, que GBA había quitado (**Chris Houlihan Room Fix**), y los nombres de los pisos son correctos con la ROM alemana de SNES (**German Floor Fix**). |
 
 **Elige lo que te guste.** En la parte superior del menú del mod, un ajuste predefinido cambia todos los interruptores a la vez:
 
-- **Only New Content** (por defecto): el palacio, los acertijos del leñador, el libro de misiones, las dos tiendas, los Like Like junto a la
-  Pirámide, la pala con sus hallazgos, las piedras brillantes, la bomba o la flecha en el Estanque de la Felicidad, el buceo, el noveno
-  punto de aterrizaje, los logros, Maple, el pájaro, los carteles que se cortan, la barbilla corregida de la bruja y el subtítulo dorado de
-  la pantalla de título, con el nombre y la versión del mod en la esquina. En pantalla panorámica, el cuadro de texto también se coloca en
-  el centro. Todo lo demás queda como en el juego de Super Nintendo.
-- **GBA Mode**: además, la pantalla de título, los textos, los nombres, los colores, los gráficos, los pequeños detalles, el inventario, los
-  indicadores, el tamaño de imagen y el sonido de GBA.
-- **Custom**: tu propia mezcla. El menú cambia solo a esta opción en cuanto modificas un interruptor.
+- **Only New Content** (por defecto): lo que el juego de Super Nintendo no tiene y lo que la versión de GBA corrigió. Es decir, el palacio,
+  los acertijos del leñador, el libro de misiones, las dos tiendas, los Like Like junto a la Pirámide, la pala con sus hallazgos, las
+  piedras brillantes, la bomba o la flecha en el Estanque de la Felicidad, el buceo, el noveno punto de aterrizaje, los logros, Maple, el
+  pájaro, los carteles que se cortan, el salto sobre las tumbas, el martillo contra arbustos y rocas, la Espada Dorada contra vasijas y
+  contra Mothula, los rayos más oscuros de Agahnim, las correcciones de este mod y el subtítulo dorado de la pantalla de título, con el
+  nombre y la versión del mod en la esquina. En pantalla panorámica, el cuadro de texto también se coloca en el centro. Todo lo demás queda
+  como en el juego de Super Nintendo.
+- **GBA Mode**: además, la pantalla de título, los textos, los nombres, los colores, los gráficos, los pequeños detalles, los objetos, las
+  salas, los enemigos, el guardado, el inventario, los indicadores, el tamaño de imagen y el sonido de GBA.
+- **Custom** («Personalizado»): tu propia mezcla. El menú cambia solo a esta opción en cuanto modificas un interruptor.
 
 Los ajustes predefinidos solo cambian los interruptores de este mod. Los efectos HD propios de Triforge se quedan como los tengas. Desactívalos
 también si quieres el aspecto sencillo de GBA.
@@ -99,7 +105,7 @@ Como con cualquier mod de Triforge, también necesitas el propio Triforge, confi
    catálogo y te pide que lo confirmes.
 3. Pulsa **Install…** y marca el perfil en el que quieras usarlo.
 4. Inicia ese perfil, abre las opciones del juego, ve a la pestaña **MODS** y elige **Advance Mode**.
-5. Pulsa **Choose GBA ROM (.gba)** y selecciona tu archivo.
+5. Pulsa **Choose GBA ROM (.gba)** (en español, «Elegir ROM de GBA») y selecciona tu archivo.
 
 El mod extrae tu ROM una sola vez, lo que tarda unos dos segundos en un PC normal. Cuando actualizas el mod, lo vuelve a hacer por sí solo. No
 tienes que elegir la ROM otra vez.
@@ -108,8 +114,8 @@ tienes que elegir la ROM otra vez.
 > **No compartas la carpeta del mod una vez que hayas elegido tu ROM.** Su carpeta `roms` contiene una copia de tu ROM y los datos extraídos de
 > ella.
 
-**Quitar el mod:** si has usado **GBA Mode** o el interruptor **GBA HUD**, elige antes el ajuste **Only New Content**. Así recuperas tu propia
-disposición de los indicadores. Si quitas el mod con el GBA HUD todavía activado, los indicadores conservan la disposición de GBA.
+**Quitar el mod:** si has usado **GBA Mode** o has puesto **HUD** en GBA, elige antes el ajuste **Only New Content**. Así recuperas tu
+propia disposición de los indicadores. Si quitas el mod con el GBA HUD todavía activado, los indicadores conservan la disposición de GBA.
 
 ## Cómo entrar en el palacio
 
@@ -122,47 +128,63 @@ En GBA, el portero y el leñador también comprueban tu progreso en Four Swords.
 y la Espada Maestra ocupan su lugar.
 
 El **libro de misiones** muestra qué hacer a continuación, sin revelar las respuestas de los acertijos. Abre las opciones del juego, ve a
-**MODS** > **Advance Mode** y elige **Quest book**. Desde ahí también puedes mostrar una misión en pantalla y en el mapa.
+**MODS** > **Advance Mode** y elige **Quest book** («Libro de misiones»). Desde ahí también puedes mostrar una misión en pantalla y en el
+mapa.
 
-¿Solo quieres echar un vistazo? El menú del mod tiene un grupo llamado **Test options**. Ahí puedes hacer que el portero deje pasar a todo el
-mundo o saltar directamente al palacio.
+¿Solo quieres echar un vistazo? El menú del mod tiene un grupo llamado **Test options** («Opciones de prueba»). Ahí puedes hacer que el
+portero deje pasar a todo el mundo o saltar directamente al palacio.
 
 ## Ajustes
 
-El menú del mod está en inglés, o en alemán si tu juego está en alemán. Por eso los nombres de los grupos aparecen aquí como en el menú en inglés,
-y los interruptores están agrupados igual que allí:
+El menú del mod, sus misiones y sus logros están en inglés, alemán, español, ruso y chino simplificado. Siguen el idioma que hayas elegido
+en el lanzador de Triforge. Si es el inglés, siguen el idioma de tu juego cuando este está en alemán o en español.
+
+Los interruptores están agrupados igual que aquí, en nueve páginas, con los nombres del menú en español:
 
 | Grupo | Ajuste | Only New Content (por defecto) | GBA Mode |
 |---|---|---|---|
-| **Palace of the Four Sword** | Acceso al palacio y sus enemigos | Sí | Sí |
+| **Palacio de la Espada Cuádruple** | Acceso al palacio y sus enemigos | Sí | Sí |
 | | Jefes: su forma de luchar, sus colores y sus gráficos | Sí | Sí |
 | | Destello gris claro en enemigos y jefes, chispas que conservan su color. Si está desactivado, parpadean en color como en Super Nintendo | No | Sí |
 | | Corriente en el agua HD (requiere el agua HD de Triforge) | Sí | Sí |
-| **New abilities** | Buceo con las Aletas: no, en el palacio, en todas partes | En todas partes | En todas partes |
-| | Carteles que se cortan, piedras brillantes, Maple en la cabaña de la bruja, pájaro con tres imágenes, misiones secundarias en el libro de misiones | Sí | Sí |
-| | Maple en la tienda de magia BS (en gris: requiere Broadcast Mode, que aún no ha salido) | – | – |
-| | Noveno punto de aterrizaje de la Ocarina, conservar la pala, cavar en cuatro direcciones, hallazgos al cavar | Sí | Sí |
+| **Contenido del juego** | Buceo con las Aletas: no, en el palacio, en todas partes | En todas partes | En todas partes |
+| | Carteles que se cortan, conservar la pala, cavar en cuatro direcciones, hallazgos al cavar | Sí | Sí |
 | | Cavar tan rápido como en GBA | No | Sí |
-| | Like Like y tienda de escudos en la Pirámide, nueva tienda en el Pueblo de los Desterrados | Sí | Sí |
-| **Sound** | Voz de Link, efectos de sonido de GBA, música de GBA (en todas partes o solo en el palacio) | No | Sí |
-| **Colors and graphics** | Colores de GBA, iconos de GBA, colores de las mazmorras del Mundo de las Tinieblas, manos desnudas de Link | No | Sí |
+| | Piedras brillantes, noveno punto de aterrizaje de la Ocarina, tienda de escudos en la Pirámide, nueva tienda en el Pueblo de los Desterrados, bomba o flecha en el Estanque de la Felicidad | Sí | Sí |
+| | Maple en la cabaña de la bruja, Like Like en la Pirámide, misiones secundarias en el libro de misiones | Sí | Sí |
+| | Maple en la tienda de magia BS (en gris: requiere Broadcast Mode, que aún no ha salido) | – | – |
+| | Selección de partida, menú de guardado y lugares de inicio de GBA, y conservar los corazones | No | Sí |
+| **Contenido del juego > Objetos** | Magia al encontrar un objeto mágico, arco con diez flechas, el ataque giratorio corta la hierba bajo Link, el martillo aplasta arbustos y rocas, la Espada Dorada rompe vasijas, cancelar el vuelo de la Ocarina | Sí | Sí |
+| | Las flechas y los Polvos Mágicos rompen vasijas, el bumerán rojo corta, el fuego quema hierba y arbustos, la linterna daña a los enemigos, daño de las armas de GBA, el Ataque Huracán salta por los bordes | No | Sí |
+| **Contenido del juego > Salas y zonas** | Cementerio: saltar sobre las tumbas, paso regular en las escaleras de la Torre de Ganon, Chris Houlihan Room Fix | Sí | Sí |
+| | Puzle de bloques rehecho en el Palacio del Hielo; cambios en la Torre de Ganon, las Ruinas del Pantano, la Roca de la Tortuga y la sala secreta; en el exterior, bordes junto a las copas de los árboles, puente roto junto a la Pirámide, cabaña de la bruja, gallina del pueblo, rey Zora y rupias rojas en los árboles | No | Sí |
+| **Contenido del juego > Comportamiento de los enemigos** | Mothula: la Espada Dorada funciona, Ganon: se apagan las dos antorchas | Sí | Sí |
+| | Sin objetos mientras muere un jefe; Geldman, Goriyas, esqueletos que surgen, cuervos del Mundo de la Luz y árboles que escupen como en GBA | No | Sí |
+| **Pantalla** | **HUD**: Original o GBA (y Broadcast, cuando esté instalado el futuro Broadcast Mode) | Original | GBA |
+| | Números, iconos e inventario de GBA, nombres de las mazmorras (**Nameplates**), pisos como en GBA | No | Sí |
+| | Palabra sobre los corazones | Sí | No |
+| | German Floor Fix: nombres de piso correctos con la ROM alemana de SNES | Sí | Sí |
+| | Tamaño de imagen de GBA: 240 x 160, o más grande con 336 x 224 | No | 240 x 160 |
+| | Cursor de GBA en el inventario de SNES, rellenar el espacio negro junto a las salas estrechas en pantalla panorámica | No | No |
+| **Gráficos y colores** | Colores de GBA, colores de las mazmorras del Mundo de las Tinieblas, manos desnudas de Link | No | Sí |
 | | Fuera del palacio: destello gris claro en los enemigos golpeados, chispas que conservan su color | No | Sí |
-| | Bomba o flecha en el Estanque de la Felicidad | Sí | Sí |
+| | Pájaro con tres imágenes | Sí | Sí |
 | | Objeto flotante en la fuente de los deseos, hadas de los estanques más abajo, brazo de Ganon con el tridente | No | Sí |
 | | Mango corregido de Ganon, solo junto con su brazo con el tridente | Sí, en cuanto el brazo está activado | No |
 | | Barbilla corregida de la bruja | Sí | No |
-| **Title screen** | Subtítulo dorado con la línea de copyright de GBA, nombre y versión del mod abajo a la izquierda | Sí | Sí |
-| | Espada de GBA, línea «Press Start», letras rojas y fondo | No | Sí |
-| **Texts** | Cuadro de texto en el centro, en pantalla panorámica y en la imagen alta | Sí | Sí |
-| | Textos de GBA: solo el contenido nuevo o todo el juego | Solo el contenido nuevo | Todo el juego |
+| **Gráficos y colores > Pequeñas diferencias visuales** | Los rayos de Agahnim oscurecen la sala, su barrera no parpadea, el mapa del mundo no se inclina en el borde | Sí | Sí |
+| | Cono de luz en las salas oscuras, Superbomba que late y crece, nubes en el mapa del Mundo de las Tinieblas, símbolo del Palacio del Este, lanzas en la introducción y las demás pequeñas diferencias | No | Sí |
+| | Destello blanco del Medallón de la Helada | No | No |
+| **Música y sonido** | Voz de Link, efectos de sonido de GBA, música de GBA (en todas partes o solo en el palacio) | No | Sí |
+| | El tema del hada sigue sonando; sonidos para los portales bajo rocas, los objetos de los árboles y las caídas en agujeros | Sí | Sí |
+| | Música del mundo exterior en la biblioteca, al sur de Kakariko y en la herrería; música de la selección de partida; pasos en el pantano que suenan a agua | No | Sí |
+| **Textos y nombres** | Textos de GBA: solo el contenido nuevo o todo el juego | Solo el contenido nuevo | Todo el juego |
 | | Nombres cambiados, uses los textos que uses: en conversaciones y carteles en inglés y alemán, en el inventario en todos los idiomas de tu ROM | No | Sí |
-| **HUD** | GBA HUD, números de GBA, nombres de las mazmorras (**Nameplates**) | No | Sí |
-| | Palabra sobre los corazones | Sí | No |
-| | Inventario de GBA | No | Sí |
-| | Corchetes verdes de GBA en el inventario de SNES en lugar del círculo | No | No |
-| **Screen** | Tamaño de imagen de GBA: 240 x 160, o más grande con 336 x 224 | No | 240 x 160 |
-| | Rellenar el espacio negro junto a las salas estrechas en pantalla panorámica | No | No |
-| **Achievements** | Conjunto de GBA con 62 logros | Sí | Sí |
+| | Cuadro de texto en el centro, en pantalla panorámica y en la imagen alta | Sí | Sí |
+| | Velocidad de texto de GBA | No | Sí |
+| **Pantalla de título** | Subtítulo dorado con la línea de copyright de GBA, nombre y versión del mod abajo a la izquierda | Sí | Sí |
+| | Espada de GBA, línea «Press Start», letras rojas y fondo | No | Sí |
+| **Logros** | Conjunto de GBA con 62 logros y los 27 logros propios de este mod | Sí | Sí |
 | | Conjunto extra con 19 logros difíciles | No | No |
 
 La música de GBA ocupa unos 150 MB. El mod la crea a partir de tu ROM en segundo plano la primera vez que la activas o eliges GBA Mode, así que
@@ -177,17 +199,18 @@ puedes seguir jugando.
 | Textos y nombres de las mazmorras | El desarrollo del final, las piedras brillantes y los pequeños detalles en la fuente, en el estanque y en Ganon |
 | Efectos de sonido, voz y música | La corriente visible en el agua HD, que no existe en GBA |
 | La casa y las frases de la nueva tienda, el inventario, las imágenes de Link al cavar | Cómo funcionan las tiendas y la pala, y dónde están los muebles en la nueva tienda |
-| Los iconos de los logros | Las condiciones de los logros |
+| Las salas y zonas cambiadas, la selección de partida, los nombres de los pisos | Cómo se comportan los objetos y los enemigos, el menú de guardado, el cono de luz en las salas oscuras |
+| Los iconos de los 62 + 19 logros | Las condiciones de los logros |
 
 Los nombres cambiados del inventario salen de tu ROM. Para las conversaciones y los carteles, el código del mod contiene una breve lista de
-palabras, como «wise men» y «sages». No contiene ningún diálogo del juego. Los títulos y textos de los logros tampoco son del juego: proceden del
-conjunto de RetroAchievements.
+palabras, como «wise men» y «sages». No contiene ningún diálogo del juego. Los títulos y textos de los logros tampoco son del juego:
+proceden del conjunto de RetroAchievements, y los 27 propios se escribieron para el mod.
 
 ## Compatibilidad
 
 - Necesita **Triforge 1.13.0 o posterior**. Las versiones anteriores no pueden cargar el mod (necesita la API de mods 14.42).
-- Probado solo en **Windows**: durante el desarrollo, sobre todo con Triforge 1.11.0; la versión actual, 0.10.6, con 1.13.0 y brevemente con
-  1.14.0.
+- Probado solo en **Windows**: durante el desarrollo, sobre todo con Triforge 1.11.0; la versión actual, 0.11.2, con 1.13.0, 1.14.0 y
+  1.15.2.
 - El **multijugador** no está probado.
 - Aún no está probado en Linux, macOS ni Android. Si lo pruebas ahí, cuéntanos qué tal va en los [issues](../../issues).
 - Probado sobre todo con la ROM europea. Las ROM estadounidense y japonesa solo se han probado en parte, nunca durante toda la aventura.
@@ -196,14 +219,16 @@ conjunto de RetroAchievements.
 
 ## Errores conocidos
 
-Estos son los problemas conocidos de la versión actual, 0.10.6:
+Estos son los problemas conocidos de la versión actual, 0.11.2:
 
 - **Versión de prueba temprana:** los cambios se han comprobado en pruebas sueltas, pero esta versión todavía no se ha jugado entera de una vez.
   Usa una segunda partida guardada.
 - Las partes más nuevas solo se han comprobado en esas pruebas, no jugando con normalidad: todo lo nuevo desde la 0.10.0, los logros, el
   Ataque Huracán contra los cuatro Links, cavar más allá del límite con la zona vecina y el cuadro de texto en el centro.
-- Hasta ahora solo se han desbloqueado 22 de los 81 logros en las pruebas. Si alguno no se te desbloquea, avísanos.
-- Triforge corta diez textos largos de logros en su lista con «…».
+- Hasta ahora no se han desbloqueado todos los 108 logros en las pruebas. Si alguno no se te desbloquea, avísanos.
+- Triforge corta algunos textos largos de logros en su lista con «…».
+- Con el HUD de GBA, la «Y» de la opción de Triforge «A Y beside the first item» se queda a la izquierda en lugar de junto al recuadro del
+  objeto.
 - Efectos de sonido de GBA: lo que pasa fuera de la pantalla suena tan fuerte como dentro. En GBA, allí suena más bajo.
 
 ## Limitaciones conocidas
@@ -217,13 +242,13 @@ Estos son los problemas conocidos de la versión actual, 0.10.6:
 - Los sonidos continuos, como la lluvia y las cascadas, quedan como en Super Nintendo.
 - Con los colores de GBA, la niebla del Bosque de Osamentas y del Bosque Perdido solo se aclara si la opción **Open world** de Triforge está
   desactivada.
-- Los relámpagos de los combates contra jefes y el Medallón de la Helada parpadean como en Super Nintendo.
+- Los lugares de inicio de GBA solo saben dónde guardaste si la partida se guardó con la versión 0.11 o posterior.
 - Los logros no tienen conexión con RetroAchievements. Si tu perfil usa RetroAchievements, quedan en pausa. Triforge ya tiene muchos de los mismos
   objetivos, así que a veces verás dos avisos.
 - Faltan once logros del conjunto extra. Necesitan fallos del juego original o no se han podido recrear de forma fiable.
 - El inventario de GBA muestra los botones que usas en Triforge (Y y A), no los de GBA (A y R).
 - El palacio no está disponible en Parallel Worlds ni en Parallel Remodel, porque su pirámide es distinta.
-- No incluido: Four Swords y la sala modificada del Palacio del Hielo.
+- No incluido: Four Swords.
 
 ## Informar de un problema
 

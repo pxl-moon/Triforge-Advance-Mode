@@ -1,0 +1,2355 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh-CN\n"
+
+#. menu label
+msgid "As in your SNES game"
+msgstr "与你的 SNES 版相同"
+
+#. menu label
+msgid "SNES Japan (star)"
+msgstr "SNES 日版（星形）"
+
+#. menu help
+msgid "No GBA ROM chosen yet."
+msgstr "尚未选择 GBA ROM。"
+
+#. menu label
+msgid "Quest book"
+msgstr "任务日志"
+
+#. menu help
+msgid "ROM recognized ({0}). The palace only exists in the standard game, not in {1}."
+msgstr "已识别 ROM（{0}）。神殿仅存在于标准版游戏中，{1} 中没有。"
+
+#. menu help
+msgid "ROM recognized ({0}). The palace is ready."
+msgstr "已识别 ROM（{0}）。神殿已准备就绪。"
+
+#. menu help
+msgid "The palace could not be read from the ROM."
+msgstr "无法从 ROM 中读取神殿。"
+
+#. menu help
+msgid "This is not A Link to the Past & Four Swords for the GBA."
+msgstr "这不是 GBA 版的 A Link to the Past & Four Swords。"
+
+#. menu help
+msgid "This ROM has been changed or is unknown.\nIts checksum (SHA-1): {0}\nOnly these three versions work, unchanged:\n"
+msgstr "此 ROM 已被修改或无法识别。\n其校验和（SHA-1）：{0}\n仅支持以下三个未经修改的版本：\n"
+
+#. menu help
+msgid "Making the GBA sounds from your ROM: {0} of {1}"
+msgstr "正在用你的 ROM 生成 GBA 声音：{0} / {1}"
+
+#. menu label
+msgid "Early test"
+msgstr "早期测试版"
+
+#. menu label
+msgid "The four swords: {0} of 4"
+msgstr "四把剑：{0} / 4"
+
+#. menu label
+msgid "Choose GBA ROM (.gba)"
+msgstr "选择 GBA ROM（.gba）"
+
+#. menu label
+msgid "Your GBA ROM"
+msgstr "你的 GBA ROM"
+
+#. menu help
+msgid "A Link to the Past & Four Swords from Europe, the USA or Japan. It is unpacked once and then stays in the mod's folder, on your device only."
+msgstr "欧版、美版或日版的 A Link to the Past & Four Swords。ROM 只需解包一次，之后便保存在模组的文件夹中，且仅保存在你的设备上。"
+
+#. menu label
+msgid "GBA version"
+msgstr "GBA 版本"
+
+#. menu label
+msgid "None"
+msgstr "无"
+
+#. menu help
+msgid "Which of your unpacked GBA ROMs the mod uses. The versions differ mostly in language and texts."
+msgstr "模组使用哪一个已解包的 GBA ROM。各版本的差别主要在于语言和文本。"
+
+#. menu label
+msgid "Preset"
+msgstr "预设"
+
+#. menu label
+msgid "Custom"
+msgstr "自定义"
+
+#. menu help
+msgid "Only New Content: everything the SNES game doesn't have, plus the bugs the GBA version fixed; the rest stays as it was. This includes the palace, the lumberjack, diving, Maple, the bird, cut signs, sparkling rocks, the shovel next to the flute, digging in four directions, the bomb or arrow at the Pond of Happiness, both new shops, side quests, achievements, the golden subtitle on the title screen and the witch's chin fix. GBA Mode: also picture, texts and sound as on the GBA. Custom: your own choice. It applies by itself as soon as you change a switch."
+msgstr "Only New Content：包含 SNES 版没有的所有内容，以及 GBA 版已修正的错误，其余保持原样。其中包括神殿、伐木工、潜水、梅普尔、小鸟、可砍碎的告示牌、闪光的石头、与笛子并存的铲子、向四个方向挖掘、幸福池的炸弹或箭矢、两家新商店、支线任务、成就、标题画面的金色副标题以及女巫下巴修正。GBA Mode：在此基础上，画面、文本和声音也与 GBA 版一致。自定义：你自己的选择。只要更改任意一个开关，就会自动切换到此项。"
+
+#. menu label
+msgid "Palace of the Four Sword"
+msgstr "四剑神殿"
+
+#. menu help
+msgid "The palace in the Dark World with its enemies and bosses."
+msgstr "黑暗世界中的神殿，以及其中的敌人和头目。"
+
+#. menu label
+msgid "Game content"
+msgstr "游戏内容"
+
+#. menu help
+msgid "What the SNES game does not have or does differently: abilities, places, shops, people."
+msgstr "SNES 版没有或有所不同的内容：能力、地点、商店、人物。"
+
+#. menu label
+msgid "Display"
+msgstr "显示"
+
+#. menu help
+msgid "HUD, inventory, names on screen and screen size."
+msgstr "HUD、道具栏、画面上的名称以及画面尺寸。"
+
+#. menu label
+msgid "Graphics and colors"
+msgstr "画面与配色"
+
+#. menu help
+msgid "Colors and graphics as on the GBA. Each has its own switch."
+msgstr "与 GBA 版一致的配色和图像。每一项都可单独开关。"
+
+#. menu label
+msgid "Music and sound"
+msgstr "音乐与音效"
+
+#. menu help
+msgid "Link's voice, sound effects and music from the GBA. Each has its own switch."
+msgstr "来自 GBA 版的林克语音、音效和音乐。每一项都可单独开关。"
+
+#. menu label
+msgid "Texts and names"
+msgstr "文本与名称"
+
+#. menu help
+msgid "Which texts come from your ROM and where the text box is."
+msgstr "哪些文本取自你的 ROM，以及文本框的位置。"
+
+#. menu label
+msgid "Title screen"
+msgstr "标题画面"
+
+#. menu help
+msgid "The GBA's lettering, sword and start line for the title screen. Shown the next time the title appears."
+msgstr "GBA 版标题画面的文字、剑和开始提示。下次出现标题画面时即可看到。"
+
+#. menu label
+msgid "Achievements"
+msgstr "成就"
+
+#. menu help
+msgid "The achievements are in Triforge's own list. No account and no points."
+msgstr "这些成就列在 Triforge 自己的成就列表中。无需账号，也没有点数。"
+
+#. menu label
+msgid "Test options"
+msgstr "测试选项"
+
+#. menu help
+msgid "Shortcuts for trying things out."
+msgstr "方便试玩的快捷跳转。"
+
+#. menu label
+msgid "Access to the palace"
+msgstr "可进入神殿"
+
+#. menu help
+msgid "On: the opening in the pyramid leads into the palace. The doorkeeper only lets Link pass once Ganon is beaten and the lumberjack's ten riddles are solved. Off: the opening is there but leads nowhere."
+msgstr "开启：金字塔的洞口通往神殿。只有在击败加侬并解开伐木工的十个谜语之后，守门人才会放林克通过。关闭：洞口仍在，但哪里也去不了。"
+
+#. menu label
+msgid "Enemies in the palace"
+msgstr "神殿中的敌人"
+
+#. menu help
+msgid "The enemies stand where your ROM puts them, including the GBA's Like Like. Takes effect the next time you enter a room."
+msgstr "敌人的位置与你的 ROM 中一致，其中也包括 GBA 版的莱克莱克。下次进入房间时生效。"
+
+#. menu label
+msgid "   Hits flash light gray"
+msgstr "   受击时闪浅灰色"
+
+#. menu help
+msgid "Enemies hit in the palace briefly turn light gray, as on the GBA. Off: they flash in many colors, as on the SNES. Unless you choose, it is on only with GBA colors. The bosses have their own switch."
+msgstr "神殿中的敌人受击时，会像 GBA 版一样短暂变成浅灰色。关闭：像 SNES 版一样闪烁多种颜色。若你未自行选择，则仅在使用 GBA 配色时开启。头目另有单独的开关。"
+
+#. menu label
+msgid "   Sparks keep their color"
+msgstr "   电火花颜色不变"
+
+#. menu help
+msgid "The sparks in the palace are turquoise and stay that way, as on the GBA. Off: they change color quickly, as on the SNES. Unless you choose, it is on only with GBA colors."
+msgstr "神殿中的电火花像 GBA 版一样始终为青绿色。关闭：像 SNES 版一样快速变色。若你未自行选择，则仅在使用 GBA 配色时开启。"
+
+#. menu label
+msgid "   Bosses fight as on the GBA"
+msgstr "   头目战与 GBA 版相同"
+
+#. menu help
+msgid "The four bosses fight as in the GBA palace: Blind poses as Link's uncle, there are three Mothulas, Arrghus is electrified, the Helmasaur King's mask grows back. Off: they fight as on the SNES. Takes effect the next time you enter the room."
+msgstr "四个头目的战斗方式与 GBA 版神殿相同：盲人假扮成林克的叔叔，摩斯拉有三只，阿古斯带电，海尔玛索王的面具会再生。关闭：战斗方式与 SNES 版相同。下次进入该房间时生效。"
+
+#. menu label
+msgid "   Bosses: GBA colors and graphics"
+msgstr "   头目：GBA 配色与图像"
+
+#. menu help
+msgid "The Helmasaur King is green, Arrghus is orange with jellyfish instead of puffs, Blind is turquoise. They are as bright as on the GBA only with GBA colors. Off: the bosses look as in the SNES game."
+msgstr "海尔玛索王为绿色，阿古斯为橙色，周围是水母而不是绒球，盲人为青绿色。只有使用 GBA 配色时，它们才会像 GBA 版那样明亮。关闭：头目的外观与 SNES 版相同。"
+
+#. menu label
+msgid "   Bosses flash light gray"
+msgstr "   头目受击和死亡时闪浅灰色"
+
+#. menu help
+msgid "The Helmasaur King, Arrghus, Mothula and Blind turn light gray when hit and when they die, as on the GBA. Off: they flash in many colors, like the other bosses in the game. Unless you choose, it is on only with GBA colors."
+msgstr "海尔玛索王、阿古斯、摩斯拉和盲人在受击和死亡时，会像 GBA 版一样变成浅灰色。关闭：像游戏中的其他头目一样闪烁多种颜色。若你未自行选择，则仅在使用 GBA 配色时开启。"
+
+#. menu label
+msgid "Current in HD water"
+msgstr "HD 水面中的水流"
+
+#. menu help
+msgid "In the palace's water room, the water pulls Link down. On: HD water also shows how strongly; it is weaker while the torch is lit. Only with Triforge's HD water."
+msgstr "在神殿的水房中，水流会把林克往下拉。开启：HD 水面也会显示水流的强弱；火把点燃时水流较弱。仅在使用 Triforge 的 HD 水面时有效。"
+
+#. menu label
+msgid "Abilities"
+msgstr "能力"
+
+#. menu label
+msgid "Diving with the flippers"
+msgstr "用脚蹼潜水"
+
+#. menu label
+msgid "Off"
+msgstr "关闭"
+
+#. menu label
+msgid "In the palace"
+msgstr "神殿内"
+
+#. menu label
+msgid "Everywhere"
+msgstr "所有地方"
+
+#. menu help
+msgid "Press B (sword) while swimming: Link ducks under water for a moment, as on the GBA, and nothing hits him. With A he swims without diving. Everywhere: outside too, which the SNES game does not have."
+msgstr "游泳时按 B（剑）：林克会像 GBA 版一样短暂潜入水下，期间不会受到任何攻击。按 A 则只游泳，不潜水。所有地方：室外也可以潜水，SNES 版没有这一功能。"
+
+#. menu label
+msgid "Cutting signs"
+msgstr "砍碎告示牌"
+
+#. menu help
+msgid "As on the GBA: from the Master Sword on, Link cuts signs with his sword, also while spinning or dashing. The Fighter's Sword is not enough. The SNES game does not have this."
+msgstr "与 GBA 版相同：从大师之剑起，林克可以用剑砍碎告示牌，回旋斩和冲刺时也可以。战士之剑则不行。SNES 版没有这一功能。"
+
+#. menu label
+msgid "Keep the shovel"
+msgstr "保留铲子"
+
+#. menu help
+msgid "As on the GBA, Link keeps the shovel when he gets the flute. If he already has the flute, the shovel is back at once. In the GBA inventory it has its own place; in the SNES game's inventory it is on the page after the last item. If the mod \"Keep The Shovel\" is running, that mod takes care of it."
+msgstr "与 GBA 版相同，林克得到笛子后仍会保留铲子。如果他已经有了笛子，铲子会立即回到手中。在 GBA 道具栏中，铲子有自己的位置；在 SNES 版的道具栏中，它位于最后一件道具之后的那一页。如果“Keep The Shovel”模组正在运行，则由该模组负责。"
+
+#. menu label
+msgid "Digging in four directions"
+msgstr "向四个方向挖掘"
+
+#. menu help
+msgid "As on the GBA, Link also digs up and down, where he is looking, with pictures of his own from your ROM. In the SNES game he only ever digs to his left or right. If the mod \"Keep the Shovel\" is running, it takes over."
+msgstr "与 GBA 版相同，林克也能面朝上方或下方挖掘，并使用你 ROM 中的专用图像。在 SNES 版中，他只会在自己的左侧或右侧挖掘。如果“Keep the Shovel”模组正在运行，则由该模组负责。"
+
+#. menu label
+msgid "Finds while digging"
+msgstr "挖掘时的收获"
+
+#. menu help
+msgid "As on the GBA, a heart, a small magic jar or a rupee sometimes pops out of the earth, and in three places a whole pile of rupees lies buried once. In the SNES game only the digging game has finds. If the mod \"Keep the Shovel\" is running, its finds apply, plus our three piles."
+msgstr "与 GBA 版相同，挖掘时土里有时会蹦出一颗心、一个小魔力瓶或一枚卢比；另有三处各埋着一大堆卢比，只能挖到一次。在 SNES 版中，只有挖掘小游戏才能挖到东西。如果“Keep the Shovel”模组正在运行，则以该模组的收获为准，再加上我们的三堆卢比。"
+
+#. menu label
+msgid "Digging as fast as on the GBA"
+msgstr "挖掘速度与 GBA 版相同"
+
+#. menu help
+msgid "Link finishes a hole a little faster, in 29 instead of 41 frames."
+msgstr "林克挖一个洞会稍快一些，只需 29 帧，而不是 41 帧。"
+
+#. menu label
+msgid "Items"
+msgstr "道具"
+
+#. menu help
+msgid "What Link's items do differently on the GBA."
+msgstr "林克的道具在 GBA 版中的不同之处。"
+
+#. menu label
+msgid "Places and shops"
+msgstr "地点与商店"
+
+#. menu label
+msgid "Sparkling rocks"
+msgstr "闪光的石头"
+
+#. menu help
+msgid "As on the GBA: when Link walks into a new area, a small light rock sometimes sparkles, in the Dark World a skull. Every sword strike makes rupees pop out, and after eleven hits lit bombs. The SNES game does not have this."
+msgstr "与 GBA 版相同：林克走进新区域时，有时会有一块浅色的小石头在闪光，在黑暗世界则是一个骷髅头。每次用剑击打都会蹦出卢比，击中十一次后则会蹦出点燃的炸弹。SNES 版没有这一内容。"
+
+#. menu label
+msgid "Ninth flute landing place"
+msgstr "笛子的第九个降落点"
+
+#. menu help
+msgid "The flute's bird also takes Link to the mountain above Turtle Rock, as on the GBA. The place is on the map once Turtle Rock in the Dark World is open."
+msgstr "与 GBA 版相同，笛子唤来的小鸟也能带林克飞到龟岩上方的山上。黑暗世界的龟岩开启后，地图上就会出现该地点。"
+
+#. menu label
+msgid "Shield shop at the pyramid"
+msgstr "金字塔旁的盾牌店"
+
+#. menu help
+msgid "The shop beside the pyramid sells shields, as on the GBA: the small one for 50 rupees and the Red Shield for 500. If a Like Like has eaten your Mirror Shield, you get it back here for 100, and the Red Shield costs only 70. In the SNES game this shop has the Red Shield, a bee and arrows."
+msgstr "与 GBA 版相同，金字塔旁的商店出售盾牌：小盾 50 卢比，红盾 500 卢比。如果莱克莱克吃掉了你的镜盾，可以在这里花 100 卢比取回，而且红盾只需 70 卢比。在 SNES 版中，这家店出售红盾、蜜蜂和箭矢。"
+
+#. menu label
+msgid "New shop in the Village of Outcasts"
+msgstr "弃民之村的新商店"
+
+#. menu help
+msgid "As on the GBA, a house stands in the village where the SNES game has only ruins. It sells a bee for 8 and a fairy for 77 rupees. The owner sells the golden bee only after you have shown him one yourself, then for 88. House and furniture stand as in your ROM."
+msgstr "与 GBA 版相同，村里有一栋房子，而 SNES 版中那里只有废墟。店里出售 8 卢比的蜜蜂和 77 卢比的妖精。只有先给店主看过你自己的黄金蜜蜂，他才会出售黄金蜜蜂，售价 88 卢比。房屋和陈设与你的 ROM 中一致。"
+
+#. menu label
+msgid "Pond of Happiness: bomb or arrow"
+msgstr "幸福池：炸弹或箭矢"
+
+#. menu help
+msgid "When the fairy at the Pond of Happiness lets Link carry more bombs or arrows, a bomb or an arrow rises from him after the talk, as on the GBA, with the item fanfare."
+msgstr "幸福池的妖精让林克能携带更多炸弹或箭矢时，对话结束后会像 GBA 版一样，从他身上升起一枚炸弹或一支箭，并响起获得道具的旋律。"
+
+#. menu label
+msgid "Rooms and areas"
+msgstr "房间与区域"
+
+#. menu help
+msgid "Rooms and spots that are built differently on the GBA. Each takes effect the next time you enter."
+msgstr "GBA 版中构造不同的房间和地点。每一处都会在你下次进入时生效。"
+
+#. menu label
+msgid "People and enemies"
+msgstr "人物与敌人"
+
+#. menu label
+msgid "Maple in the witch's hut"
+msgstr "魔法店里的梅普尔"
+
+#. menu help
+msgid "Maple sits behind the counter of the witch's hut, as on the GBA. Her picture comes from your ROM; what is for sale and how it works stay the same. The switch also applies in Broadcast Mode. If that is not installed, the line below stays gray."
+msgstr "梅普尔会像 GBA 版一样坐在魔法店的柜台后面。她的图像来自你的 ROM，出售的商品和流程保持不变。此开关在 Broadcast Mode 中同样有效。如果未安装该模组，下方的选项会保持灰色。"
+
+#. menu label
+msgid "   Maple in the BS magic shop"
+msgstr "   BS 魔法店里的梅普尔"
+
+#. menu help
+msgid "On: Maple also stands in the future's magic shop. Off: the broadcast's assistant stays there, and Maple is only in your time. Requires Broadcast Mode to be installed."
+msgstr "开启：梅普尔也会出现在未来的魔法店里。关闭：那里仍是广播版的女助手，梅普尔只出现在你的时代。需要安装 Broadcast Mode。"
+
+#. menu label
+msgid "Like Likes at the pyramid"
+msgstr "金字塔旁的莱克莱克"
+
+#. menu help
+msgid "Four Like Likes creep about to the left of the Dark World's pyramid, as on the GBA. They hold Link and eat his shield. Applies the next time you enter the area. The SNES game does not have them."
+msgstr "与 GBA 版相同，黑暗世界的金字塔左侧有四只莱克莱克在爬行。它们会缠住林克并吃掉他的盾牌。下次进入该区域时生效。SNES 版中没有它们。"
+
+#. menu label
+msgid "Enemy behavior"
+msgstr "敌人行为"
+
+#. menu help
+msgid "What enemies and bosses do differently on the GBA."
+msgstr "敌人和头目在 GBA 版中的不同之处。"
+
+#. menu label
+msgid "Saving and starting"
+msgstr "保存与开始"
+
+#. menu label
+msgid "GBA file select"
+msgstr "GBA 存档选择画面"
+
+#. menu help
+msgid "Choose, copy, erase and name files on the GBA's screen. Right on a file opens Triforge's options. Saving, copying and erasing is still done by Triforge itself."
+msgstr "在 GBA 版的画面中选择、复制、删除存档以及为其命名。在存档上按右可打开 Triforge 的选项。保存、复制和删除仍由 Triforge 本身完成。"
+
+#. menu label
+msgid "GBA save menu"
+msgstr "GBA 保存菜单"
+
+#. menu help
+msgid "Select opens three entries as on the GBA: continue, save, sleep. After saving you can go on or quit. Sleep turns the screen dark until you hold Select, L and R together. Triforge's options then open with Escape, or with Select in the item menu. Off: Select opens the options as usual."
+msgstr "按 Select 会像 GBA 版一样打开三个选项：继续、保存、休眠。保存后可以继续游玩或退出。休眠会让画面变暗，直到你同时按住 Select、L 和 R。此时 Triforge 的选项改为按 Escape 打开，或在道具菜单中按 Select 打开。关闭：Select 照常打开选项。"
+
+#. menu label
+msgid "GBA starting places"
+msgstr "GBA 起始地点"
+
+#. menu help
+msgid "When you go on, the game asks as on the GBA: where you saved, Link's house or the sanctuary; in the Dark World where you saved or the pyramid. Where you saved is the spot where you entered the area, in a dungeon its entrance. For games saved with version 0.11 or later. Off: house, sanctuary, mountain cave, and always the pyramid."
+msgstr "继续游戏时，会像 GBA 版一样询问起始地点：保存地点、林克的家或教会；在黑暗世界则为保存地点或金字塔。保存地点是指你进入该区域时的位置，在迷宫中则为其入口。适用于用 0.11 或更高版本保存的存档。关闭：林克的家、教会、山洞，在黑暗世界则始终为金字塔。"
+
+#. menu label
+msgid "Keep your hearts"
+msgstr "保留心数"
+
+#. menu help
+msgid "After saving and quitting Link starts with the hearts he had when he saved, as on the GBA. Off: the game sets them back as on the SNES, to ten at most."
+msgstr "保存并退出后，林克会像 GBA 版一样，以保存时的心数重新开始。关闭：游戏会像 SNES 版一样重置心数，最多为十颗。"
+
+#. menu label
+msgid "Side quests in the quest book"
+msgstr "任务日志中的支线任务"
+
+#. menu help
+msgid "The lumberjack's riddles and the palace are in the quest book as soon as they are open. You find the book on the mod's page, below \"Advance Mode\". There you can also show a quest on the HUD and the map."
+msgstr "伐木工的谜语和神殿一经开放，就会出现在任务日志中。你可以在模组页面的“Advance Mode”下方找到任务日志，也可以在那里让任务显示在 HUD 和地图上。"
+
+#. menu help
+msgid "Original: the HUD of the SNES game. GBA: magic, supplies, hearts without the word above them, item, in the GBA's order. The mod uses Triforge's option to move the HUD for this; afterwards your own positions come back."
+msgstr "Original：SNES 版的 HUD。GBA：按 GBA 版的顺序显示魔力、物资、上方不带文字的心和道具。模组会为此使用 Triforge 的“移动 HUD”选项；之后会恢复你自己设置的位置。"
+
+#. menu help
+msgid " Broadcast: the HUD from Broadcast Mode. That mod also sets in which time it applies; elsewhere your usual HUD stays."
+msgstr " Broadcast：来自 Broadcast Mode 的 HUD。它在哪个时代生效也由该模组设置；其他情况下仍使用你平常的 HUD。"
+
+#. menu label
+msgid "   Width of the GBA HUD"
+msgstr "   GBA HUD 的宽度"
+
+#. menu label
+msgid "As on the GBA"
+msgstr "与 GBA 版相同"
+
+#. menu label
+msgid "Wide"
+msgstr "宽幅"
+
+#. menu help
+msgid "As on the GBA: in the middle of the screen. 4:3: as wide as the SNES picture. Wide: out to the edges of the screen. Widescreen only."
+msgstr "与 GBA 版相同：位于画面中央。4:3：与 SNES 画面同宽。宽幅：一直延伸到屏幕边缘。仅限宽屏。"
+
+#. menu label
+msgid "Word above the hearts"
+msgstr "心上方的文字"
+
+#. menu help
+msgid "Without it, the hearts move up. The GBA has none; for the GBA HUD, your choice is remembered separately."
+msgstr "不显示文字时，心会向上移动。GBA 版没有这段文字；使用 GBA HUD 时，你的选择会单独记忆。"
+
+#. menu label
+msgid "GBA numbers"
+msgstr "GBA 数字"
+
+#. menu help
+msgid "The numbers for rupees, bombs, arrows and keys, straight and bold as on the GBA, plus the ½ above the magic meter. They come from your ROM and work with any HUD layout."
+msgstr "卢比、炸弹、箭矢和钥匙的数字像 GBA 版一样笔直粗壮，魔力槽上方还有 ½。它们来自你的 ROM，可与任意 HUD 布局搭配。"
+
+#. menu label
+msgid "GBA icons"
+msgstr "GBA 图标"
+
+#. menu help
+msgid "The colors of the items in the inventory and the HUD: hammer, Magic Powder and shovel yellow, the boots red, the arrow golden with blue feathers."
+msgstr "道具栏和 HUD 中道具的颜色：锤子、魔法粉和铲子为黄色，靴子为红色，箭为金色并带有蓝色羽毛。"
+
+#. menu label
+msgid "GBA inventory"
+msgstr "GBA 道具栏"
+
+#. menu help
+msgid "The inventory as on the GBA: shovel and flute have their own places, all four bottles stand in one column, green brackets mark your choice. Pictures, names and words come from your ROM. The letters on the left are the buttons you press in this game. Off: the inventory of the SNES game."
+msgstr "与 GBA 版相同的道具栏：铲子和笛子各有自己的位置，四个瓶子排成一列，绿色括号标示当前选择。图像、名称和文字来自你的 ROM。左侧的字母是你在本游戏中所按的按键。关闭：使用 SNES 版的道具栏。"
+
+#. menu label
+msgid "   GBA cursor in the SNES inventory"
+msgstr "   SNES 道具栏使用 GBA 光标"
+
+#. menu help
+msgid "In the inventory of the SNES game, the GBA's green brackets mark your choice instead of the circle. The GBA inventory always has them."
+msgstr "在 SNES 版的道具栏中，用 GBA 版的绿色括号代替圆圈来标示当前选择。GBA 道具栏始终使用绿色括号。"
+
+#. menu label
+msgid "Nameplates"
+msgstr "显示迷宫名称"
+
+#. menu help
+msgid "When you enter a dungeon, its name appears on screen, as on the GBA. The text comes from your ROM."
+msgstr "进入迷宫时，画面上会像 GBA 版一样显示迷宫的名称。文字来自你的 ROM。"
+
+#. menu label
+msgid "GBA screen size"
+msgstr "GBA 画面尺寸"
+
+#. menu label
+msgid "New (336 x 224)"
+msgstr "新版（336 x 224）"
+
+#. menu help
+msgid "The GBA's aspect ratio (3:2) with black bars. Original: exactly what the GBA shows. New: you see more of the world. Together with the GBA HUD (GBA), the HUD sits where it does there."
+msgstr "GBA 的画面比例（3:2），带有黑边。Original：与 GBA 显示的范围完全相同。新版：能看到更大范围的世界。与 GBA HUD（GBA）搭配时，HUD 的位置也与 GBA 版相同。"
+
+#. menu label
+msgid "Fill Space Outside Dungeon (Optional)"
+msgstr "填充迷宫外的空间（可选）"
+
+#. menu help
+msgid "In widescreen, everything beside narrow dungeon rooms is black, in the regular game too. On: the space is filled with the graphics at the room's edge and takes on its light. With a screen effect (CRT etc.) it stays black."
+msgstr "在宽屏下，狭窄的迷宫房间两侧全是黑色，普通游戏中也是如此。开启：用房间边缘的图像填充这片空间，并让其随房间的光线变化。使用画面效果（CRT 等）时仍为黑色。"
+
+#. menu label
+msgid "GBA colors"
+msgstr "GBA 配色"
+
+#. menu label
+msgid "Off (SNES)"
+msgstr "关闭（SNES）"
+
+#. menu label
+msgid "GBA, vivid"
+msgstr "GBA，鲜艳"
+
+#. menu help
+msgid "The GBA brightens every color. GBA: the level it is set to by default. Vivid: the third level in the GBA's menu. Applies to the whole game, fully from the next room or area on."
+msgstr "GBA 会提亮所有颜色。GBA：其出厂默认的等级。鲜艳：GBA 版菜单中的第三级。适用于整个游戏，从下一个房间或区域起完全生效。"
+
+#. menu label
+msgid "Dark World dungeons"
+msgstr "黑暗世界的迷宫"
+
+#. menu help
+msgid "In the dungeons and caves of the Dark World, enemies have the colors of the Dark World: Baris and Kyamerons are green there instead of blue."
+msgstr "在黑暗世界的迷宫和洞窟中，敌人采用黑暗世界的配色：那里的水母怪和奇亚梅隆是绿色，而不是蓝色。"
+
+#. menu label
+msgid "Link's hands stay bare"
+msgstr "林克的手保持肤色"
+
+#. menu help
+msgid "With the gloves, Link's hands turn gray or golden on the SNES, but not on the GBA."
+msgstr "戴上手套后，林克的手在 SNES 版中会变成灰色或金色，在 GBA 版中则不会。"
+
+#. menu label
+msgid "Enemies flash light gray when hit"
+msgstr "敌人受击时闪浅灰色"
+
+#. menu help
+msgid "In the whole game outside the palace: enemies briefly turn light gray when hit, instead of flashing in many colors. The palace has its own switch for this."
+msgstr "适用于神殿以外的整个游戏：敌人受击时会短暂变成浅灰色，而不是闪烁多种颜色。神殿有自己的开关。"
+
+#. menu label
+msgid "Sparks keep their color"
+msgstr "电火花颜色不变"
+
+#. menu help
+msgid "In the whole game outside the palace: a spark is turquoise or orange and stays that way, instead of changing quickly. The palace has its own switch for this."
+msgstr "适用于神殿以外的整个游戏：电火花始终保持青绿色或橙色，不会快速变色。神殿有自己的开关。"
+
+#. menu label
+msgid "Bird flaps in three frames"
+msgstr "小鸟以三帧动画扇翅"
+
+#. menu help
+msgid "The flute's bird flaps in three frames, as on the GBA. The SNES game shows only two of them, although it has all three."
+msgstr "笛子唤来的小鸟会像 GBA 版一样用三帧画面扇动翅膀。SNES 版虽然三帧俱全，却只显示其中两帧。"
+
+#. menu label
+msgid "Wishing well: item floats"
+msgstr "许愿泉：道具浮动"
+
+#. menu help
+msgid "The item shown by the fairy at the wishing well slowly floats up and down, as on the GBA. In the SNES game it stays still."
+msgstr "许愿泉的妖精所展示的道具，会像 GBA 版一样缓缓上下浮动。在 SNES 版中则静止不动。"
+
+#. menu label
+msgid "Pond fairies appear lower"
+msgstr "水边的妖精位置更低"
+
+#. menu help
+msgid "The fairy at the wishing well, at the Pond of Happiness and in the pyramid appears 10 pixels lower than in the SNES game, as on the GBA."
+msgstr "许愿泉、幸福池和金字塔中的妖精会像 GBA 版一样，出现在比 SNES 版低 10 像素的位置。"
+
+#. menu label
+msgid "Ganon's trident arm"
+msgstr "加侬持三叉矛的手臂"
+
+#. menu help
+msgid "When Ganon holds his trident, his hand and forearm are drawn as on the GBA. His phantoms keep the old arm, on the GBA too."
+msgstr "加侬手持三叉矛时，他的手和前臂会按 GBA 版绘制。他的幻影则保留旧的手臂，在 GBA 版中也是如此。"
+
+#. menu label
+msgid "   Fixed staff"
+msgstr "   矛杆修正"
+
+#. menu help
+msgid "On the GBA, the staff already disappears behind Ganon's shoulder in this pose. On: it passes in front of it, down to his fist. Only together with the GBA's trident arm."
+msgstr "在 GBA 版中，加侬摆出这个姿势时，矛杆在他的肩膀后方就已消失。开启：矛杆从肩膀前方穿过，一直延伸到拳头。仅可与“加侬持三叉矛的手臂”搭配使用。"
+
+#. menu label
+msgid "Witch's chin fix"
+msgstr "女巫下巴修正"
+
+#. menu help
+msgid "On: two white dots below the witch's face are brown, as her chin. Off: white, as in the SNES and GBA games. Applies when you next enter the area. The switch also applies in Broadcast Mode."
+msgstr "开启：女巫脸部下方的两个白点变为棕色，成为她的下巴。关闭：像 SNES 版和 GBA 版一样为白色。下次进入该区域时生效。此开关在 Broadcast Mode 中同样有效。"
+
+#. menu label
+msgid "Small visual differences"
+msgstr "画面细微差异"
+
+#. menu help
+msgid "Light, flashes, bombs and the intro."
+msgstr "光照、闪光、炸弹和片头。"
+
+#. menu label
+msgid "GBA music"
+msgstr "GBA 音乐"
+
+#. menu help
+msgid "Every track in its GBA version. The first time, they are made from your ROM in the background; until a track is ready, the SNES one plays. They take about 150 MB."
+msgstr "所有曲目均采用 GBA 版。首次使用时，会在后台用你的 ROM 生成；在某首曲目完成之前，会播放 SNES 版的曲目。约占用 150 MB。"
+
+#. menu label
+msgid "   Only in the Palace of the Four Sword"
+msgstr "   仅限四剑神殿"
+
+#. menu help
+msgid "On: outside, the music of the SNES game stays."
+msgstr "开启：神殿外仍播放 SNES 版的音乐。"
+
+#. menu label
+msgid "GBA sound effects"
+msgstr "GBA 音效"
+
+#. menu help
+msgid "Sword, doors, enemies, menu and everything else sound as on the GBA. Continuous sounds such as rain stay as on the SNES."
+msgstr "剑、门、敌人、菜单以及其他一切声音都与 GBA 版相同。雨声等持续性的声音仍与 SNES 版相同。"
+
+#. menu label
+msgid "Link's voice"
+msgstr "林克的语音"
+
+#. menu help
+msgid "Link shouts as on the GBA: when he strikes, spins, jumps, falls or gets hit. The shouts are made from your ROM."
+msgstr "林克会像 GBA 版一样发出喊声：挥剑、回旋、跳跃、坠落以及受击时。这些喊声用你的 ROM 生成。"
+
+#. menu label
+msgid "Music by place"
+msgstr "各地点的音乐"
+
+#. menu label
+msgid "Overworld music at the library"
+msgstr "图书馆播放大地图音乐"
+
+#. menu help
+msgid "On the GBA, the overworld theme plays at the library from the start. In the SNES game it is the Kakariko theme until Agahnim is beaten."
+msgstr "在 GBA 版中，图书馆一带从一开始就播放大地图的曲子。在 SNES 版中，击败阿赫尼姆之前播放的是卡卡利科村的曲子。"
+
+#. menu label
+msgid "Overworld music south of Kakariko"
+msgstr "卡卡利科村南侧播放大地图音乐"
+
+#. menu help
+msgid "The same for the area with the race against time."
+msgstr "限时赛跑所在的区域也是如此。"
+
+#. menu label
+msgid "Overworld music at the smithy"
+msgstr "铁匠铺播放大地图音乐"
+
+#. menu help
+msgid "The same for the smithy's area east of Kakariko."
+msgstr "卡卡利科村东侧的铁匠铺区域也是如此。"
+
+#. menu label
+msgid "File select music"
+msgstr "存档选择画面的音乐"
+
+#. menu help
+msgid "The file select's song as the GBA plays it there: the fairy fountain's melody in another arrangement. Heard only together with \"GBA music\"; with the SNES sound nothing changes."
+msgstr "按 GBA 版的方式播放存档选择画面的曲子：旋律与妖精之泉相同，但编曲不同。仅在同时开启“GBA 音乐”时才能听到；使用 SNES 版的声音时没有变化。"
+
+#. menu label
+msgid "Fairy theme keeps playing"
+msgstr "妖精之曲持续播放"
+
+#. menu help
+msgid "When Link makes another wish at the wishing well or the Pond of Happiness, the fairy's theme keeps playing, as on the GBA. In the SNES game it starts over every time."
+msgstr "林克在许愿泉或幸福池再次许愿时，妖精的曲子会像 GBA 版一样继续播放。在 SNES 版中，每次都会从头开始。"
+
+#. menu label
+msgid "Small differences"
+msgstr "细微差异"
+
+#. menu label
+msgid "Jingle for portals under rocks"
+msgstr "石头下传送门的旋律"
+
+#. menu help
+msgid "When a portal appears under a rock, the secret jingle always plays, as on the GBA. In the SNES game it is missing once something else in the area has been uncovered."
+msgstr "石头下出现传送门时，会像 GBA 版一样始终响起发现秘密的旋律。在 SNES 版中，如果该区域已经发现过其他东西，这段旋律就不会响起。"
+
+#. menu label
+msgid "Sound for items from trees"
+msgstr "树上掉落道具的音效"
+
+#. menu help
+msgid "When Link dashes into a tree and something drops out, you hear it, as on the GBA. In the SNES game the bump covers the sound."
+msgstr "林克冲刺撞树并有东西掉下来时，会像 GBA 版一样听到音效。在 SNES 版中，撞击声会盖过它。"
+
+#. menu label
+msgid "Sound of falling into a pit"
+msgstr "掉入坑洞的音效"
+
+#. menu help
+msgid "When a bomb or the red cane's block falls into a pit, you hear it, as on the GBA. The SNES game is silent there."
+msgstr "炸弹或索玛利亚杖的方块掉入坑洞时，会像 GBA 版一样听到音效。在 SNES 版中则没有声音。"
+
+#. menu label
+msgid "Swamp sounds like water"
+msgstr "沼泽的脚步声如同踩水"
+
+#. menu help
+msgid "In the Dark World's swamp, Link's steps sound like shallow water, as on the GBA. The SNES game has a sound of its own there."
+msgstr "在黑暗世界的沼泽中，林克的脚步声会像 GBA 版一样如同踩在浅水里。SNES 版在那里有专门的音效。"
+
+#. menu label
+msgid "GBA texts"
+msgstr "GBA 文本"
+
+#. menu label
+msgid "New content only"
+msgstr "仅新内容"
+
+#. menu label
+msgid "Whole game"
+msgstr "整个游戏"
+
+#. menu help
+msgid "New content only: whatever the SNES game did not have speaks with the GBA's texts: the palace, the lumberjack, the dungeon names. Whole game: also every other conversation, sign and hint. In your game's language if your ROM has it: Europe has English, German, French, Spanish and Italian, USA has English. Otherwise the game's own texts stay."
+msgstr "仅新内容：SNES 版没有的内容使用 GBA 版的文本，包括神殿、伐木工和迷宫名称。整个游戏：其他所有对话、告示牌和提示也使用 GBA 版的文本。如果你的 ROM 包含你的游戏语言，则使用该语言：欧版有英语、德语、法语、西班牙语和意大利语，美版有英语。否则保留游戏原有的文本。"
+
+#. menu label
+msgid "Changed names"
+msgstr "更改的名称"
+
+#. menu help
+msgid "Some people, places and items have other names on the GBA: the wise men become the sages, the Good Bee becomes the Golden Bee. Works in German and English conversations and signs and for the names in the inventory. You can choose them independently of the other texts. As long as you leave this alone, the names go with the GBA texts."
+msgstr "一些人物、地点和道具在 GBA 版中有不同的名称：“wise men”变为“sages”，“Good Bee”变为“Golden Bee”。适用于德语和英语的对话与告示牌，以及道具栏中的名称。可以独立于其他文本进行选择。只要你不改动此项，名称就会跟随“GBA 文本”的设置。"
+
+#. menu label
+msgid "Text box in the middle"
+msgstr "文本框居中"
+
+#. menu help
+msgid "When the text box is in its upper place, a wide picture shows it exactly in the middle of the screen. Off: as in the SNES game, slightly up and to the right. Boxes at the bottom stay where they are."
+msgstr "文本框位于上方时，在宽屏下会精确显示在屏幕正中。关闭：与 SNES 版相同，略微偏向右上方。位于底部的文本框保持不变。"
+
+#. menu label
+msgid "GBA text speed"
+msgstr "GBA 文本速度"
+
+#. menu help
+msgid "Texts appear letter by letter as on the GBA; pressing A shows the rest of the page at once. Off: most texts are there at once, as on the SNES."
+msgstr "文字会像 GBA 版一样逐字显示；按 A 可立即显示当前页的剩余内容。关闭：像 SNES 版一样，大多数文本会立即完整显示。"
+
+#. menu label
+msgid "   Speed"
+msgstr "   速度"
+
+#. menu label
+msgid "Slow"
+msgstr "慢速"
+
+#. menu label
+msgid "Normal"
+msgstr "正常"
+
+#. menu label
+msgid "Fast"
+msgstr "快速"
+
+#. menu help
+msgid "Slow takes four times as long as Normal. Fast shows most texts at once."
+msgstr "“慢速”所需的时间是“正常”的四倍。“快速”会立即完整显示大多数文本。"
+
+#. menu label
+msgid "Golden subtitle"
+msgstr "金色副标题"
+
+#. menu help
+msgid "\"A Link to the Past\" is golden on the title screen, as on the GBA, with the GBA's copyright line below. It also shows you right at the start that the mod is running."
+msgstr "标题画面上的“A Link to the Past”会像 GBA 版一样显示为金色，下方还有 GBA 版的版权行。这样一启动就能看出模组正在运行。"
+
+#. menu label
+msgid "GBA sword"
+msgstr "GBA 版的剑"
+
+#. menu help
+msgid "The blue sword of the GBA title screen."
+msgstr "GBA 版标题画面上的蓝色剑。"
+
+#. menu label
+msgid "\"Press Start\""
+msgstr "“按下 Start”"
+
+#. menu help
+msgid "The GBA's blinking line, in your language if your ROM has it. Also works on the SNES title screen."
+msgstr "GBA 版的闪烁提示行；如果你的 ROM 包含你的语言，则以该语言显示。在 SNES 版的标题画面上也有效。"
+
+#. menu label
+msgid "Red lettering and background"
+msgstr "红色标题字与背景"
+
+#. menu help
+msgid "The rest of the title screen as on the GBA: \"The Legend of Zelda\" in red, the background and the copyright line."
+msgstr "标题画面的其余部分也与 GBA 版相同：红色的“The Legend of Zelda”、背景和版权行。"
+
+#. menu label
+msgid "Mod name and version"
+msgstr "模组名称与版本"
+
+#. menu help
+msgid "Small in the lower left corner of the title screen. It shows you at a glance whether you have the latest version."
+msgstr "以小字显示在标题画面的左下角。让你一眼就能看出自己是否拥有最新版本。"
+
+#. menu label
+msgid "GBA set (62 achievements)"
+msgstr "GBA 成就组（62 项成就）"
+
+#. menu help
+msgid "Titles and texts come from RetroAchievements; the conditions are rebuilt from them. Triforge has many of these goals itself, then two cards appear. Only with Triforge's own achievements; they rest if your profile uses RetroAchievements."
+msgstr "标题和说明来自 RetroAchievements，在此译为中文；条件则据此重新制作。其中许多目标 Triforge 本身也有，因此会出现两条通知。仅适用于 Triforge 自带的成就；如果你的配置使用 RetroAchievements，它们会停用。"
+
+#. menu label
+msgid "Bonus set (19 achievements)"
+msgstr "额外成就组（19 项成就）"
+
+#. menu help
+msgid "For experts: dungeons with as little equipment as possible, beating the game without swinging the sword and a few oddities. Eleven more of the set are missing: they need glitches of the original game or could not be rebuilt reliably."
+msgstr "面向高手：以尽可能少的装备攻克迷宫、不挥剑通关，以及几项稀奇古怪的挑战。该成就组中还有十一项未收录：它们需要利用原版游戏的漏洞，或者无法可靠地重现。"
+
+#. menu label
+msgid "Advance Mode achievements (27)"
+msgstr "Advance Mode 成就（27）"
+
+#. menu help
+msgid "Achievements made for the new content, from jumping over a tombstone to the four swords. They exist only here. Three need their switch under Game content: the rebuilt Ice Palace, the trees of the Dark World and the lamp. Test options unlock nothing."
+msgstr "专为新内容制作的成就，从跳过墓碑到集齐四把剑。只有这里才有。其中三项需要开启“游戏内容”下的对应开关：改建后的冰之神殿、黑暗世界的树和提灯。“测试选项”不会解锁任何成就。"
+
+#. menu label
+msgid "Doorkeeper lets everyone pass"
+msgstr "守门人放所有人通过"
+
+#. menu help
+msgid "On: he only asks for his 20 rupees. Off: he lets Link pass only once Ganon is beaten and the lumberjack's ten riddles are solved."
+msgstr "开启：他只收取 20 卢比。关闭：只有在击败加侬并解开伐木工的十个谜语之后，他才会放林克通过。"
+
+#. menu label
+msgid "Put the answer in the basket"
+msgstr "将答案放进篮子"
+
+#. menu help
+msgid "Puts the right answer to the current riddle in the basket. Then talk to the lumberjack."
+msgstr "将当前谜语的正确答案放进篮子。然后与伐木工交谈。"
+
+#. menu label
+msgid "Start the riddles over"
+msgstr "从头开始谜语"
+
+#. menu help
+msgid "The lumberjack starts again with the first riddle. The statues and the Hurricane Spin are gone again too."
+msgstr "伐木工会从第一个谜语重新开始。小雕像和大回旋斩也会随之消失。"
+
+#. menu label
+msgid "To the palace entrance"
+msgstr "前往神殿入口"
+
+#. menu help
+msgid "Takes Link to the first room of the Palace of the Four Sword."
+msgstr "将林克带到四剑神殿的第一个房间。"
+
+#. menu label
+msgid "To the great hall"
+msgstr "前往大厅"
+
+#. menu help
+msgid "All wings start here."
+msgstr "通往各个侧翼的路都从这里开始。"
+
+#. menu label
+msgid "To the final fight"
+msgstr "前往最终决战"
+
+#. menu help
+msgid "Straight to the four Links, without bosses and swords. As in the original, the Master Sword only harms them with the spin attack; the Tempered and Golden Swords also work with normal strikes."
+msgstr "跳过头目和剑，直接前往四个林克面前。与原版相同，大师之剑在那里只有回旋斩才能造成伤害；淬炼之剑和黄金之剑用普通挥砍也有效。"
+
+#. menu label
+msgid "Watch the ending"
+msgstr "观看结局"
+
+#. menu help
+msgid "The Dark World ending with the list at the end, without the final fight. It starts as soon as you close the menu. Afterwards Link stands at the palace entrance."
+msgstr "播放黑暗世界的结局和末尾的列表，无需进行最终决战。关闭菜单后立即开始。结束后，林克会站在神殿入口。"
+
+#. menu label
+msgid "Back to Link's house"
+msgstr "返回林克的家"
+
+#. menu help
+msgid "Takes Link home at once."
+msgstr "立即将林克带回家。"
+
+#. menu label
+msgid "Finding"
+msgstr "获得道具"
+
+#. menu label
+msgid "Magic with magic items"
+msgstr "魔法道具附带魔力"
+
+#. menu help
+msgid "Finding the lamp, the Fire Rod, the Ice Rod, a cane or the cape refills magic. The Master Sword refills hearts too."
+msgstr "获得提灯、火焰杖、冰杖、手杖或披风时，魔力会补满。大师之剑还会补满心。"
+
+#. menu label
+msgid "Bow comes with ten arrows"
+msgstr "弓附带十支箭"
+
+#. menu help
+msgid "Link gets ten arrows along with the bow."
+msgstr "林克获得弓时，会同时得到十支箭。"
+
+#. menu label
+msgid "Pots, grass and bushes"
+msgstr "罐子、草与灌木"
+
+#. menu label
+msgid "Spin attack cuts the grass under Link"
+msgstr "回旋斩割掉林克脚下的草"
+
+#. menu help
+msgid "In the SNES game the very spot Link spins on is left standing."
+msgstr "在 SNES 版中，唯独林克回旋时所站的那一格草不会被割掉。"
+
+#. menu label
+msgid "Hammer smashes bushes and rocks"
+msgstr "锤子砸碎灌木和石头"
+
+#. menu help
+msgid "The skulls of the Dark World too. Heavy rocks stay."
+msgstr "也包括黑暗世界的骷髅头。沉重的石头不受影响。"
+
+#. menu label
+msgid "Golden sword breaks pots"
+msgstr "黄金之剑击碎罐子"
+
+#. menu help
+msgid "When swinging, poking, dashing and spinning, the skulls in Dark World dungeons too."
+msgstr "挥砍、戳刺、冲刺和回旋时均可，也包括黑暗世界迷宫中的骷髅头。"
+
+#. menu label
+msgid "Arrows break pots"
+msgstr "箭矢击碎罐子"
+
+#. menu help
+msgid "The arrow is gone afterwards, a silver arrow flies on."
+msgstr "箭矢随后会消失，银箭则会继续飞行。"
+
+#. menu label
+msgid "Magic powder breaks pots"
+msgstr "魔法粉击碎罐子"
+
+#. menu help
+msgid "As on the GBA only once Link has the golden sword."
+msgstr "与 GBA 版相同，仅在林克拥有黄金之剑后有效。"
+
+#. menu label
+msgid "Red boomerang cuts"
+msgstr "红色回旋镖可切割物体"
+
+#. menu help
+msgid "Grass, bushes and signs on its way, pots too with the golden sword. The blue one cannot."
+msgstr "可以切断途中的草、灌木和告示牌，拥有黄金之剑时还能击碎罐子。蓝色回旋镖则不行。"
+
+#. menu label
+msgid "Fire burns grass and bushes"
+msgstr "火焰烧掉草和灌木"
+
+#. menu help
+msgid "The Fire Rod's shot burns down a whole row, the lamp the bush in front of Link."
+msgstr "火焰杖的火球能烧掉一整排，提灯能烧掉林克面前的灌木。"
+
+#. menu label
+msgid "Combat and travel"
+msgstr "战斗与移动"
+
+#. menu label
+msgid "Lamp hurts enemies"
+msgstr "提灯可伤害敌人"
+
+#. menu help
+msgid "Its flame is as strong as the first sword."
+msgstr "它的火焰与第一把剑威力相同。"
+
+#. menu label
+msgid "GBA weapon damage"
+msgstr "GBA 武器伤害"
+
+#. menu help
+msgid "About twenty enemies react differently to some magic, the Ether Medallion for instance hurts a Tektite instead of freezing it. In the Palace of the Four Sword this always holds."
+msgstr "约有二十种敌人对某些魔法的反应不同，例如以太奖章会伤害泰克泰特，而不是将其冻结。在四剑神殿中始终如此。"
+
+#. menu label
+msgid "Hurricane Spin jumps off ledges"
+msgstr "大回旋斩可跳下高台"
+
+#. menu help
+msgid "On the GBA Link hops off a ledge even during the lumberjack's Hurricane Spin, probably an oversight. Off: he stays up."
+msgstr "在 GBA 版中，林克即使在使用伐木工传授的大回旋斩时，也会从高台边缘跳下，这大概是个疏漏。关闭：他会留在上面。"
+
+#. menu label
+msgid "Cancel the flute flight"
+msgstr "取消笛子飞行"
+
+#. menu help
+msgid "On the flute's map the B button cancels the flight. The bird puts Link down where he was."
+msgstr "在笛子的地图上，按 B 键可取消飞行。小鸟会把林克放回原处。"
+
+#. menu label
+msgid "Outdoors"
+msgstr "室外"
+
+#. menu label
+msgid "Graveyard: hop over graves"
+msgstr "墓地：跳过墓碑"
+
+#. menu help
+msgid "On the GBA there is a ledge above the two gravestones left and right of the big grave: Link hops over the stone from above."
+msgstr "在 GBA 版中，大墓左右两侧的两块墓碑上方有一道高台边缘：林克可以从上方跳过墓碑。"
+
+#. menu label
+msgid "Ganon's Tower stairs: even pace"
+msgstr "加侬之塔的阶梯：匀速"
+
+#. menu help
+msgid "In the SNES game Link speeds up for a moment halfway along the stairs to Ganon's Tower. On the GBA he climbs them at an even pace."
+msgstr "在 SNES 版中，林克走到加侬之塔前的阶梯中段时会短暂加速。在 GBA 版中，他会匀速登上阶梯。"
+
+#. menu label
+msgid "Ledges beside treetops"
+msgstr "树冠旁的高台边缘"
+
+#. menu help
+msgid "In eight places the ledge runs on behind a treetop on the GBA. Link can jump where the tree stops him otherwise, for example to the lower left of the Dark World's pyramid."
+msgstr "在 GBA 版中，有八处高台边缘一直延伸到树冠后方。林克可以在原本会被树挡住的地方跳下，例如黑暗世界金字塔的左下方。"
+
+#. menu label
+msgid "Closer behind statues and hedges"
+msgstr "更靠近雕像和树篱后方"
+
+#. menu help
+msgid "On the GBA Link can step half a tile closer behind statues, the hedge by the castle and the bone arches in Skull Woods. Their top edge then covers him."
+msgstr "在 GBA 版中，林克在雕像、城堡旁的树篱和骷髅森林的骨拱门后方，可以再靠近半格。它们的上缘会遮住他。"
+
+#. menu label
+msgid "Broken bridge by the pyramid"
+msgstr "金字塔旁的断桥"
+
+#. menu help
+msgid "On the GBA Link can step onto the broken bridge to the right of the pyramid and jump into the water from it."
+msgstr "在 GBA 版中，林克可以走上金字塔右侧的断桥，并从那里跳入水中。"
+
+#. menu label
+msgid "Tree at the witch's hut higher up"
+msgstr "魔法店前的树位置更高"
+
+#. menu help
+msgid "The red tree in front of the witch's hut stands one tile higher on the GBA."
+msgstr "魔法店前的红色树木在 GBA 版中高出一格。"
+
+#. menu label
+msgid "Hen in the Village of Outcasts"
+msgstr "弃民之村的鸡"
+
+#. menu help
+msgid "The hen stands further down in the village, as on the GBA. Takes effect when you enter the village again. It always moves there while the new shop stands."
+msgstr "与 GBA 版相同，鸡位于村子更靠下的位置。再次进入村子时生效。新商店存在时，它总会移到那里。"
+
+#. menu label
+msgid "King Zora's spot"
+msgstr "佐拉王的位置"
+
+#. menu help
+msgid "King Zora rises one tile lower. Takes effect when you enter the area again."
+msgstr "佐拉王会在低一格的位置浮出水面。再次进入该区域时生效。"
+
+#. menu label
+msgid "Fewer red rupees from trees"
+msgstr "树上掉落的红卢比减少"
+
+#. menu help
+msgid "After Agahnim is beaten in the castle, three trees in and near Kakariko no longer drop a red rupee on the GBA. The tree for the lumberjacks' riddle keeps its one."
+msgstr "在城堡击败阿赫尼姆后，GBA 版中卡卡利科村及其附近的三棵树不再掉落红卢比。伐木工谜语所需的那棵树仍会掉落。"
+
+#. menu label
+msgid "Dungeons and caves"
+msgstr "迷宫与洞窟"
+
+#. menu label
+msgid "Ice Palace: rebuilt block puzzle"
+msgstr "冰之神殿：改建后的方块谜题"
+
+#. menu help
+msgid "On the GBA Link lifts a big block off the pit upstairs. Below there are three pegs and three blocks instead of the floor switch, and the south exit is open. Takes effect when you enter the Ice Palace again."
+msgstr "在 GBA 版中，林克会在上层搬开坑洞上的大方块。下层以三根桩子和三个方块取代了地板开关，并且南侧出口是敞开的。再次进入冰之神殿时生效。"
+
+#. menu label
+msgid "Ganon's Tower: Moldorm's ledge"
+msgstr "加侬之塔：莫尔多姆处的平台"
+
+#. menu help
+msgid "The ledge with the chest behind Moldorm is one row longer, and the chest stands higher up."
+msgstr "莫尔多姆后方放有宝箱的平台长出一排，宝箱的位置也更靠上。"
+
+#. menu label
+msgid "Ganon's Tower: room with the pots"
+msgstr "加侬之塔：有罐子的房间"
+
+#. menu help
+msgid "The left half of the room with the pits and conveyor belts is built differently, and three pots stand elsewhere."
+msgstr "在有坑洞和传送带的房间中，左半部分构造不同，另有三个罐子放在别处。"
+
+#. menu label
+msgid "Swamp Palace: alcove with two pots"
+msgstr "水之祠堂：有两个罐子的凹室"
+
+#. menu help
+msgid "In the big room the alcove in the top left is larger and holds two more pots."
+msgstr "大房间左上角的凹室更大，并多了两个罐子。"
+
+#. menu label
+msgid "Turtle Rock: crystal switches"
+msgstr "龟岩：水晶开关"
+
+#. menu help
+msgid "Two crystal switches stand one tile lower."
+msgstr "两个水晶开关的位置低一格。"
+
+#. menu label
+msgid "Turtle Rock cave: Eyegores"
+msgstr "龟岩洞窟：艾戈尔"
+
+#. menu help
+msgid "The cave with the mirror puzzle holds Eyegores on the GBA. In the SNES game they are Goriyas that copy Link."
+msgstr "在 GBA 版中，有镜子谜题的洞窟里是艾戈尔。在 SNES 版中，则是模仿林克的戈利亚。"
+
+#. menu label
+msgid "Secret room as on the GBA"
+msgstr "与 GBA 版相同的密室"
+
+#. menu help
+msgid "In the secret room full of rupees the GBA has no tile where a voice speaks to Link, and the floor is brown. The Chris Houlihan Room Fix below brings the tile back."
+msgstr "在 GBA 版中，满是卢比的密室里没有那块会传来声音、对林克说话的地砖，而且地板是棕色的。下方的 Chris Houlihan Room Fix 会恢复这块地砖。"
+
+#. menu label
+msgid "Bosses"
+msgstr "头目"
+
+#. menu label
+msgid "Mothula: golden sword works"
+msgstr "摩斯拉：黄金之剑有效"
+
+#. menu help
+msgid "In the SNES game the golden sword does no damage to Mothula at all. The GBA fixed that."
+msgstr "在 SNES 版中，黄金之剑对摩斯拉完全无法造成伤害。GBA 版修正了这一点。"
+
+#. menu label
+msgid "Ganon: both torches go out"
+msgstr "加侬：两支火把都会熄灭"
+
+#. menu help
+msgid "In the first SNES versions (USA, Japan 1.0 and 1.1) the right torch in the fight against Ganon can stay lit forever. Fixed on the GBA and in later versions."
+msgstr "在最初的几个 SNES 版本（美国、日本 1.0 和 1.1）中，与加侬战斗时，右侧的火把可能会永远燃烧下去。GBA 版和后续版本已修正此问题。"
+
+#. menu label
+msgid "No items while a boss dies"
+msgstr "头目死亡时无法使用道具"
+
+#. menu help
+msgid "While a boss dies, such as a Lanmola, Link can't use any item on the GBA until it is over. In the SNES game arrows get stuck in the dying Lanmola."
+msgstr "在 GBA 版中，拉莫拉虫等头目死亡时，林克在整个过程结束之前无法使用任何道具。在 SNES 版中，箭矢会卡在垂死的拉莫拉虫身上。"
+
+#. menu label
+msgid "Enemies"
+msgstr "敌人"
+
+#. menu label
+msgid "Geldmen come back faster"
+msgstr "格尔德曼更快再次现身"
+
+#. menu help
+msgid "Once a Geldman has sunk into the sand, he looks for his next spot at once, without the short pause."
+msgstr "格尔德曼沉入沙中后，会立即寻找下一个位置，没有短暂的停顿。"
+
+#. menu label
+msgid "Goriyas walk on while Link pushes"
+msgstr "林克推东西时戈利亚继续行走"
+
+#. menu help
+msgid "In the SNES game the Goriyas that mimic Link stop when he pushes against something. On the GBA they keep walking then, and only stop for a moment when his sword hits something or bounces off."
+msgstr "在 SNES 版中，林克推着东西时，模仿他的戈利亚会停下来。在 GBA 版中，它们会继续行走，只有当他的剑击中东西或被弹开时，才会短暂停下。"
+
+#. menu label
+msgid "Rising skeletons can't be hit"
+msgstr "骷髅现身前无法击中"
+
+#. menu help
+msgid "The skeletons that appear out of nowhere in the Eastern Palace can only be hit on the GBA once they are visible."
+msgstr "东之神殿中凭空出现的骷髅，在 GBA 版中只有现身之后才能被击中。"
+
+#. menu label
+msgid "Light World crows don't give up"
+msgstr "光明世界的乌鸦紧追不舍"
+
+#. menu help
+msgid "On the GBA every other crow of the Light World keeps chasing Link; in the SNES game all of them fly off after one attack. In the Dark World it is the other way round."
+msgstr "在 GBA 版中，光明世界里每两只乌鸦就有一只会不断追赶林克；在 SNES 版中，它们都会在攻击一次后飞走。黑暗世界则正好相反。"
+
+#. menu label
+msgid "Trees spit only when spoken to"
+msgstr "树只在交谈时吐出炸弹"
+
+#. menu help
+msgid "The trees of the Dark World no longer spit a bomb when Link merely touches them."
+msgstr "林克只是碰到黑暗世界的树时，它们不再吐出炸弹。"
+
+#. menu label
+msgid "Light and flashes"
+msgstr "光照与闪光"
+
+#. menu label
+msgid "GBA light cone in dark rooms"
+msgstr "黑暗房间中的 GBA 光锥"
+
+#. menu help
+msgid "In dark rooms only what lies in the lamp's dotted cone can be seen. Triforge's HD light takes priority when it is on."
+msgstr "在黑暗房间中，只能看见提灯的网点状光锥内的东西。如果开启了 Triforge 的 HD 光照，则以 HD 光照为准。"
+
+#. menu label
+msgid "Cone stays until the room is bright"
+msgstr "光锥保留至房间变亮"
+
+#. menu help
+msgid "In the SNES game the cone is gone with the first torch, on the GBA only once the room is bright."
+msgstr "在 SNES 版中，点燃第一支火把后光锥就会消失；在 GBA 版中，则要等到房间变亮后才会消失。"
+
+#. menu label
+msgid "Kodongo fire only in the cone"
+msgstr "科东戈的火焰仅在光锥内可见"
+
+#. menu help
+msgid "Their fireballs don't glow in the dark on the GBA: outside the cone you can't see them coming. Not with Triforge's HD light."
+msgstr "在 GBA 版中，它们的火球不会在黑暗中发光：在光锥之外，你看不见火球飞来。不适用于 Triforge 的 HD 光照。"
+
+#. menu label
+msgid "Agahnim's lightning darkens the room"
+msgstr "阿赫尼姆的闪电使房间变暗"
+
+#. menu help
+msgid "As on the GBA the room turns dark for a moment when he casts lightning, instead of flickering white. Easier on the eyes."
+msgstr "与 GBA 版相同，他释放闪电时，房间会短暂变暗，而不是闪烁白光。可减少对眼睛的刺激。"
+
+#. menu label
+msgid "White flash of the Ether medallion"
+msgstr "以太奖章的白色闪光"
+
+#. menu help
+msgid "On: the screen flickers white as in the SNES game. Off: only the bolt itself glows. The medallion still reveals invisible floors."
+msgstr "开启：画面像 SNES 版一样闪烁白光。关闭：只有闪电本身发光。奖章仍会显现隐形的地板。"
+
+#. menu label
+msgid "Agahnim's barrier doesn't flicker"
+msgstr "阿赫尼姆的屏障不闪烁"
+
+#. menu help
+msgid "The fence in front of Agahnim's tower is always there as on the GBA, instead of flickering on and off."
+msgstr "阿赫尼姆之塔前的围栏像 GBA 版一样始终存在，而不会忽隐忽现。"
+
+#. menu label
+msgid "Bombs and rocks"
+msgstr "炸弹与石头"
+
+#. menu label
+msgid "Octorok rocks in GBA color"
+msgstr "奥克塔的石头使用 GBA 颜色"
+
+#. menu help
+msgid "When an Octorok's rock breaks, its pieces have the GBA's color."
+msgstr "奥克塔的石头碎裂时，碎块会呈现 GBA 版的颜色。"
+
+#. menu label
+msgid "Soldiers' bombs blink faster"
+msgstr "士兵的炸弹闪烁更快"
+
+#. menu help
+msgid "Just before the blast the color changes every frame as on the GBA instead of every four. This flickers a lot."
+msgstr "临近爆炸时，颜色会像 GBA 版一样每帧变化，而不是每四帧变化一次。闪烁非常强烈。"
+
+#. menu label
+msgid "No water rings around bombs"
+msgstr "炸弹周围没有水波纹"
+
+#. menu help
+msgid "On the GBA bombs only have their shadow, even in shallow water and tall grass."
+msgstr "在 GBA 版中，即使在浅水和高草丛里，炸弹也只有影子。"
+
+#. menu label
+msgid "Super bomb pulses and grows"
+msgstr "大炸弹忽大忽小并膨胀"
+
+#. menu help
+msgid "As on the GBA the super bomb from the bomb shop grows and shrinks while it follows Link, and swells to twice its size just before it goes off."
+msgstr "与 GBA 版相同，炸弹店的大炸弹跟随林克时会忽大忽小，并在临近爆炸时膨胀到两倍大小。"
+
+#. menu label
+msgid "No dust after blasting a wall"
+msgstr "炸开墙壁后没有烟尘"
+
+#. menu help
+msgid "When a wall is blown open, the GBA doesn't show the cloud of dust in the gap."
+msgstr "墙壁被炸开时，GBA 版不会在缺口处显示烟尘。"
+
+#. menu label
+msgid "Map, rooms and intro"
+msgstr "地图、房间与片头"
+
+#. menu label
+msgid "Eastern Palace symbol"
+msgstr "东之神殿的符号"
+
+#. menu help
+msgid "The symbol on floors and walls: a star in the Japanese SNES game, an octagon in the western one, a line cross on the GBA. The SNES symbols can be chosen if you have the matching ROM in Triforge. Takes effect in the next room."
+msgstr "地板和墙壁上的符号：日版 SNES 中是星形，西方版中是八边形，GBA 版中则是线条十字。如果你在 Triforge 中有对应的 ROM，就可以选择 SNES 版的符号。在下一个房间生效。"
+
+#. menu label
+msgid "World map doesn't tilt at the edge"
+msgstr "世界地图边缘不倾斜"
+
+#. menu help
+msgid "The classic world map stays straight at its left and right edge when zoomed in, as on the GBA."
+msgstr "经典世界地图放大时，左右边缘会像 GBA 版一样保持平直。"
+
+#. menu label
+msgid "Dark World map: GBA clouds"
+msgstr "黑暗世界地图：GBA 云朵"
+
+#. menu help
+msgid "At the edge of the classic Dark World map a few clouds look different on the GBA. Takes effect the next time you open the map."
+msgstr "在 GBA 版中，经典黑暗世界地图边缘的几朵云外观不同。下次打开地图时生效。"
+
+#. menu label
+msgid "Intro: all soldiers carry spears"
+msgstr "片头：所有士兵都持长矛"
+
+#. menu help
+msgid "In the intro the soldiers in the dungeon and at Agahnim's altar carry spears, too."
+msgstr "在片头中，地牢里和阿赫尼姆祭坛旁的士兵也手持长矛。"
+
+#. menu label
+msgid "Legend: bar instead of shadow"
+msgstr "传说故事：黑条代替阴影"
+
+#. menu help
+msgid "The pictures of the legend have no shadow as on the GBA, and the first one has a black bar below it."
+msgstr "传说故事的图画像 GBA 版一样没有阴影，第一幅下方有一道黑条。"
+
+#. menu label
+msgid "Dungeon name"
+msgstr "迷宫名称"
+
+#. achievement title
+msgid "Thriller"
+msgstr "颤栗"
+
+#. achievement text
+msgid "Jump over a tombstone in the graveyard."
+msgstr "在墓地跳过一块墓碑。"
+
+#. achievement title
+msgid "Shield Yourself"
+msgstr "盾不离身"
+
+#. achievement text
+msgid "Buy every kind of shield again after a Like Like has run off with yours."
+msgstr "在莱克莱克抢走你的盾牌后，重新买齐每一种盾牌。"
+
+#. achievement title
+msgid "Winged Goods"
+msgstr "插翅难飞"
+
+#. achievement text
+msgid "Buy a bee, a fairy and a golden bee."
+msgstr "购买蜜蜂、妖精和黄金蜜蜂。"
+
+#. achievement title
+msgid "Move a Block!"
+msgstr "推箱高手"
+
+#. achievement text
+msgid "Solve the block puzzle in the rebuilt Ice Palace."
+msgstr "在改建后的冰之神殿中解开方块谜题。"
+
+#. achievement title
+msgid "A Familiar Face"
+msgstr "老面孔"
+
+#. achievement text
+msgid "Meet Maple in the witch's hut."
+msgstr "在魔法店遇见梅普尔。"
+
+#. achievement title
+msgid "Bark and Bite"
+msgstr "树欲静而人不止"
+
+#. achievement text
+msgid "Talk to a tree in the Dark World and get a bomb as thanks."
+msgstr "与黑暗世界的树交谈，并得到一枚炸弹作为答谢。"
+
+#. achievement title
+msgid "Light 'Em Up"
+msgstr "不是省油的灯"
+
+#. achievement text
+msgid "Defeat an enemy with the flame of your lamp."
+msgstr "用提灯的火焰击败一个敌人。"
+
+#. achievement title
+msgid "Clay Pigeons"
+msgstr "一箭三雕"
+
+#. achievement text
+msgid "Shatter a row of three pots with a single silver arrow."
+msgstr "用一支银箭击碎排成一排的三个罐子。"
+
+#. achievement title
+msgid "Signing Off"
+msgstr "砸招牌"
+
+#. achievement text
+msgid "Cut down 20 signs with your sword, in either world."
+msgstr "用剑砍倒 20 块告示牌，两个世界均可。"
+
+#. achievement title
+msgid "Flat Plant"
+msgstr "重锤摧花"
+
+#. achievement text
+msgid "Flatten a bush with the magic hammer."
+msgstr "用魔法锤砸扁一丛灌木。"
+
+#. achievement title
+msgid "Deep Diver"
+msgstr "深藏不露"
+
+#. achievement text
+msgid "Dodge an enemy attack by diving."
+msgstr "通过潜水躲开敌人的一次攻击。"
+
+#. achievement title
+msgid "First-Class Ticket"
+msgstr "头等舱机票"
+
+#. achievement text
+msgid "Call the bird with your flute and fly to Turtle Rock."
+msgstr "用笛子唤来小鸟，飞往龟岩。"
+
+#. achievement title
+msgid "Rock Bottom"
+msgstr "点石成金"
+
+#. achievement text
+msgid "Hit a sparkling rock or skull until it has no more rupees to give."
+msgstr "击打闪光的石头或骷髅头，直到它再也掉不出卢比。"
+
+#. achievement title
+msgid "True Hero"
+msgstr "真正的勇者"
+
+#. achievement text
+msgid "Prove yourself to the doorkeeper of the Palace of the Four Sword."
+msgstr "向四剑神殿的守门人证明自己。"
+
+#. achievement title
+msgid "Four of a Kind"
+msgstr "四喜临门"
+
+#. achievement text
+msgid "Collect all four swords in the Palace of the Four Sword."
+msgstr "在四剑神殿集齐四把剑。"
+
+#. achievement title
+msgid "Know-It-All"
+msgstr "万事通"
+
+#. achievement text
+msgid "Solve all ten riddles without a single wrong answer."
+msgstr "解开全部十个谜语，且一次都不答错。"
+
+#. achievement title
+msgid "Give That Back!"
+msgstr "还我盾来！"
+
+#. achievement text
+msgid "Defeat a Like Like that has your shield before it flies away."
+msgstr "在抢走你盾牌的莱克莱克飞走之前，将其击败。"
+
+#. achievement title
+msgid "Smooth Sailing"
+msgstr "一帆风顺"
+
+#. achievement text
+msgid "Cross the flooded room of the Palace of the Four Sword unhurt."
+msgstr "无伤穿过四剑神殿中被水淹没的房间。"
+
+#. achievement title
+msgid "Mind the Gap"
+msgstr "小心脚下"
+
+#. achievement text
+msgid "Clear the room with the crumbling floor without falling."
+msgstr "通过地板崩塌的房间，且不掉下去。"
+
+#. achievement title
+msgid "Dizzy Spell"
+msgstr "晕头转向"
+
+#. achievement text
+msgid "Keep a single Hurricane Spin going for 20 rounds."
+msgstr "使用一次大回旋斩，持续旋转 20 圈。"
+
+#. achievement title
+msgid "En Garde"
+msgstr "看剑！"
+
+#. achievement text
+msgid "Cross blades with each of the four Links."
+msgstr "与四个林克逐一拼剑。"
+
+#. achievement title
+msgid "Jack of All Trades"
+msgstr "十八般武艺"
+
+#. achievement text
+msgid "Use 20 different items at least once."
+msgstr "使用过 20 种不同的道具，每种至少一次。"
+
+#. achievement title
+msgid "Fresh Coat of Paint"
+msgstr "焕然一新"
+
+#. achievement text
+msgid "Bring color to all three little statues in Link's house."
+msgstr "让林克家中的三座小雕像都染上色彩。"
+
+#. achievement title
+msgid "Catch and Release"
+msgstr "欲擒故纵"
+
+#. achievement text
+msgid "Catch an answer to a riddle with your net, then let it go."
+msgstr "用捕虫网捉住一个谜语的答案，再将其放走。"
+
+#. achievement title
+msgid "No Refunds"
+msgstr "概不退款"
+
+#. achievement text
+msgid "Pay the doorkeeper of the palace five times."
+msgstr "向神殿的守门人付费五次。"
+
+#. achievement title
+msgid "Speed Reading"
+msgstr "一目十行"
+
+#. achievement text
+msgid "Cut through a sign at full dash."
+msgstr "全速冲刺时砍穿一块告示牌。"
+
+#. achievement title
+msgid "Throw Yourself Into It"
+msgstr "全身投入"
+
+#. achievement text
+msgid "Throw the little statue of Link in his own house."
+msgstr "在林克自己的家里，扔出林克的小雕像。"
+
+#. quest book
+msgid "Solved"
+msgstr "已解开"
+
+#. quest book
+msgid "Lumberjacks' house"
+msgstr "伐木工之家"
+
+#. quest book
+msgid "Swords"
+msgstr "剑"
+
+#. quest book
+msgid "Hole in the pyramid"
+msgstr "金字塔的洞口"
+
+#. quest book
+msgid "Side quest"
+msgstr "支线任务"
+
+#. quest book
+msgid "No quests yet."
+msgstr "暂无任务。"
+
+#. achievement title
+msgid "Safe and Sound"
+msgstr "平安无事"
+
+#. achievement text
+msgid "Smuggle Princess Zelda out of the Hyrule Castle dungeons and to safety at the Sanctuary"
+msgstr "护送塞尔达公主逃出海拉鲁城堡的地牢，安全抵达教会。"
+
+#. achievement title
+msgid "Courage of Your Convictions"
+msgstr "勇者无惧"
+
+#. achievement text
+msgid "Obtain the Pendant of Courage from the Eastern Palace"
+msgstr "从东之神殿获得勇气吊坠。"
+
+#. achievement title
+msgid "Power of the Earth"
+msgstr "大地之力"
+
+#. achievement text
+msgid "Obtain the Pendant of Power from the Desert Palace"
+msgstr "从沙漠神殿获得力量吊坠。"
+
+#. achievement title
+msgid "Wisdom Atop the Mountain"
+msgstr "山顶的智慧"
+
+#. achievement text
+msgid "Obtain the Pendant of Wisdom from the Tower of Hera"
+msgstr "从赫拉之塔获得智慧吊坠。"
+
+#. achievement title
+msgid "Dishonorable Duel"
+msgstr "胜之不武"
+
+#. achievement text
+msgid "Enter the Dark World for the first time"
+msgstr "首次进入黑暗世界。"
+
+#. achievement title
+msgid "Slayer of Darkness"
+msgstr "黑暗斩杀者"
+
+#. achievement text
+msgid "Free a maiden from the Palace of Darkness"
+msgstr "从暗之神殿解救一位少女。"
+
+#. achievement title
+msgid "Swamp Seeker"
+msgstr "沼泽探寻者"
+
+#. achievement text
+msgid "Free a maiden from the Swamp Palace"
+msgstr "从水之祠堂解救一位少女。"
+
+#. achievement title
+msgid "Skull Survivor"
+msgstr "骷髅幸存者"
+
+#. achievement text
+msgid "Free a maiden from Skull Woods"
+msgstr "从骷髅森林解救一位少女。"
+
+#. achievement title
+msgid "Thief in the Night"
+msgstr "月黑风高夜"
+
+#. achievement text
+msgid "Free a maiden from the Thieves' Hideout"
+msgstr "从盗贼之村解救一位少女。"
+
+#. achievement title
+msgid "Icy Reception"
+msgstr "冷冰冰的欢迎"
+
+#. achievement text
+msgid "Free a maiden from the Ice Palace"
+msgstr "从冰之神殿解救一位少女。"
+
+#. achievement title
+msgid "Miserable in the Muck"
+msgstr "泥足深陷"
+
+#. achievement text
+msgid "Free a maiden from Misery Mire"
+msgstr "从恶魔沼泽解救一位少女。"
+
+#. achievement title
+msgid "Slow and Steady Does It"
+msgstr "龟兔赛跑"
+
+#. achievement text
+msgid "Free Princess Zelda from Turtle Rock"
+msgstr "从龟岩解救塞尔达公主。"
+
+#. achievement title
+msgid "Eternal Evil"
+msgstr "永恒之恶"
+
+#. achievement text
+msgid "Discover the true entity behind the plot to capture all of the maidens"
+msgstr "揭露掳走所有少女的阴谋背后的真正元凶。"
+
+#. achievement title
+msgid "The Golden Age"
+msgstr "黄金时代"
+
+#. achievement text
+msgid "Return the Golden Land to its former glory"
+msgstr "让黄金之地重现昔日荣光。"
+
+#. achievement title
+msgid "Unbroken Link"
+msgstr "一命通关"
+
+#. achievement text
+msgid "Beat the game without getting a Game Over screen"
+msgstr "在不出现 Game Over 画面的情况下通关游戏。"
+
+#. achievement title
+msgid "Armos Annihilator"
+msgstr "阿莫斯歼灭者"
+
+#. achievement text
+msgid "Defeat all of the Armos Knights without being harmed"
+msgstr "无伤击败所有阿莫斯骑士。"
+
+#. achievement title
+msgid "Lanmola Lancer"
+msgstr "拉莫拉虫猎手"
+
+#. achievement text
+msgid "Defeat all three Lanmolas without being harmed"
+msgstr "无伤击败全部三只拉莫拉虫。"
+
+#. achievement title
+msgid "Moldorm Mangler"
+msgstr "莫尔多姆粉碎者"
+
+#. achievement text
+msgid "Defeat Moldorm without being harmed"
+msgstr "无伤击败莫尔多姆。"
+
+#. achievement title
+msgid "Agahnim Agonizer"
+msgstr "阿赫尼姆的恶梦"
+
+#. achievement text
+msgid "Defeat Agahnim without being harmed in Hyrule Castle"
+msgstr "在海拉鲁城堡无伤击败阿赫尼姆。"
+
+#. achievement title
+msgid "Kingkiller"
+msgstr "屠王者"
+
+#. achievement text
+msgid "Defeat the Helmasaur King without being harmed"
+msgstr "无伤击败海尔玛索王。"
+
+#. achievement title
+msgid "The Answer to Arrghus"
+msgstr "阿古斯的克星"
+
+#. achievement text
+msgid "Defeat Arrghus without being harmed"
+msgstr "无伤击败阿古斯。"
+
+#. achievement title
+msgid "Mothula Murderer"
+msgstr "摩斯拉杀手"
+
+#. achievement text
+msgid "Defeat Mothula without being harmed"
+msgstr "无伤击败摩斯拉。"
+
+#. achievement title
+msgid "Blind, Deaf, and Dumb"
+msgstr "又盲又聋又哑"
+
+#. achievement text
+msgid "Defeat Blind without being harmed"
+msgstr "无伤击败盲人。"
+
+#. achievement title
+msgid "Kholdstare Conquerer"
+msgstr "科尔斯塔征服者"
+
+#. achievement text
+msgid "Defeat Kholdstare without being harmed"
+msgstr "无伤击败科尔斯塔。"
+
+#. achievement title
+msgid "Vitreous Vivisector"
+msgstr "解剖维特里奥斯"
+
+#. achievement text
+msgid "Defeat Vitreous without being harmed"
+msgstr "无伤击败维特里奥斯。"
+
+#. achievement title
+msgid "Triumph Over Trinexx"
+msgstr "战胜特伦尼克斯"
+
+#. achievement text
+msgid "Defeat Trinexx without being harmed"
+msgstr "无伤击败特伦尼克斯。"
+
+#. achievement title
+msgid "Boar Hunter"
+msgstr "野猪猎人"
+
+#. achievement text
+msgid "Defeat Ganon without being harmed"
+msgstr "无伤击败加侬。"
+
+#. achievement title
+msgid "Fighting Fit"
+msgstr "斗志昂扬"
+
+#. achievement text
+msgid "Obtain the Fighter's Sword and the Fighter's Shield"
+msgstr "获得战士之剑和战士之盾。"
+
+#. achievement title
+msgid "Master of Hyrule"
+msgstr "海拉鲁的大师"
+
+#. achievement text
+msgid "Obtain the Master Sword"
+msgstr "获得大师之剑。"
+
+#. achievement title
+msgid "Dwarven Craftsmanship"
+msgstr "矮人的手艺"
+
+#. achievement text
+msgid "Obtain the Tempered Sword"
+msgstr "获得淬炼之剑。"
+
+#. achievement title
+msgid "Golden Wish"
+msgstr "黄金之愿"
+
+#. achievement text
+msgid "Obtain the Golden Sword"
+msgstr "获得黄金之剑。"
+
+#. achievement title
+msgid "Free Protection from Fire"
+msgstr "免费防火"
+
+#. achievement text
+msgid "Obtain the Red Shield without spending rupees on it"
+msgstr "不花费卢比获得红盾。"
+
+#. achievement title
+msgid "Firestarter"
+msgstr "星星之火"
+
+#. achievement text
+msgid "Obtain the Lamp"
+msgstr "获得提灯。"
+
+#. achievement title
+msgid "Demolitionist"
+msgstr "爆破手"
+
+#. achievement text
+msgid "Acquire some Bombs"
+msgstr "获得一些炸弹。"
+
+#. achievement title
+msgid "What's Inside?"
+msgstr "瓶里卖的什么药？"
+
+#. achievement text
+msgid "Obtain your first Bottle"
+msgstr "获得你的第一个瓶子。"
+
+#. achievement title
+msgid "All Your Bottles Belong to Us"
+msgstr "你们的瓶子都归我们了"
+
+#. achievement text
+msgid "Obtain all four Bottles"
+msgstr "获得全部四个瓶子。"
+
+#. achievement title
+msgid "The Toughest Shall Now Tremble"
+msgstr "颤抖吧，最强者！"
+
+#. achievement text
+msgid "Obtain the Bug Catching Net"
+msgstr "获得捕虫网。"
+
+#. achievement title
+msgid "Magically Delicious"
+msgstr "魔法般的美味"
+
+#. achievement text
+msgid "Obtain the Magic Powder"
+msgstr "获得魔法粉。"
+
+#. achievement title
+msgid "Ancient Tome"
+msgstr "上古典籍"
+
+#. achievement text
+msgid "Obtain the Book of Mudora"
+msgstr "获得穆多拉之书。"
+
+#. achievement title
+msgid "Rime and Ruin"
+msgstr "冰霜与毁灭"
+
+#. achievement text
+msgid "Obtain the Ice Rod"
+msgstr "获得冰杖。"
+
+#. achievement title
+msgid "Overpriced Merchandise"
+msgstr "漫天要价"
+
+#. achievement text
+msgid "Obtain the Zora's Flippers"
+msgstr "获得佐拉脚蹼。"
+
+#. achievement title
+msgid "Red Goes Faster"
+msgstr "红色三倍速"
+
+#. achievement text
+msgid "Obtain the Magical Boomerang"
+msgstr "获得魔法回旋镖。"
+
+#. achievement title
+msgid "Mirror World"
+msgstr "镜中世界"
+
+#. achievement text
+msgid "Obtain the Magic Mirror"
+msgstr "获得魔法镜。"
+
+#. achievement title
+msgid "You Can't See Me"
+msgstr "你看不见我"
+
+#. achievement text
+msgid "Obtain the Magic Cape"
+msgstr "获得魔法披风。"
+
+#. achievement title
+msgid "Sorcerer's Protection"
+msgstr "术士的庇护"
+
+#. achievement text
+msgid "Obtain the Cane of Byrna"
+msgstr "获得拜尔纳杖。"
+
+#. achievement title
+msgid "Keeping Your Promise"
+msgstr "信守诺言"
+
+#. achievement text
+msgid "Free the bird from the center of Kakariko Village"
+msgstr "释放卡卡利科村中央的小鸟。"
+
+#. achievement title
+msgid "Thunderstruck"
+msgstr "五雷轰顶"
+
+#. achievement text
+msgid "Obtain the Ether Medallion"
+msgstr "获得以太奖章。"
+
+#. achievement title
+msgid "Faultline"
+msgstr "地动山摇"
+
+#. achievement text
+msgid "Obtain the Quake Medallion"
+msgstr "获得地震奖章。"
+
+#. achievement title
+msgid "Ring of Fire"
+msgstr "烈火之环"
+
+#. achievement text
+msgid "Obtain the Bombos Medallion"
+msgstr "获得炸弹魔法奖章。"
+
+#. achievement title
+msgid "A True Curse"
+msgstr "好一个诅咒"
+
+#. achievement text
+msgid "Have a spooky critter curse your magic bar!"
+msgstr "让一只诡异的小家伙诅咒你的魔力槽！"
+
+#. achievement title
+msgid "More! More! More!"
+msgstr "还要！还要！还要！"
+
+#. achievement text
+msgid "Have a maximum bomb capacity of 50 and a maximum arrow capacity of 70 after donating at the Pond of Happiness"
+msgstr "在幸福池捐献后，炸弹携带上限达到 50，箭矢携带上限达到 70。"
+
+#. achievement title
+msgid "Rupee Hunter"
+msgstr "卢比猎人"
+
+#. achievement text
+msgid "Have more than 100 rupees"
+msgstr "持有超过 100 卢比。"
+
+#. achievement title
+msgid "Rupee Collector"
+msgstr "卢比收藏家"
+
+#. achievement text
+msgid "Have more than 400 rupees"
+msgstr "持有超过 400 卢比。"
+
+#. achievement title
+msgid "Rupee Hoarder"
+msgstr "卢比囤积狂"
+
+#. achievement text
+msgid "Have 999 rupees"
+msgstr "持有 999 卢比。"
+
+#. achievement title
+msgid "Love the Past, Again"
+msgstr "旧情复燃"
+
+#. achievement text
+msgid "Have all 20 Heart Containers"
+msgstr "拥有全部 20 个心之容器。"
+
+#. achievement title
+msgid "Riddle of Life"
+msgstr "生命之谜"
+
+#. achievement text
+msgid "Complete the Riddle Quest and earn a new move"
+msgstr "完成谜语任务，并学会新招式。"
+
+#. achievement title
+msgid "Eye of the Zombie"
+msgstr "僵尸之眼"
+
+#. achievement text
+msgid "Defeat Arrghus II without being harmed and without using the Cane of Byrna or the Magic Cape"
+msgstr "无伤击败阿古斯 II，且不使用拜尔纳杖或魔法披风。"
+
+#. achievement title
+msgid "Moth to a Flame"
+msgstr "飞蛾扑火"
+
+#. achievement text
+msgid "Defeat Mothula II without being harmed and without using the Cane of Byrna or the Magic Cape"
+msgstr "无伤击败摩斯拉 II，且不使用拜尔纳杖或魔法披风。"
+
+#. achievement title
+msgid "Green Eyed Monster Girl"
+msgstr "绿眼妖女"
+
+#. achievement text
+msgid "Defeat Blind II without being harmed and without using the Cane of Byrna or the Magic Cape"
+msgstr "无伤击败盲人 II，且不使用拜尔纳杖或魔法披风。"
+
+#. achievement title
+msgid "Ironhead"
+msgstr "铁头功"
+
+#. achievement text
+msgid "Defeat Helmasaur King II without being harmed and without using the Cane of Byrna or the Magic Cape"
+msgstr "无伤击败海尔玛索王 II，且不使用拜尔纳杖或魔法披风。"
+
+#. achievement title
+msgid "Dark Side of Me"
+msgstr "我的黑暗面"
+
+#. achievement text
+msgid "Defeat all of the Dark Links without being harmed and without using the Cane of Byrna or the Magic Cape."
+msgstr "无伤击败所有黑暗林克，且不使用拜尔纳杖或魔法披风。"
+
+#. achievement title
+msgid "Four Swords Are Better Than One"
+msgstr "剑多力量大"
+
+#. achievement text
+msgid "Complete the Palace of the Four Sword"
+msgstr "通关四剑神殿。"
+
+#. achievement title
+msgid "Slash-Free Hero"
+msgstr "不挥剑的勇者"
+
+#. achievement text
+msgid "Beat the game without using the B button. May use dash attacks, but no sword swinging."
+msgstr "不使用 B 键通关游戏。可以使用冲刺攻击，但不能挥剑。"
+
+#. achievement title
+msgid "Legendary Hero"
+msgstr "传说中的勇者"
+
+#. achievement text
+msgid "Beat the game without dying or using the B button. May use dash attacks, but no sword swinging."
+msgstr "不死亡且不使用 B 键通关游戏。可以使用冲刺攻击，但不能挥剑。"
+
+#. achievement title
+msgid "Eastern Hymn"
+msgstr "东方圣歌"
+
+#. achievement text
+msgid "Beat the Eastern Palace with the bare minimum equipment."
+msgstr "以最低限度的装备通关东之神殿。"
+
+#. achievement title
+msgid "Desert Raven"
+msgstr "沙漠渡鸦"
+
+#. achievement text
+msgid "Beat the Desert Palace with the bare minimum equipment."
+msgstr "以最低限度的装备通关沙漠神殿。"
+
+#. achievement title
+msgid "Eiffel Tower High"
+msgstr "高如埃菲尔铁塔"
+
+#. achievement text
+msgid "Beat the Tower of Hera with the bare minimum equipment."
+msgstr "以最低限度的装备通关赫拉之塔。"
+
+#. achievement title
+msgid "Hyrule's Angel"
+msgstr "海拉鲁的天使"
+
+#. achievement text
+msgid "Beat Agahnim in Hyrule Castle with the bare minimum equipment."
+msgstr "以最低限度的装备在海拉鲁城堡击败阿赫尼姆。"
+
+#. achievement title
+msgid "A Shout in the Dark"
+msgstr "黑暗中的呐喊"
+
+#. achievement text
+msgid "Beat the Dark Palace with the bare minimum equipment."
+msgstr "以最低限度的装备通关暗之神殿。"
+
+#. achievement title
+msgid "In the Green Swamp"
+msgstr "绿色沼泽之中"
+
+#. achievement text
+msgid "Beat the Swamp Palace with the bare minimum equipment."
+msgstr "以最低限度的装备通关水之祠堂。"
+
+#. achievement title
+msgid "Dragon's Skull"
+msgstr "龙之颅骨"
+
+#. achievement text
+msgid "Beat the Skull Woods with the bare minimum equipment."
+msgstr "以最低限度的装备通关骷髅森林。"
+
+#. achievement title
+msgid "Rusty Cage"
+msgstr "生锈的牢笼"
+
+#. achievement text
+msgid "Beat the Thieve's Hideout with the bare minimum equipment."
+msgstr "以最低限度的装备通关盗贼之村。"
+
+#. achievement title
+msgid "Fire and Ice"
+msgstr "冰与火之歌"
+
+#. achievement text
+msgid "Beat the Ice Palace with the bare minimum equipment."
+msgstr "以最低限度的装备通关冰之神殿。"
+
+#. achievement title
+msgid "Back in the Swamp"
+msgstr "重返沼泽"
+
+#. achievement text
+msgid "Beat the Misery Mire with the bare minimum equipment."
+msgstr "以最低限度的装备通关恶魔沼泽。"
+
+#. achievement title
+msgid "Khnoro Aamar Fossil"
+msgstr "Khnoro Aamar 化石"
+
+#. achievement text
+msgid "Beat Turtle Rock with the bare minimum equipment."
+msgstr "以最低限度的装备通关龟岩。"
+
+#. achievement title
+msgid "Blood of Ganon"
+msgstr "加侬之血"
+
+#. achievement text
+msgid "Beat Ganon's Tower with the bare minimum equipment."
+msgstr "以最低限度的装备通关加侬之塔。"
+
+#. achievement title
+msgid "Hidden Dungeon"
+msgstr "隐藏迷宫"
+
+#. achievement text
+msgid "Beat the Palace of the Four Swords with the bare minimum equipment."
+msgstr "以最低限度的装备通关四剑神殿。"
+
+#. achievement title
+msgid "Boomerang Love"
+msgstr "回旋镖之恋"
+
+#. achievement text
+msgid "Have the boomerang come back to you again, and again, and again."
+msgstr "让回旋镖回到你手中，一次，又一次，再一次。"
+
+#. achievement title
+msgid "Uranium Rock"
+msgstr "铀矿石"
+
+#. achievement text
+msgid "Get rid of a rock without throwing it."
+msgstr "除掉一块石头，但不能把它扔出去。"
+
+#. achievement title
+msgid "I Fought the Law"
+msgstr "以身试法"
+
+#. achievement text
+msgid "Get past the guards at the beginning of the game before getting your sword."
+msgstr "在游戏开头，拿到剑之前就绕过卫兵。"
+
+#. achievement title
+msgid "Dirty Little Secret"
+msgstr "不可告人的小秘密"
+
+#. achievement text
+msgid "Find the legendary Chris Houlihan room that's inaccessible to most."
+msgstr "找到大多数人都无法进入的传说中的 Chris Houlihan 房间。"
+
+#. menu label
+msgid "Text box"
+msgstr "文本框"
+
+#. quest book
+msgid "The Lumberjack's Riddles"
+msgstr "伐木工的谜语"
+
+#. quest book
+msgid "One of the lumberjacks has ten riddles for Link. The answers are caught with the bug-catching net."
+msgstr "其中一位伐木工给林克准备了十个谜语。答案要用捕虫网来捉。"
+
+#. quest book
+msgid "Visit the lumberjacks' house"
+msgstr "拜访伐木工之家"
+
+#. quest book
+msgid "Solve the riddles"
+msgstr "解开谜语"
+
+#. quest book
+msgid "The Palace of the Four Sword"
+msgstr "四剑神殿"
+
+#. quest book
+msgid "A hole in the pyramid of the Dark World leads to a palace where four swords are waiting."
+msgstr "黑暗世界金字塔上的洞口通往一座神殿，四把剑正在那里等候。"
+
+#. quest book
+msgid "Go through the hole in the pyramid"
+msgstr "穿过金字塔的洞口"
+
+#. quest book
+msgid "Beat the bosses and take the swords"
+msgstr "击败头目，取得剑"
+
+#. quest book
+msgid "Break the barrier and win the final fight"
+msgstr "打破封印，赢得最终决战"
+
+#. quest book
+msgid "Side quest done"
+msgstr "支线任务完成"
+
+#. quest book
+msgid "New side quest"
+msgstr "新支线任务"
+
+#. menu label
+msgid "Europe"
+msgstr "欧洲"
+
+#. menu label
+msgid "Japan"
+msgstr "日本"
+
+#. menu label
+msgid "USA"
+msgstr "美国"
+
+msgid "GBA floor sign"
+msgstr "GBA 楼层标示"
+
+msgid "Floor names as on the GBA"
+msgstr "GBA 的楼层名称"
+
+msgid "The GBA removed Chris Houlihan's message from the secret room full of rupees. On: the tile with the message is back, with the text of the SNES game. The English version gives his name, the German one does not."
+msgstr "GBA 版去掉了满是卢比的密室里克里斯·霍利汉的留言。开启：带有留言的地砖重新出现，使用 SNES 版的文字。英文版提到他的名字，德文版没有。"
+
+msgid "When Link changes floors in a dungeon, the top right shows the GBA's name for it, such as B1F instead of B1. Letters and spelling come from your ROM."
+msgstr "林克在迷宫中换楼层时，右上角显示 GBA 版的楼层名称，例如用 B1F 代替 B1。字母和写法来自你的 ROM。"
+
+msgid "With the German SNES game, Triforge shows wrong floor names, such as SK instead of 1S. On: the floor sign and the dungeon map are right again. Only with the German ROM."
+msgstr "使用德语 SNES 游戏时，Triforge 会显示错误的楼层，例如把 1S 显示成 SK。开启：楼层标示和迷宫地图恢复正确。仅适用于德语 ROM。"

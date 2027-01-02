@@ -35,6 +35,7 @@ internal sealed class Statues : ModSpriteType
     public void Enter(int riddle)
     {
         if (_pictures == null || !Game.World.IsIndoors || Game.World.Room != House) return;
+        _carried = null;
         int left = Game.Link.X & ~511, top = Game.Link.Y & ~511;
         // ein geladener Augenblick bringt seine Statuen mit, und das Spiel meldet den Raum trotzdem als neu betreten
         var there = Game.Actors.OfType<Sprite>().Where(s => s.Exists && s.ModType == this).Select(s => s.Data<Mind>().Who).ToHashSet();
@@ -57,14 +58,18 @@ internal sealed class Statues : ModSpriteType
         {
             m.Look = m.Look < 3 ? m.Look + 1 : 2;                 // Stein, funkelnd, dann hin und her zwischen den beiden farbigen
             m.Wait = Turn;
+            if (m.Look > 1 && Game.Actors.OfType<Sprite>().Where(o => o.Exists && o.ModType == this && o.Data<Mind>().Look > 1).Select(o => o.Data<Mind>().Who).Distinct().Count() == s_places.Length) Deeds.Tell("paint");
             if (Test) _ctx.Log($"STATUE {m.Who} hat jetzt Bild {m.Look}");
         }
         if (m.Look == 1 && ((Game.Memory.frame_counter ^ s.Slot) & 15) == 0) Sparkle(s);
         if (s.State != SpriteState.Active) return;
+        if (_carried == s) { _carried = null; Deeds.Tell("throw"); }       // Link hat sich selbst geworfen: erst jetzt gehoert die Figur wieder ihm
         Dust(s, m);
-        if (Lifted(s)) { if (Test) _ctx.Log($"STATUE {m.Who} gehoben"); return; }
+        if (Lifted(s)) { _carried = m.Who == 1 ? s : null; if (Test) _ctx.Log($"STATUE {m.Who} gehoben"); return; }
         Fall(s, m);
     }
+
+    private Sprite _carried;
 
     private static Box Around(Sprite s) => new(s.X + 2, s.Y + 2, 12, 12);
 

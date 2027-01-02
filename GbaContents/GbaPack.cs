@@ -20,6 +20,7 @@ public sealed class GbaPack
     private readonly Dictionary<string, byte[]> _parts = new();
     private GbaRom _rom;
     private bool _grown;
+    private int _quiet;
 
     /// <summary>Pruefsumme (SHA-1) der ROM.</summary>
     public string Sha1 { get; }
@@ -27,6 +28,7 @@ public sealed class GbaPack
     public string Region { get; private set; }
     /// <summary>Wurde beim Oeffnen neu entpackt?</summary>
     public bool Fresh { get; private set; }
+    internal static Action<string> Missing;                     // Testlauf: dieser Teil kam aus der ROM
 
     private GbaPack(string roms, string sha1) => (Sha1, _folder) = (sha1, Path.Combine(roms, sha1));
 
@@ -84,7 +86,7 @@ public sealed class GbaPack
     /// <summary>Nach dem Einrichten: Neues auf die Festplatte legen und die ROM wieder zumachen.</summary>
     public void Save()
     {
-        if (_grown || Fresh)
+        if (_grown || Fresh || Tones.Files.Any(f => !File.Exists(Sound(f))))          // auch wenn nur ein Ton dazukommt
         {
             foreach (string name in Tones.Files) if (Fresh || !File.Exists(Sound(name))) Render(name);
             string data = Path.Combine(_folder, Data), half = data + ".neu";
@@ -106,6 +108,14 @@ public sealed class GbaPack
         (_grown, Fresh, _rom) = (false, false, null);
     }
 
+    /// <summary>Jedes Bild: kam im Spiel noch ein Teil aus der ROM, steht er zwei Sekunden spaeter auch im Paket, und die ROM ist wieder zu. Null: nichts zu tun oder gelungen.</summary>
+    public Exception Late()
+    {
+        if (!_grown || Fresh || ++_quiet < 120) return null;
+        try { Save(); return null; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { _grown = false; return e; }
+    }
+
     // die ROM selbst: nur, wenn etwas im Paket fehlt
     private GbaRom Rom => _rom ??= GbaRom.Open(File.ReadAllBytes(Path.Combine(_folder, File_)), out var problem) ?? throw new InvalidDataException(problem());
 
@@ -114,11 +124,12 @@ public sealed class GbaPack
     {
         if (!_parts.TryGetValue(key, out var bytes))
         {
+            if (Game.Launch.Has("GBA_PAKET")) Missing?.Invoke(key);
             T made = build(Rom);
             var to = new MemoryStream();
             using (var w = new BinaryWriter(new BufferedStream(new DeflateStream(to, CompressionLevel.Optimal), 1 << 16))) { w.Write(made != null); if (made != null) write(w, made); }
             _parts[key] = to.ToArray();
-            _grown = true;
+            (_grown, _quiet) = (true, 0);
             if (made == null || Bright == null) return made;
             bytes = _parts[key];
         }
@@ -138,6 +149,7 @@ public sealed class GbaPack
     }
     private static ushort Lift(ushort c) => Bright == null ? c : (ushort)(Bright[c & 31] | Bright[c >> 5 & 31] << 5 | Bright[c >> 10 & 31] << 10);
 
+    public byte[] DarkMap() => Part("Kartenrand", r => r.DarkMap(), Bytes, Bytes);
     public ushort[] Curves() => Words("Helligkeitskurven", r => r.Curves());
     public ushort[] RoomColors() => Words("Raumfarben", r => r.RoomColors());
     public ushort[] IceColors() => Words("Eisblau", r => r.IceColors());
@@ -146,8 +158,11 @@ public sealed class GbaPack
 
     public ushort[] FluteSpot() => Words("Landeplatz", r => r.FluteSpot());
     public ushort[] Camera() => Words("Kamera", r => r.Camera());
+    public byte[] EastSigns() => Part("Ostzeichen", r => r.EastSigns(), Bytes, Bytes);
+    public ushort[] Shades() => Words("Farbbits3", r => r.Shades());
     public byte[][] Digits() => Part("Ziffern", r => r.Digits(), (w, x) => List(w, x, Bytes), r => List(r, Bytes).ToArray());
-    public byte[] Wounds(int type) => Part($"Wunden{type:X2}", r => r.Wounds(type), Bytes, Bytes);
+    private byte[] _wounds;                            // ein Teil fuer alle Figuren
+    public byte[] Wounds(int type) => (_wounds ??= Part("Wunden", r => r.Wounds(), Bytes, Bytes))?[(16 * type)..(16 * type + 16)];
     public List<GbaRom.Figure> Figures(int room) => Part($"Figuren{room:X2}", r => r.Figures(room),
         (w, x) => List(w, x, (o, f) => { o.Write(f.Row); o.Write(f.Column); o.Write(f.Type); }), r => List(r, i => new GbaRom.Figure(i.ReadByte(), i.ReadByte(), i.ReadByte())));
     public List<GbaRom.Figure> AreaFigures(int area) => Part($"Gebietsfiguren{area:X2}", r => r.AreaFigures(area),
@@ -155,6 +170,16 @@ public sealed class GbaPack
     public ushort[] AreaMap(int area) => Words($"Gebietskarte{area:X2}", r => r.AreaMap(area));
     public byte[] DigPictures() => Part("Graben", r => r.DigPictures(), Bytes, Bytes);
     public byte[] SoftFields() => Part("Grabfelder", r => r.SoftFields(), Bytes, Bytes);
+    /// <summary>Ein Raum, der auf dem GBA anders gebaut ist (0.11C).</summary>
+    public GbaRom.PlaceRoom Place(int room) => Part($"Umbau{room:X3}", r => r.Place(room), Write, Place);
+    public ushort[] PlaceOutside(int screen) => Words($"Umbau draussen{screen:X2}", r => r.PlaceOutside(screen));
+    private static void Write(BinaryWriter w, GbaRom.PlaceRoom x)
+    {
+        foreach (ushort word in x.Map) w.Write(word);
+        foreach (var list in new[] { x.Things, x.Doors, x.Secrets, x.Blocks, x.Figures }) Bytes(w, list);
+        w.Write(x.Tag);
+    }
+    private static GbaRom.PlaceRoom Place(BinaryReader r) => new(Enumerable.Range(0, 4096).Select(_ => r.ReadUInt16()).ToArray(), Bytes(r), Bytes(r), Bytes(r), Bytes(r), Bytes(r), r.ReadByte());
     public byte[] ShopRoom() => Part("Ladenraum", r => r.ShopRoom(), Bytes, Bytes);
     public (byte Set, byte[] Sheets) FigureSet(int room)
     {
@@ -184,6 +209,8 @@ public sealed class GbaPack
     public ModImage Uncle() => Picture("Onkel", r => r.Uncle());
     public GbaRom.Speech Text(int number, string language) => Part($"Rede{number}{language}", r => r.Text(number, language),
         (w, x) => { w.Write(x.Text); List(w, x.Answers, (o, s) => o.Write(s)); }, r => new GbaRom.Speech(r.ReadString(), List(r, i => i.ReadString()).ToArray()));
+    public string Asked(int number, string language) => Part($"Frage{number}{language}", r => r.Asked(number, language), (w, x) => w.Write(x), r => r.ReadString());
+    public byte[][] Select(string language) => Part("Auswahl" + language, r => r.Select(language), (w, x) => List(w, x, Bytes), r => List(r, Bytes).ToArray());
     public string Exact(int number, string language) => Part($"Text{number}{language}", r => r.Exact(number, language), (w, x) => w.Write(x), r => r.ReadString());
     public (byte[] Pixels, int Width)[] Letters(int[] codes) => Part<(byte[] Pixels, int Width)[]>("Buchstaben" + string.Join("-", codes), r => r.Letters(codes), (w, x) => List(w, x, (o, l) => { Bytes(o, l.Pixels); o.Write(l.Width); }), r => List(r, i => (Pixels: Bytes(i), Width: i.ReadInt32())).ToArray());
     /// <summary>Alle Texte, die auch das SNES-Spiel hat, unter dessen Nummern; null: die ROM hat diese Sprache nicht.</summary>

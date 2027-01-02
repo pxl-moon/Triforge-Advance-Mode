@@ -173,6 +173,7 @@ internal sealed class SparklingRocks(GbaContentsMod mod, ModContext ctx)
             m.sprite_delay_aux3[at] = m.sprite_delay_aux4[at] = 0x20;                // so lange nicht aufzuheben, und das Schwert zuendet die Bombe nicht
         });
         if (made == null) return;
+        if (kind == Bomb) Deeds.Tell("dry");
         int from = s.X - m.BG2HOFS_copy2 - 80;
         if (m.sound_effect_1 == 0) m.sound_effect_1 = (byte)(Knock | (from < 0 ? 0x80 : from < 80 ? 0 : 0x40));
         (s.Wait, s.Flash) = (Pause, Pause);

@@ -1,0 +1,868 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+#. achievement title
+msgid "Thriller"
+msgstr "Thriller"
+
+#. achievement text
+msgid "Jump over a tombstone in the graveyard."
+msgstr "Spring auf dem Friedhof über einen Grabstein."
+
+#. achievement title
+msgid "Shield Yourself"
+msgstr "Schild und Sühne"
+
+#. achievement text
+msgid "Buy every kind of shield again after a Like Like has run off with yours."
+msgstr "Kaufe jede Art von Schild neu, nachdem ein Raubschleim dir deinen gestohlen hat."
+
+#. achievement title
+msgid "Winged Goods"
+msgstr "Beflügelte Ware"
+
+#. achievement text
+msgid "Buy a bee, a fairy and a golden bee."
+msgstr "Kaufe eine Biene, eine Fee und eine goldene Biene."
+
+#. achievement title
+msgid "Move a Block!"
+msgstr "Zieh um den Block"
+
+#. achievement text
+msgid "Solve the block puzzle in the rebuilt Ice Palace."
+msgstr "Löse das Blockrätsel im umgebauten Eispalast."
+
+#. achievement title
+msgid "A Familiar Face"
+msgstr "Ein bekanntes Gesicht"
+
+#. achievement text
+msgid "Meet Maple in the witch's hut."
+msgstr "Triff Maple in der Hexenhütte."
+
+#. achievement title
+msgid "Bark and Bite"
+msgstr "Bombiger Baum"
+
+#. achievement text
+msgid "Talk to a tree in the Dark World and get a bomb as thanks."
+msgstr "Sprich mit einem Baum der Schattenwelt und bekomm zum Dank eine Bombe."
+
+#. achievement title
+msgid "Light 'Em Up"
+msgstr "Mir geht ein Licht auf"
+
+#. achievement text
+msgid "Defeat an enemy with the flame of your lamp."
+msgstr "Besiege einen Gegner mit der Flamme deiner Lampe."
+
+#. achievement title
+msgid "Clay Pigeons"
+msgstr "Tontaubenschießen"
+
+#. achievement text
+msgid "Shatter a row of three pots with a single silver arrow."
+msgstr "Zerbrich eine Reihe von drei Krügen mit einem einzigen Silberpfeil."
+
+#. achievement title
+msgid "Signing Off"
+msgstr "Schilderwald gelichtet"
+
+#. achievement text
+msgid "Cut down 20 signs with your sword, in either world."
+msgstr "Zerschlage 20 Schilder mit dem Schwert, egal in welcher Welt."
+
+#. achievement title
+msgid "Flat Plant"
+msgstr "Plattgemacht"
+
+#. achievement text
+msgid "Flatten a bush with the magic hammer."
+msgstr "Mach einen Busch mit dem Zauberhammer platt."
+
+#. achievement title
+msgid "Deep Diver"
+msgstr "Abgetaucht"
+
+#. achievement text
+msgid "Dodge an enemy attack by diving."
+msgstr "Weiche einem Angriff aus, indem du untertauchst."
+
+#. achievement title
+msgid "First-Class Ticket"
+msgstr "Ticket erster Klasse"
+
+#. achievement text
+msgid "Call the bird with your flute and fly to Turtle Rock."
+msgstr "Ruf mit der Flöte den Vogel und flieg zum Schildkrötenfelsen."
+
+#. achievement title
+msgid "Rock Bottom"
+msgstr "Steinreich"
+
+#. achievement text
+msgid "Hit a sparkling rock or skull until it has no more rupees to give."
+msgstr "Schlag auf einen funkelnden Stein oder Schädel, bis er keine Rubine mehr hergibt."
+
+#. achievement title
+msgid "True Hero"
+msgstr "Wahrer Held"
+
+#. achievement text
+msgid "Prove yourself to the doorkeeper of the Palace of the Four Sword."
+msgstr "Beweise dich vor dem Türsteher am Palast der vier Schwerter."
+
+#. achievement title
+msgid "Four of a Kind"
+msgstr "Viererpasch"
+
+#. achievement text
+msgid "Collect all four swords in the Palace of the Four Sword."
+msgstr "Sammle im Palast der vier Schwerter alle vier Schwerter."
+
+#. achievement title
+msgid "Know-It-All"
+msgstr "Besserwisser"
+
+#. achievement text
+msgid "Solve all ten riddles without a single wrong answer."
+msgstr "Löse alle zehn Rätsel ohne eine einzige falsche Antwort."
+
+#. achievement title
+msgid "Give That Back!"
+msgstr "Gib das wieder her!"
+
+#. achievement text
+msgid "Defeat a Like Like that has your shield before it flies away."
+msgstr "Besiege einen Raubschleim, der deinen Schild hat, bevor der Schild davonfliegt."
+
+#. achievement title
+msgid "Smooth Sailing"
+msgstr "Mit allen Wassern gewaschen"
+
+#. achievement text
+msgid "Cross the flooded room of the Palace of the Four Sword unhurt."
+msgstr "Durchquere den überfluteten Raum im Palast der vier Schwerter unverletzt."
+
+#. achievement title
+msgid "Mind the Gap"
+msgstr "Vorsicht, Lücke!"
+
+#. achievement text
+msgid "Clear the room with the crumbling floor without falling."
+msgstr "Schaffe den Raum mit dem bröckelnden Boden, ohne zu fallen."
+
+#. achievement title
+msgid "Dizzy Spell"
+msgstr "Drehwurm"
+
+#. achievement text
+msgid "Keep a single Hurricane Spin going for 20 rounds."
+msgstr "Dreh dich mit einer einzigen Wirbelattacke 20 Runden lang."
+
+#. achievement title
+msgid "En Garde"
+msgstr "En garde"
+
+#. achievement text
+msgid "Cross blades with each of the four Links."
+msgstr "Kreuze mit jedem der vier Links die Klingen."
+
+#. achievement title
+msgid "Jack of All Trades"
+msgstr "Hansdampf in allen Gassen"
+
+#. achievement text
+msgid "Use 20 different items at least once."
+msgstr "Benutze 20 verschiedene Gegenstände mindestens einmal."
+
+#. achievement title
+msgid "Fresh Coat of Paint"
+msgstr "Frischer Anstrich"
+
+#. achievement text
+msgid "Bring color to all three little statues in Link's house."
+msgstr "Bring Farbe auf alle drei kleinen Statuen in Links Haus."
+
+#. achievement title
+msgid "Catch and Release"
+msgstr "Fangen und freilassen"
+
+#. achievement text
+msgid "Catch an answer to a riddle with your net, then let it go."
+msgstr "Fang die Lösung eines Rätsels mit dem Netz und lass sie dann wieder frei."
+
+#. achievement title
+msgid "No Refunds"
+msgstr "Kein Geld zurück"
+
+#. achievement text
+msgid "Pay the doorkeeper of the palace five times."
+msgstr "Bezahle den Türsteher des Palasts fünfmal."
+
+#. achievement title
+msgid "Speed Reading"
+msgstr "Schnell überflogen"
+
+#. achievement text
+msgid "Cut through a sign at full dash."
+msgstr "Zerschlage ein Schild in vollem Lauf."
+
+#. achievement title
+msgid "Throw Yourself Into It"
+msgstr "Wirf dich ins Zeug"
+
+#. achievement text
+msgid "Throw the little statue of Link in his own house."
+msgstr "Wirf die kleine Link-Statue in seinem eigenen Haus."
+
+#. achievement title
+msgid "Safe and Sound"
+msgstr "Sicher und wohlbehalten"
+
+#. achievement text
+msgid "Smuggle Princess Zelda out of the Hyrule Castle dungeons and to safety at the Sanctuary"
+msgstr "Bring Prinzessin Zelda aus dem Verlies von Schloss Hyrule in die sichere Kathedrale"
+
+#. achievement title
+msgid "Courage of Your Convictions"
+msgstr "Mut zur Überzeugung"
+
+#. achievement text
+msgid "Obtain the Pendant of Courage from the Eastern Palace"
+msgstr "Hol dir das Amulett des Mutes im Ost-Palast"
+
+#. achievement title
+msgid "Power of the Earth"
+msgstr "Kraft der Erde"
+
+#. achievement text
+msgid "Obtain the Pendant of Power from the Desert Palace"
+msgstr "Hol dir das Amulett der Stärke im Wüstenpalast"
+
+#. achievement title
+msgid "Wisdom Atop the Mountain"
+msgstr "Weisheit auf dem Gipfel"
+
+#. achievement text
+msgid "Obtain the Pendant of Wisdom from the Tower of Hera"
+msgstr "Hol dir das Amulett der Weisheit im Bergturm"
+
+#. achievement title
+msgid "Dishonorable Duel"
+msgstr "Unehrenhaftes Duell"
+
+#. achievement text
+msgid "Enter the Dark World for the first time"
+msgstr "Betritt zum ersten Mal die Schattenwelt"
+
+#. achievement title
+msgid "Slayer of Darkness"
+msgstr "Bezwinger der Dunkelheit"
+
+#. achievement text
+msgid "Free a maiden from the Palace of Darkness"
+msgstr "Befreie ein Mädchen aus dem Palast der Dunkelheit"
+
+#. achievement title
+msgid "Swamp Seeker"
+msgstr "Sumpfsucher"
+
+#. achievement text
+msgid "Free a maiden from the Swamp Palace"
+msgstr "Befreie ein Mädchen aus dem Sumpfpalast"
+
+#. achievement title
+msgid "Skull Survivor"
+msgstr "Totenkopf überlebt"
+
+#. achievement text
+msgid "Free a maiden from Skull Woods"
+msgstr "Befreie ein Mädchen aus dem Skelettwald"
+
+#. achievement title
+msgid "Thief in the Night"
+msgstr "Dieb in der Nacht"
+
+#. achievement text
+msgid "Free a maiden from the Thieves' Hideout"
+msgstr "Befreie ein Mädchen aus dem Versteck der Diebe unter der Drachenstatue"
+
+#. achievement title
+msgid "Icy Reception"
+msgstr "Frostiger Empfang"
+
+#. achievement text
+msgid "Free a maiden from the Ice Palace"
+msgstr "Befreie ein Mädchen aus dem Eispalast"
+
+#. achievement title
+msgid "Miserable in the Muck"
+msgstr "Elend im Morast"
+
+#. achievement text
+msgid "Free a maiden from Misery Mire"
+msgstr "Befreie ein Mädchen aus dem Wüstensee"
+
+#. achievement title
+msgid "Slow and Steady Does It"
+msgstr "Langsam, aber sicher"
+
+#. achievement text
+msgid "Free Princess Zelda from Turtle Rock"
+msgstr "Befreie Prinzessin Zelda aus dem Schildkrötenfelsen"
+
+#. achievement title
+msgid "Eternal Evil"
+msgstr "Das ewige Böse"
+
+#. achievement text
+msgid "Discover the true entity behind the plot to capture all of the maidens"
+msgstr "Finde heraus, wer wirklich hinter der Entführung der Mädchen steckt"
+
+#. achievement title
+msgid "The Golden Age"
+msgstr "Das goldene Zeitalter"
+
+#. achievement text
+msgid "Return the Golden Land to its former glory"
+msgstr "Gib dem Goldenen Land seinen alten Glanz zurück"
+
+#. achievement title
+msgid "Unbroken Link"
+msgstr "Unverwüstlich"
+
+#. achievement text
+msgid "Beat the game without getting a Game Over screen"
+msgstr "Spiel das Spiel durch, ohne ein einziges Game Over zu sehen"
+
+#. achievement title
+msgid "Armos Annihilator"
+msgstr "Armos-Zertrümmerer"
+
+#. achievement text
+msgid "Defeat all of the Armos Knights without being harmed"
+msgstr "Besiege alle Armos-Ritter, ohne verletzt zu werden"
+
+#. achievement title
+msgid "Lanmola Lancer"
+msgstr "Lanmola-Lanze"
+
+#. achievement text
+msgid "Defeat all three Lanmolas without being harmed"
+msgstr "Besiege alle drei Lanmolas, ohne verletzt zu werden"
+
+#. achievement title
+msgid "Moldorm Mangler"
+msgstr "Moldorm in der Mangel"
+
+#. achievement text
+msgid "Defeat Moldorm without being harmed"
+msgstr "Besiege Moldorm, ohne verletzt zu werden"
+
+#. achievement title
+msgid "Agahnim Agonizer"
+msgstr "Agahnims Albtraum"
+
+#. achievement text
+msgid "Defeat Agahnim without being harmed in Hyrule Castle"
+msgstr "Besiege Agahnim in Schloss Hyrule, ohne verletzt zu werden"
+
+#. achievement title
+msgid "Kingkiller"
+msgstr "Königsmörder"
+
+#. achievement text
+msgid "Defeat the Helmasaur King without being harmed"
+msgstr "Besiege den Helmasaur-König, ohne verletzt zu werden"
+
+#. achievement title
+msgid "The Answer to Arrghus"
+msgstr "Die Antwort auf Arrghus"
+
+#. achievement text
+msgid "Defeat Arrghus without being harmed"
+msgstr "Besiege Arrghus, ohne verletzt zu werden"
+
+#. achievement title
+msgid "Mothula Murderer"
+msgstr "Mottenkugel"
+
+#. achievement text
+msgid "Defeat Mothula without being harmed"
+msgstr "Besiege Mothula, ohne verletzt zu werden"
+
+#. achievement title
+msgid "Blind, Deaf, and Dumb"
+msgstr "Blind, taub und stumm"
+
+#. achievement text
+msgid "Defeat Blind without being harmed"
+msgstr "Besiege Blind, ohne verletzt zu werden"
+
+#. achievement title
+msgid "Kholdstare Conquerer"
+msgstr "Kholdstare kaltgestellt"
+
+#. achievement text
+msgid "Defeat Kholdstare without being harmed"
+msgstr "Besiege Kholdstare, ohne verletzt zu werden"
+
+#. achievement title
+msgid "Vitreous Vivisector"
+msgstr "Auge um Auge"
+
+#. achievement text
+msgid "Defeat Vitreous without being harmed"
+msgstr "Besiege Vitreous, ohne verletzt zu werden"
+
+#. achievement title
+msgid "Triumph Over Trinexx"
+msgstr "Triumph über Trinexx"
+
+#. achievement text
+msgid "Defeat Trinexx without being harmed"
+msgstr "Besiege Trinexx, ohne verletzt zu werden"
+
+#. achievement title
+msgid "Boar Hunter"
+msgstr "Wildschweinjagd"
+
+#. achievement text
+msgid "Defeat Ganon without being harmed"
+msgstr "Besiege Ganon, ohne verletzt zu werden"
+
+#. achievement title
+msgid "Fighting Fit"
+msgstr "Kampfbereit"
+
+#. achievement text
+msgid "Obtain the Fighter's Sword and the Fighter's Shield"
+msgstr "Hol dir das Kämpferschwert und den ersten Schild"
+
+#. achievement title
+msgid "Master of Hyrule"
+msgstr "Meister von Hyrule"
+
+#. achievement text
+msgid "Obtain the Master Sword"
+msgstr "Hol dir das Master-Schwert"
+
+#. achievement title
+msgid "Dwarven Craftsmanship"
+msgstr "Zwergenschmiedekunst"
+
+#. achievement text
+msgid "Obtain the Tempered Sword"
+msgstr "Hol dir das gehärtete Schwert"
+
+#. achievement title
+msgid "Golden Wish"
+msgstr "Goldener Wunsch"
+
+#. achievement text
+msgid "Obtain the Golden Sword"
+msgstr "Hol dir das goldene Schwert"
+
+#. achievement title
+msgid "Free Protection from Fire"
+msgstr "Brandschutz gratis"
+
+#. achievement text
+msgid "Obtain the Red Shield without spending rupees on it"
+msgstr "Hol dir den Feuerschild, ohne Rubine dafür auszugeben"
+
+#. achievement title
+msgid "Firestarter"
+msgstr "Zündler"
+
+#. achievement text
+msgid "Obtain the Lamp"
+msgstr "Hol dir die Lampe"
+
+#. achievement title
+msgid "Demolitionist"
+msgstr "Sprengmeister"
+
+#. achievement text
+msgid "Acquire some Bombs"
+msgstr "Besorg dir Bomben"
+
+#. achievement title
+msgid "What's Inside?"
+msgstr "Was ist da drin?"
+
+#. achievement text
+msgid "Obtain your first Bottle"
+msgstr "Hol dir deine erste Flasche"
+
+#. achievement title
+msgid "All Your Bottles Belong to Us"
+msgstr "Alle Flaschen gehören uns"
+
+#. achievement text
+msgid "Obtain all four Bottles"
+msgstr "Hol dir alle vier Flaschen"
+
+#. achievement title
+msgid "The Toughest Shall Now Tremble"
+msgstr "Jetzt zittern die Stärksten"
+
+#. achievement text
+msgid "Obtain the Bug Catching Net"
+msgstr "Hol dir das Schmetterlingsnetz"
+
+#. achievement title
+msgid "Magically Delicious"
+msgstr "Zauberhaft lecker"
+
+#. achievement text
+msgid "Obtain the Magic Powder"
+msgstr "Hol dir das Zauberpulver"
+
+#. achievement title
+msgid "Ancient Tome"
+msgstr "Uralter Wälzer"
+
+#. achievement text
+msgid "Obtain the Book of Mudora"
+msgstr "Hol dir das Buch Mudora"
+
+#. achievement title
+msgid "Rime and Ruin"
+msgstr "Eiskalt erwischt"
+
+#. achievement text
+msgid "Obtain the Ice Rod"
+msgstr "Hol dir den Eisstab"
+
+#. achievement title
+msgid "Overpriced Merchandise"
+msgstr "Wucherpreis"
+
+#. achievement text
+msgid "Obtain the Zora's Flippers"
+msgstr "Hol dir Zoras Flossen"
+
+#. achievement title
+msgid "Red Goes Faster"
+msgstr "Rot ist schneller"
+
+#. achievement text
+msgid "Obtain the Magical Boomerang"
+msgstr "Hol dir den Zauber-Bumerang"
+
+#. achievement title
+msgid "Mirror World"
+msgstr "Spiegelwelt"
+
+#. achievement text
+msgid "Obtain the Magic Mirror"
+msgstr "Hol dir den Zauberspiegel"
+
+#. achievement title
+msgid "You Can't See Me"
+msgstr "Du siehst mich nicht"
+
+#. achievement text
+msgid "Obtain the Magic Cape"
+msgstr "Hol dir den Zauberumhang"
+
+#. achievement title
+msgid "Sorcerer's Protection"
+msgstr "Schutz des Zauberers"
+
+#. achievement text
+msgid "Obtain the Cane of Byrna"
+msgstr "Hol dir den Byrna-Stab"
+
+#. achievement title
+msgid "Keeping Your Promise"
+msgstr "Versprochen ist versprochen"
+
+#. achievement text
+msgid "Free the bird from the center of Kakariko Village"
+msgstr "Befreie den Vogel in der Mitte von Kakariko"
+
+#. achievement title
+msgid "Thunderstruck"
+msgstr "Wie vom Donner gerührt"
+
+#. achievement text
+msgid "Obtain the Ether Medallion"
+msgstr "Hol dir das Luft-Medaillon"
+
+#. achievement title
+msgid "Faultline"
+msgstr "Bruchlinie"
+
+#. achievement text
+msgid "Obtain the Quake Medallion"
+msgstr "Hol dir das Erde-Medaillon"
+
+#. achievement title
+msgid "Ring of Fire"
+msgstr "Feuerring"
+
+#. achievement text
+msgid "Obtain the Bombos Medallion"
+msgstr "Hol dir das Feuer-Medaillon"
+
+#. achievement title
+msgid "A True Curse"
+msgstr "Ein wahrer Fluch"
+
+#. achievement text
+msgid "Have a spooky critter curse your magic bar!"
+msgstr "Lass deine Magieleiste von einem unheimlichen Wesen verfluchen!"
+
+#. achievement title
+msgid "More! More! More!"
+msgstr "Mehr! Mehr! Mehr!"
+
+#. achievement text
+msgid "Have a maximum bomb capacity of 50 and a maximum arrow capacity of 70 after donating at the Pond of Happiness"
+msgstr "Spende am Glücksteich, bis du 50 Bomben und 70 Pfeile tragen kannst"
+
+#. achievement title
+msgid "Rupee Hunter"
+msgstr "Rubinjäger"
+
+#. achievement text
+msgid "Have more than 100 rupees"
+msgstr "Besitze mehr als 100 Rubine"
+
+#. achievement title
+msgid "Rupee Collector"
+msgstr "Rubinsammler"
+
+#. achievement text
+msgid "Have more than 400 rupees"
+msgstr "Besitze mehr als 400 Rubine"
+
+#. achievement title
+msgid "Rupee Hoarder"
+msgstr "Rubinhamster"
+
+#. achievement text
+msgid "Have 999 rupees"
+msgstr "Besitze 999 Rubine"
+
+#. achievement title
+msgid "Love the Past, Again"
+msgstr "Alte Liebe rostet nicht"
+
+#. achievement text
+msgid "Have all 20 Heart Containers"
+msgstr "Besitze alle 20 Herzcontainer"
+
+#. achievement title
+msgid "Riddle of Life"
+msgstr "Rätsel des Lebens"
+
+#. achievement text
+msgid "Complete the Riddle Quest and earn a new move"
+msgstr "Löse alle Rätsel und lerne dafür eine neue Attacke"
+
+#. achievement title
+msgid "Eye of the Zombie"
+msgstr "Das Auge des Zombies"
+
+#. achievement text
+msgid "Defeat Arrghus II without being harmed and without using the Cane of Byrna or the Magic Cape"
+msgstr "Besiege Arrghus II, ohne Treffer, ohne Byrna-Stab und ohne Zauberumhang"
+
+#. achievement title
+msgid "Moth to a Flame"
+msgstr "Wie die Motte zum Licht"
+
+#. achievement text
+msgid "Defeat Mothula II without being harmed and without using the Cane of Byrna or the Magic Cape"
+msgstr "Besiege Mothula II, ohne Treffer, ohne Byrna-Stab und ohne Zauberumhang"
+
+#. achievement title
+msgid "Green Eyed Monster Girl"
+msgstr "Grünäugiges Monster"
+
+#. achievement text
+msgid "Defeat Blind II without being harmed and without using the Cane of Byrna or the Magic Cape"
+msgstr "Besiege Blind II, ohne Treffer, ohne Byrna-Stab und ohne Zauberumhang"
+
+#. achievement title
+msgid "Ironhead"
+msgstr "Eisenschädel"
+
+#. achievement text
+msgid "Defeat Helmasaur King II without being harmed and without using the Cane of Byrna or the Magic Cape"
+msgstr "Besiege Helmasaur-König II, ohne Treffer, Byrna-Stab und Zauberumhang"
+
+#. achievement title
+msgid "Dark Side of Me"
+msgstr "Meine dunkle Seite"
+
+#. achievement text
+msgid "Defeat all of the Dark Links without being harmed and without using the Cane of Byrna or the Magic Cape."
+msgstr "Besiege alle dunklen Links, ohne Treffer, Byrna-Stab und Zauberumhang."
+
+#. achievement title
+msgid "Four Swords Are Better Than One"
+msgstr "Vier Schwerter sind besser als eins"
+
+#. achievement text
+msgid "Complete the Palace of the Four Sword"
+msgstr "Schließe den Palast der vier Schwerter ab"
+
+#. achievement title
+msgid "Slash-Free Hero"
+msgstr "Held ohne Hieb"
+
+#. achievement text
+msgid "Beat the game without using the B button. May use dash attacks, but no sword swinging."
+msgstr "Spiel durch, ohne die Taste B zu benutzen. Angriffe im Lauf sind erlaubt."
+
+#. achievement title
+msgid "Legendary Hero"
+msgstr "Legendärer Held"
+
+#. achievement text
+msgid "Beat the game without dying or using the B button. May use dash attacks, but no sword swinging."
+msgstr "Spiel durch, ohne zu sterben und ohne Taste B. Angriffe im Lauf sind erlaubt."
+
+#. achievement title
+msgid "Eastern Hymn"
+msgstr "Hymne des Ostens"
+
+#. achievement text
+msgid "Beat the Eastern Palace with the bare minimum equipment."
+msgstr "Schaffe den Ost-Palast mit der nötigsten Ausrüstung."
+
+#. achievement title
+msgid "Desert Raven"
+msgstr "Wüstenrabe"
+
+#. achievement text
+msgid "Beat the Desert Palace with the bare minimum equipment."
+msgstr "Schaffe den Wüstenpalast mit der nötigsten Ausrüstung."
+
+#. achievement title
+msgid "Eiffel Tower High"
+msgstr "Hoch wie der Eiffelturm"
+
+#. achievement text
+msgid "Beat the Tower of Hera with the bare minimum equipment."
+msgstr "Schaffe den Bergturm mit der nötigsten Ausrüstung."
+
+#. achievement title
+msgid "Hyrule's Angel"
+msgstr "Hyrules Engel"
+
+#. achievement text
+msgid "Beat Agahnim in Hyrule Castle with the bare minimum equipment."
+msgstr "Besiege Agahnim in Schloss Hyrule mit der nötigsten Ausrüstung."
+
+#. achievement title
+msgid "A Shout in the Dark"
+msgstr "Ein Schrei im Dunkeln"
+
+#. achievement text
+msgid "Beat the Dark Palace with the bare minimum equipment."
+msgstr "Schaffe den Palast der Dunkelheit mit der nötigsten Ausrüstung."
+
+#. achievement title
+msgid "In the Green Swamp"
+msgstr "Im grünen Sumpf"
+
+#. achievement text
+msgid "Beat the Swamp Palace with the bare minimum equipment."
+msgstr "Schaffe den Sumpfpalast mit der nötigsten Ausrüstung."
+
+#. achievement title
+msgid "Dragon's Skull"
+msgstr "Drachenschädel"
+
+#. achievement text
+msgid "Beat the Skull Woods with the bare minimum equipment."
+msgstr "Schaffe den Skelettwald mit der nötigsten Ausrüstung."
+
+#. achievement title
+msgid "Rusty Cage"
+msgstr "Rostiger Käfig"
+
+#. achievement text
+msgid "Beat the Thieve's Hideout with the bare minimum equipment."
+msgstr "Schaffe das Versteck der Diebe mit der nötigsten Ausrüstung."
+
+#. achievement title
+msgid "Fire and Ice"
+msgstr "Feuer und Eis"
+
+#. achievement text
+msgid "Beat the Ice Palace with the bare minimum equipment."
+msgstr "Schaffe den Eispalast mit der nötigsten Ausrüstung."
+
+#. achievement title
+msgid "Back in the Swamp"
+msgstr "Zurück im Sumpf"
+
+#. achievement text
+msgid "Beat the Misery Mire with the bare minimum equipment."
+msgstr "Schaffe den Wüstensee mit der nötigsten Ausrüstung."
+
+#. achievement title
+msgid "Khnoro Aamar Fossil"
+msgstr "Khnoro-Aamar-Fossil"
+
+#. achievement text
+msgid "Beat Turtle Rock with the bare minimum equipment."
+msgstr "Schaffe den Schildkrötenfelsen mit der nötigsten Ausrüstung."
+
+#. achievement title
+msgid "Blood of Ganon"
+msgstr "Ganons Blut"
+
+#. achievement text
+msgid "Beat Ganon's Tower with the bare minimum equipment."
+msgstr "Schaffe Ganons Turm mit der nötigsten Ausrüstung."
+
+#. achievement title
+msgid "Hidden Dungeon"
+msgstr "Verborgenes Verlies"
+
+#. achievement text
+msgid "Beat the Palace of the Four Swords with the bare minimum equipment."
+msgstr "Schaffe den Palast der vier Schwerter mit der nötigsten Ausrüstung."
+
+#. achievement title
+msgid "Boomerang Love"
+msgstr "Bumerangliebe"
+
+#. achievement text
+msgid "Have the boomerang come back to you again, and again, and again."
+msgstr "Lass den Bumerang immer und immer und immer wieder zu dir zurückkommen."
+
+#. achievement title
+msgid "Uranium Rock"
+msgstr "Uranstein"
+
+#. achievement text
+msgid "Get rid of a rock without throwing it."
+msgstr "Werde einen Stein los, ohne ihn zu werfen."
+
+#. achievement title
+msgid "I Fought the Law"
+msgstr "Ich gegen das Gesetz"
+
+#. achievement text
+msgid "Get past the guards at the beginning of the game before getting your sword."
+msgstr "Komm am Anfang des Spiels an den Wachen vorbei, bevor du dein Schwert hast."
+
+#. achievement title
+msgid "Dirty Little Secret"
+msgstr "Schmutziges kleines Geheimnis"
+
+#. achievement text
+msgid "Find the legendary Chris Houlihan room that's inaccessible to most."
+msgstr "Finde den legendären Chris-Houlihan-Raum, den kaum jemand je betritt."

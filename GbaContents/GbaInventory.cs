@@ -368,7 +368,7 @@ internal sealed class GbaInventory
         e.Held &= ~Cross;                                       // das Spiel ginge nach seinen eigenen Plaetzen
         if (pressed == 0) return;
         bool more = (m.Byte(Features) & 2) != 0;
-        int slot = !more ? OnY : ((int)e.Held & 4096) != 0 || (e.Held & Buttons.X) != 0 && (e.MapButton & Buttons.X) == 0 ? OnX : (e.Held & Buttons.L) != 0 ? OnX + 1 : (e.Held & Buttons.R) != 0 ? OnX + 2 : OnY;
+        int slot = !more ? OnY : Slot(m);                       // dieselbe Regel, nach der das Menue den Buchstaben zeigt: auf einem leeren X ist X fuer Triforge noch die Kartentaste (MapButton), belegen laesst es sich trotzdem
         int from = Place(m, slot), place = from;
         for (int i = 0; i < s_places.Length; i++)
         {

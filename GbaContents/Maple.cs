@@ -8,7 +8,7 @@ namespace GbaContents;
 /// </summary>
 internal sealed class Maple(ModContext ctx) : ILook
 {
-    private const int Helper = 0xE9, Above = 8, Tall = 28;
+    private const int Hut = 0x109, Helper = 0xE9, Above = 8, Tall = 28;
     private ModImage _picture;
 
     /// <summary>Der Schalter im Menue: neuer Inhalt, ab Werk an (<see cref="Presets"/>).</summary>
@@ -23,7 +23,7 @@ internal sealed class Maple(ModContext ctx) : ILook
         foreach (var s in Game.Actors.OfType<Sprite>())
             if ((int)s.GameType == Helper && Game.Memory.Get_sprite_subtype2(s.Slot) == 0)
             {
-                if (on) s.Look ??= this;
+                if (on) { s.Look ??= this; if (s.Look == this && Game.World.IsPlaying && Game.Memory.dungeon_room_index == Hut) Deeds.Tell("maple"); }
                 else if (s.Look == this) s.Look = null;
             }
     }

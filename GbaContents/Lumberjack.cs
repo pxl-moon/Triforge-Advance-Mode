@@ -144,8 +144,8 @@ internal sealed class Lumberjack
             case 0: Say(424); break;                                        // ohne Netz
             case 1: Ask(Offer, answer => { Say(answer == 0 ? 427 : 426); _step = answer == 0 ? 3 : 1; }); break;
             case 6: Say(Riddles + Riddle); break;
-            case 7: Say(433); _wrong = true; Basket = Empty; _step = 6; break;
-            case 8: Say(431); (Riddle, Basket, _step) = (Learned, Empty, 10); break;
+            case 7: Deeds.Tell("wrong"); Say(433); _wrong = true; Basket = Empty; _step = 6; break;
+            case 8: Deeds.Tell("riddles"); Say(431); (Riddle, Basket, _step) = (Learned, Empty, 10); break;
             case 9: Say(Riddle is 1 or 4 or 7 ? 430 : 429); Riddle++; Basket = Empty; _step = 5; break;      // 430: die Statue steht jetzt in Links Haus
             case 11: Say(432); break;
         }
@@ -168,7 +168,7 @@ internal sealed class Lumberjack
         if (!_person.Exists) { Appear(); return; }
         switch (_step)
         {
-            case 3: if (Game.Link.ReceivePicture(_basket, 0)) (Riddle, Basket, _step) = (1, Empty, 4); break;
+            case 3: if (Game.Link.ReceivePicture(_basket, 0)) { (Riddle, Basket, _step) = (1, Empty, 4); Deeds.Tell("riddle"); } break;
             case 4: Say(428); _step = 5; break;
             case 5: Say(Riddles + Riddle); _step = 6; break;
             case 10: if (Game.Link.ReceivePicture(OwnSword(), 0)) { Say(434); _step = 11; } break;
@@ -228,7 +228,7 @@ internal sealed class Lumberjack
         var s = _caught;
         _caught = null;
         if (s is not { Exists: true }) return;
-        if (answer != 0) { _free[s] = LetGo; return; }
+        if (answer != 0) { _free[s] = LetGo; Deeds.Tell("release"); return; }
         Basket = _kind + 2;
         s.Remove();
         if (Test) _ctx.Log($"KORB hat jetzt {Basket}");

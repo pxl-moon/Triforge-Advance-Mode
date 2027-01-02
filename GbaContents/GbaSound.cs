@@ -5,7 +5,7 @@ namespace GbaContents;
 /// nachzubauen; stattdessen laeuft er hier selbst: ein kleiner Rechenkern fuehrt genau diese Routinen aus, und wir nehmen auf, was er
 /// in die Ausgabe schreibt. Vom uebrigen Spiel laeuft nichts.
 /// </summary>
-internal sealed class GbaSound
+internal sealed partial class GbaSound
 {
     public const int Rate = 16777216 / 1596;        // Zeitgeber 0 des Treibers: F9C4
     private const int PerFrame = 0xB0;              // so viele Werte gibt er je Bild aus
@@ -103,7 +103,7 @@ internal sealed class GbaSound
     {
         2 => _ewram[a & 0x3FFFF],
         3 => _iwram[a & 0x7FFF],
-        4 => (a & 0xFFFFFF) < 0x400 ? _io[a & 0x3FF] : (byte)0,
+        4 => a == 0x04000006 ? (byte)(++_line % 228) : (a & 0xFFFFFF) < 0x400 ? _io[a & 0x3FF] : (byte)0,       // (die Bildzeile)
         >= 8 and <= 13 => (a & 0x1FFFFFF) < _rom.Length ? _rom[a & 0x1FFFFFF] : (byte)0,
         _ => 0,
     };

@@ -22,6 +22,19 @@ internal sealed class LampCone(GbaCamera camera)
     private ModImage _around;
     private readonly Dictionary<int, ModImage> _fields = new();   // das Feld um Link, je Bild von ihm
     private bool _raised;
+    private int _first = -1;
+    private const int LinksPieces = 12;
+
+    /// <summary>Liegt dieser Punkt (im Bild des Spiels) gerade im Schein der Lampe?</summary>
+    public bool Lights(int x, int y)
+    {
+        var m = Game.Memory;
+        if (_cones == null || m.link_item_torch == 0) return false;
+        int way = m.link_direction_facing >> 1 & 3;
+        var (atX, atY) = At(way);
+        x -= Game.Link.X - m.BG2HOFS_copy2 + atX; y -= Game.Link.Y - m.BG2VOFS_copy2 + atY;
+        return x >= 0 && y >= 0 && x < Size && y < Size && _cones[(way * Size + y) * Size + x] == 0;
+    }
 
     /// <summary>Ist die schwarze Ebene gerade zu sehen? Neben dem Raum ist dann auch alles schwarz.</summary>
     public static bool Shown { get; private set; }
@@ -40,8 +53,10 @@ internal sealed class LampCone(GbaCamera camera)
     }
 
     /// <summary>Jedes Bild; dark: Link ist in einem dunklen Raum, den die Mod selbst verdunkelt. light: so viele Sechzehntel scheinen hindurch.</summary>
-    public void Frame(bool dark, int light)
+    // first: ab diesem Platz der Bilderliste stehen Links zwoelf Teile (-1: er wird, wie im Raum E9, an seinem Vorrang erkannt); hole: mit dem Kegel
+    public void Frame(bool dark, int light, int first = -1, bool hole = true)
     {
+        _first = first;
         var m = Game.Memory;
         int module = (int)m.main_module_index;
         Shown = dark && _cones != null && !(module == 14 && m.submodule_index is 3 or 7);          // 3 und 7: Karten
@@ -50,7 +65,7 @@ internal sealed class LampCone(GbaCamera camera)
             // die Ebene liegt vor allem, was das Spiel zeichnet; Link bleibt darin ausgespart
             // (DrawScreenInFront: vor jedem Mod-Bild, egal wo dessen Fuss steht; springende Gegner stehen mit ihrem Schatten weiter unten)
             int x = Game.Link.X - Before - m.BG2HOFS_copy2, y = Game.Link.Y - Before - m.BG2VOFS_copy2;
-            var field = Field(m.link_item_torch == 0 ? 4 : m.link_direction_facing >> 1 & 3, x, y);
+            var field = Field(m.link_item_torch == 0 || !hole ? 4 : m.link_direction_facing >> 1 & 3, x, y);
             if (light == 0)
             {
                 Game.Graphics.DrawScreenInFront(_around, x - Around, y - Around);
@@ -64,8 +79,8 @@ internal sealed class LampCone(GbaCamera camera)
             }
         }
         // daran ist Link in der Bilderliste zu erkennen: nur er steht ganz vorn
-        if (dark && m.oam_priority_value == Usual) { m.oam_priority_value = InFront; _raised = true; }
-        else if (!dark && _raised) { if (m.oam_priority_value == InFront) m.oam_priority_value = Usual; _raised = false; _fields.Clear(); }
+        if (dark && first < 0 && m.oam_priority_value == Usual) { m.oam_priority_value = InFront; _raised = true; }
+        else if ((!dark || first >= 0) && _raised) { if (m.oam_priority_value == InFront) m.oam_priority_value = Usual; _raised = false; _fields.Clear(); }
     }
 
     // wo der Kegel zu Link steht. Gerechnet wird mit dem Bild des GBA, auch wenn das eigene groesser ist: dann steht er im Raum an derselben Stelle
@@ -88,7 +103,7 @@ internal sealed class LampCone(GbaCamera camera)
         for (int i = 0; i < 128; i++)
         {
             int at = 0x800 + i * 4, flags = m.Byte(at + 3), up = m.Byte(at + 1), more = m.Byte(0xA20 + i);
-            if ((flags & 0x30) != 0x30 || up == 240) continue;
+            if ((_first < 0 ? (flags & 0x30) != 0x30 : i < _first || i >= _first + LinksPieces) || up == 240) continue;
             int px = m.Byte(at) - ((more & 1) << 8) - left, py = (up >= 240 ? up - 256 : up) - top, size = (more & 2) != 0 ? 16 : 8;
             if (px <= -size || py <= -size || px >= Box || py >= Box) continue;
             var own = Game.Graphics.SpriteChars(m.Byte(at + 2) | (flags & 1) << 8, size, flags >> 1 & 7, false).GetPixels();

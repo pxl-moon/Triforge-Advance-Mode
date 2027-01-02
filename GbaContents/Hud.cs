@@ -28,6 +28,14 @@ internal sealed class Hud
         set => _ctx.Settings.Set("GbaHud", value);
     }
 
+    /// <summary>
+    /// Broadcast Mode zeigt hier gerade seine eigene Anzeige: unsere ruht so lange, der Schalter bleibt stehen. Broadcast Mode liest diesen Namen, nicht aendern.
+    /// </summary>
+    public bool Rests => On && BsHud.On;
+
+    /// <summary>Unsere Anzeige ist gerade wirklich zu sehen.</summary>
+    public bool Applies => On && !BsHud.On;
+
     public static bool IsWide => Game.Graphics.View.Current.Sides > 0;
 
     /// <summary>Welche Breite gilt: bei 4:3 gibt es nur die eine.</summary>
@@ -40,9 +48,18 @@ internal sealed class Hud
     /// <summary>Der Schriftzug ueber den Herzen: das Spiel hat ihn, der GBA nicht. Fuer beide Anzeigen getrennt gemerkt.</summary>
     public bool Word
     {
-        get => Game.Launch.Has("GBA_WORT") ? Game.Launch.Get("GBA_WORT") == "1" : _ctx.Settings.Get(On ? "HerzWortGba" : "HerzWort", !On);
+        get => Worded(On);
         set => _ctx.Settings.Set(On ? "HerzWortGba" : "HerzWort", value);
     }
+
+    /// <summary>Dasselbe fuer die Anzeige, die gerade zu sehen ist: ruht die des GBA, ist es die des Spiels.</summary>
+    public bool WordShown
+    {
+        get => Worded(Applies);
+        set => _ctx.Settings.Set(Applies ? "HerzWortGba" : "HerzWort", value);
+    }
+
+    private bool Worded(bool gba) => Game.Launch.Has("GBA_WORT") ? Game.Launch.Get("GBA_WORT") == "1" : _ctx.Settings.Get(gba ? "HerzWortGba" : "HerzWort", !gba);
 
     internal enum Picture { Off, Original, New }
 
@@ -120,6 +137,7 @@ internal sealed class Hud
     /// <summary>Das Bild ist genau der Bildschirm des GBA.</summary>
     internal bool Whole { get; private set; }
 
+    private const string Slept = "HudRuht";
     private const string NameplateThere = "GbaContents.Nameplate:C0,T84";
     private static readonly string[] s_games = { "Magic", "ItemBox", "Rupees", "Bombs", "Arrows", "Keys", "Life" };
     private static bool IsGames(string piece) => s_games.Contains(piece.Split(':')[0]);
@@ -129,28 +147,46 @@ internal sealed class Hud
     /// <summary>Jedes Bild; gelegt wird nur, wenn sich die Wahl aendert, damit der Spieler danach noch selbst schieben kann.</summary>
     public void Frame()
     {
-        bool whole = Whole = On && Chosen == Width.Gba && Size != Picture.Off && Game.Graphics.View.Current.Sides == Sides32;       // das Bild ist genau der Bildschirm des GBA
-        int want = whole ? 3 : On ? (int)Chosen : -1, word = Word ? 1 : 0, laid = _ctx.Settings.Get("HudGelegt", -1);
+        BsHud.Count();
+        bool on = Applies;
+        bool whole = Whole = on && Chosen == Width.Gba && Size != Picture.Off && Game.Graphics.View.Current.Sides == Sides32;       // das Bild ist genau der Bildschirm des GBA
+        int want = whole ? 3 : on ? (int)Chosen : -1, word = WordShown ? 1 : 0, laid = _ctx.Settings.Get("HudGelegt", -1);
         var display = new PictureSettings.HudPlaces();
         bool lost = !_started && want >= 0 && (Pieces(display.HudLayout, true) == "" || whole && !display.HudLayout.Contains("GbaContents.Floor:"));       // Triforge hat die Orte nicht behalten
+        // ruht sie schon beim Start und liegt in diesem Profil gar nicht, gibt es nichts zurueckzulegen
+        if (!_started && want < 0 && laid >= 0 && (Pieces(display.HudLayout, true) == "" || laid == 3 && !display.HudLayout.Contains("GbaContents.Floor:"))) _ctx.Settings.Set("HudGelegt", laid = -1);
         _started = true;
         if (want != laid || lost)
         {
-            if (laid < 0) _ctx.Settings.Set("HudVorher", Pieces(display.HudLayout, true));
+            bool other = lost && laid >= 0 && Pieces(display.HudLayout, true) != "" && !display.HudLayout.Contains("GbaContents.");       // ein anderes Profil mit eigenen Orten
+            if ((laid < 0 || other) && !display.HudLayout.Contains("GbaContents.Floor:")) _ctx.Settings.Set("HudVorher", Pieces(display.HudLayout, true));
             string places = want < 0 ? _ctx.Settings.Get("HudVorher", "") : s_places[want % 3];
+            // Ruht die Anzeige nur, kommt sie danach genau so wieder, wie der Spieler sie hatte, auch mit verschobenen Teilen
+            bool rests = want < 0 && laid >= 0 && Rests;
+            string slept = _ctx.Settings.Get(Slept, "");
+            bool wakes = want >= 0 && laid < 0 && slept.StartsWith(want + "|");
+            _ctx.Settings.Set(Slept, rests ? $"{laid}|{display.HudSize}|{display.HudLayout}" : "");
             if (whole)
             {
                 places = System.Text.RegularExpressions.Regex.Replace(places, @"-?\d+", m => ((int)Math.Round(int.Parse(m.Value) * 1.4)).ToString());
-                if (laid != 3) _ctx.Settings.Set("HudGroesse", display.HudSize);
+                if (laid != 3 || other) _ctx.Settings.Set("HudGroesse", display.HudSize);
                 display.HudSize = 140;
             }
             else if (laid == 3) display.HudSize = _ctx.Settings.Get("HudGroesse", 100);
             // im Bild des GBA steht der Name eines Dungeons in den Zeilen 60 bis 92 von 160
             string others = string.Join(";", Pieces(display.HudLayout, false).Split(';').Where(p => p != "" && !p.StartsWith("GbaContents.Nameplate:") && !p.StartsWith("GbaContents.Textbox:") && !p.StartsWith("GbaContents.Floor:")));
             display.HudLayout = Join(Join(others, whole ? NameplateThere + ";" + Textbox.Place + ";" + FloorSign.Place : ""), places);
+            if (wakes && slept.Split('|', 3) is { Length: 3 } was && Pieces(was[2], true) != "" && (!whole || was[2].Contains("GbaContents.Floor:")))      // leer: im Profil lag beim Ruhen noch nichts
+            {
+                // was andere Mods inzwischen gelegt haben, bleibt; von damals kommen die Teile des Spiels und unsere eigenen
+                string ours = string.Join(";", was[2].Split(';').Where(p => IsGames(p) || p.StartsWith("GbaContents.")));
+                display.HudLayout = Join(others, ours);
+                if (int.TryParse(was[1], out int size)) display.HudSize = size;
+            }
             _ctx.Settings.Set("HudGelegt", want);
-            _ctx.Log($"Anzeige: {(want < 0 ? "wie vorher" : want == 3 ? "GBA im 3:2-Bild" : ((Width)want).ToString())}: {display.HudLayout}");
+            _ctx.Log($"Anzeige: {(rests ? "ruht" : want < 0 ? "wie vorher" : want == 3 ? "GBA im 3:2-Bild" : ((Width)want).ToString())}: {display.HudLayout}");
         }
+        Styled(display, want >= 0);
         if (word != _shown)
         {
             _shown = word;
@@ -158,6 +194,15 @@ internal sealed class Hud
         }
         Lift(word == 0);
         Near();
+    }
+
+    // Triforges anderer Aufbau ("HUD layout": Herzen links, Zaehler unten) dreht den Magiebalken und nimmt die Herzen aus ihrem Teil: unsere Orte passen nur zu dem des
+    // Originals. Solange unsere Anzeige liegt, gilt der, auch wenn der Spieler ihn dabei umstellt; seine Wahl ist gemerkt und kommt danach zurueck
+    private void Styled(PictureSettings.HudPlaces display, bool lies)
+    {
+        const string Key = "HudAufbau";
+        if (lies && display.HudStyle != 0) { _ctx.Settings.Set(Key, display.HudStyle); display.HudStyle = 0; _ctx.Log("HUD layout ruht: " + _ctx.Settings.Get(Key, 0)); }
+        else if (!lies && _ctx.Settings.Get(Key, 0) is var kept and not 0) { _ctx.Settings.Set(Key, 0); display.HudStyle = kept; _ctx.Log("HUD layout wieder: " + kept); }
     }
 
     internal static string Places() => "Seiten " + Game.Graphics.View.Current.Sides + " Groesse " + Game.Ui.Hud.Size + " " + string.Join(" | ", Enum.GetValues<HudPart>().Select(p => p + " " + Game.Ui.Hud.PlaceOf(p).X + "," + Game.Ui.Hud.PlaceOf(p).Y));

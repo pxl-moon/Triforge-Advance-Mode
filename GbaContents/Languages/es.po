@@ -1,0 +1,2355 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+
+#. menu label
+msgid "As in your SNES game"
+msgstr "Como en tu juego de SNES"
+
+#. menu label
+msgid "SNES Japan (star)"
+msgstr "SNES de Japón (estrella)"
+
+#. menu help
+msgid "No GBA ROM chosen yet."
+msgstr "Aún no has elegido ninguna ROM de GBA."
+
+#. menu label
+msgid "Quest book"
+msgstr "Libro de misiones"
+
+#. menu help
+msgid "ROM recognized ({0}). The palace only exists in the standard game, not in {1}."
+msgstr "ROM reconocida ({0}). El palacio solo existe en el juego estándar, no en {1}."
+
+#. menu help
+msgid "ROM recognized ({0}). The palace is ready."
+msgstr "ROM reconocida ({0}). El palacio está listo."
+
+#. menu help
+msgid "The palace could not be read from the ROM."
+msgstr "No se pudo leer el palacio desde la ROM."
+
+#. menu help
+msgid "This is not A Link to the Past & Four Swords for the GBA."
+msgstr "Esto no es A Link to the Past & Four Swords para GBA."
+
+#. menu help
+msgid "This ROM has been changed or is unknown.\nIts checksum (SHA-1): {0}\nOnly these three versions work, unchanged:\n"
+msgstr "Esta ROM está modificada o es desconocida.\nSu suma de verificación (SHA-1): {0}\nSolo funcionan estas tres versiones, sin modificar:\n"
+
+#. menu help
+msgid "Making the GBA sounds from your ROM: {0} of {1}"
+msgstr "Creando los sonidos de GBA a partir de tu ROM: {0} de {1}"
+
+#. menu label
+msgid "Early test"
+msgstr "Prueba preliminar"
+
+#. menu label
+msgid "The four swords: {0} of 4"
+msgstr "Las cuatro espadas: {0} de 4"
+
+#. menu label
+msgid "Choose GBA ROM (.gba)"
+msgstr "Elegir ROM de GBA (.gba)"
+
+#. menu label
+msgid "Your GBA ROM"
+msgstr "Tu ROM de GBA"
+
+#. menu help
+msgid "A Link to the Past & Four Swords from Europe, the USA or Japan. It is unpacked once and then stays in the mod's folder, on your device only."
+msgstr "A Link to the Past & Four Swords de Europa, Estados Unidos o Japón. Se extrae una sola vez y queda lista en la carpeta del mod, solo en tu dispositivo."
+
+#. menu label
+msgid "GBA version"
+msgstr "Versión de GBA"
+
+#. menu label
+msgid "None"
+msgstr "Ninguna"
+
+#. menu help
+msgid "Which of your unpacked GBA ROMs the mod uses. The versions differ mostly in language and texts."
+msgstr "Cuál de tus ROM de GBA extraídas usa el mod. Las versiones se diferencian sobre todo en el idioma y los textos."
+
+#. menu label
+msgid "Preset"
+msgstr "Ajuste predefinido"
+
+#. menu label
+msgid "Custom"
+msgstr "Personalizado"
+
+#. menu help
+msgid "Only New Content: everything the SNES game doesn't have, plus the bugs the GBA version fixed; the rest stays as it was. This includes the palace, the lumberjack, diving, Maple, the bird, cut signs, sparkling rocks, the shovel next to the flute, digging in four directions, the bomb or arrow at the Pond of Happiness, both new shops, side quests, achievements, the golden subtitle on the title screen and the witch's chin fix. GBA Mode: also picture, texts and sound as on the GBA. Custom: your own choice. It applies by itself as soon as you change a switch."
+msgstr "Only New Content: todo lo que el juego de SNES no tiene, más los errores que corrigió la versión de GBA; lo demás queda como estaba. Incluye el palacio, el leñador, bucear, Maple, el pájaro, los letreros cortados, las rocas centelleantes, la pala junto a la ocarina, cavar en cuatro direcciones, la bomba o la flecha del Estanque de la Felicidad, las dos tiendas nuevas, las misiones secundarias, los logros, el subtítulo dorado de la pantalla de título y la corrección de la barbilla de la bruja. GBA Mode: además, imagen, textos y sonido como en la GBA. Personalizado: tu propia selección. Se activa por sí solo en cuanto cambias una opción."
+
+#. menu label
+msgid "Palace of the Four Sword"
+msgstr "Palacio de la Espada Cuádruple"
+
+#. menu help
+msgid "The palace in the Dark World with its enemies and bosses."
+msgstr "El palacio del Mundo de las Tinieblas, con sus enemigos y jefes."
+
+#. menu label
+msgid "Game content"
+msgstr "Contenido del juego"
+
+#. menu help
+msgid "What the SNES game does not have or does differently: abilities, places, shops, people."
+msgstr "Lo que el juego de SNES no tiene o hace de otra forma: habilidades, lugares, tiendas y personajes."
+
+#. menu label
+msgid "Display"
+msgstr "Pantalla"
+
+#. menu help
+msgid "HUD, inventory, names on screen and screen size."
+msgstr "HUD, inventario, nombres en pantalla y tamaño de pantalla."
+
+#. menu label
+msgid "Graphics and colors"
+msgstr "Gráficos y colores"
+
+#. menu help
+msgid "Colors and graphics as on the GBA. Each has its own switch."
+msgstr "Colores y gráficos como en la GBA. Cada cosa se activa por separado."
+
+#. menu label
+msgid "Music and sound"
+msgstr "Música y sonido"
+
+#. menu help
+msgid "Link's voice, sound effects and music from the GBA. Each has its own switch."
+msgstr "La voz de Link, los efectos de sonido y la música de la GBA. Cada cosa se activa por separado."
+
+#. menu label
+msgid "Texts and names"
+msgstr "Textos y nombres"
+
+#. menu help
+msgid "Which texts come from your ROM and where the text box is."
+msgstr "Qué textos salen de tu ROM y dónde aparece el cuadro de texto."
+
+#. menu label
+msgid "Title screen"
+msgstr "Pantalla de título"
+
+#. menu help
+msgid "The GBA's lettering, sword and start line for the title screen. Shown the next time the title appears."
+msgstr "Las letras, la espada y la línea de inicio de la GBA para la pantalla de título. Se ven la próxima vez que aparezca el título."
+
+#. menu label
+msgid "Achievements"
+msgstr "Logros"
+
+#. menu help
+msgid "The achievements are in Triforge's own list. No account and no points."
+msgstr "Los logros están en la lista propia de Triforge. Sin cuenta y sin puntos."
+
+#. menu label
+msgid "Test options"
+msgstr "Opciones de prueba"
+
+#. menu help
+msgid "Shortcuts for trying things out."
+msgstr "Atajos para probar cosas."
+
+#. menu label
+msgid "Access to the palace"
+msgstr "Acceso al palacio"
+
+#. menu help
+msgid "On: the opening in the pyramid leads into the palace. The doorkeeper only lets Link pass once Ganon is beaten and the lumberjack's ten riddles are solved. Off: the opening is there but leads nowhere."
+msgstr "Activado: la abertura de la pirámide lleva al palacio. El portero solo deja pasar a Link cuando Ganon ha sido derrotado y las diez adivinanzas del leñador están resueltas. Desactivado: la abertura está ahí, pero no lleva a ninguna parte."
+
+#. menu label
+msgid "Enemies in the palace"
+msgstr "Enemigos del palacio"
+
+#. menu help
+msgid "The enemies stand where your ROM puts them, including the GBA's Like Like. Takes effect the next time you enter a room."
+msgstr "Los enemigos están donde los coloca tu ROM, incluidos los Like Likes de la GBA. Se aplica la próxima vez que entres en una sala."
+
+#. menu label
+msgid "   Hits flash light gray"
+msgstr "   Golpes en gris claro"
+
+#. menu help
+msgid "Enemies hit in the palace briefly turn light gray, as on the GBA. Off: they flash in many colors, as on the SNES. Unless you choose, it is on only with GBA colors. The bosses have their own switch."
+msgstr "Los enemigos golpeados en el palacio se vuelven gris claro por un instante, como en la GBA. Desactivado: parpadean en muchos colores, como en la SNES. Si no eliges nada, solo se activa con los colores de GBA. Los jefes tienen su propia opción."
+
+#. menu label
+msgid "   Sparks keep their color"
+msgstr "   Las chispas conservan su color"
+
+#. menu help
+msgid "The sparks in the palace are turquoise and stay that way, as on the GBA. Off: they change color quickly, as on the SNES. Unless you choose, it is on only with GBA colors."
+msgstr "Las chispas del palacio son turquesas y así se quedan, como en la GBA. Desactivado: cambian de color rápidamente, como en la SNES. Si no eliges nada, solo se activa con los colores de GBA."
+
+#. menu label
+msgid "   Bosses fight as on the GBA"
+msgstr "   Los jefes luchan como en la GBA"
+
+#. menu help
+msgid "The four bosses fight as in the GBA palace: Blind poses as Link's uncle, there are three Mothulas, Arrghus is electrified, the Helmasaur King's mask grows back. Off: they fight as on the SNES. Takes effect the next time you enter the room."
+msgstr "Los cuatro jefes luchan como en el palacio de la GBA: Cegatox se hace pasar por el tío de Link, hay tres Mothulas, Arrghus está electrificado y la máscara del Rey Helmasaur vuelve a crecer. Desactivado: luchan como en la SNES. Se aplica la próxima vez que entres en la sala."
+
+#. menu label
+msgid "   Bosses: GBA colors and graphics"
+msgstr "   Jefes: colores y gráficos de GBA"
+
+#. menu help
+msgid "The Helmasaur King is green, Arrghus is orange with jellyfish instead of puffs, Blind is turquoise. They are as bright as on the GBA only with GBA colors. Off: the bosses look as in the SNES game."
+msgstr "El Rey Helmasaur es verde, Arrghus es naranja y tiene medusas en vez de nubecillas, y Cegatox es turquesa. Solo son tan claros como en la GBA con los colores de GBA. Desactivado: los jefes se ven como en el juego de SNES."
+
+#. menu label
+msgid "   Bosses flash light gray"
+msgstr "   Los jefes parpadean en gris claro"
+
+#. menu help
+msgid "The Helmasaur King, Arrghus, Mothula and Blind turn light gray when hit and when they die, as on the GBA. Off: they flash in many colors, like the other bosses in the game. Unless you choose, it is on only with GBA colors."
+msgstr "El Rey Helmasaur, Arrghus, Mothula y Cegatox se vuelven gris claro al recibir un golpe y al morir, como en la GBA. Desactivado: parpadean en muchos colores, como los demás jefes del juego. Si no eliges nada, solo se activa con los colores de GBA."
+
+#. menu label
+msgid "Current in HD water"
+msgstr "Corriente en el agua HD"
+
+#. menu help
+msgid "In the palace's water room, the water pulls Link down. On: HD water also shows how strongly; it is weaker while the torch is lit. Only with Triforge's HD water."
+msgstr "En la sala de agua del palacio, el agua arrastra a Link hacia abajo. Activado: el agua HD también muestra con cuánta fuerza, que es menor mientras la antorcha está encendida. Solo con el agua HD de Triforge."
+
+#. menu label
+msgid "Abilities"
+msgstr "Habilidades"
+
+#. menu label
+msgid "Diving with the flippers"
+msgstr "Bucear con las aletas"
+
+#. menu label
+msgid "Off"
+msgstr "Desactivado"
+
+#. menu label
+msgid "In the palace"
+msgstr "En el palacio"
+
+#. menu label
+msgid "Everywhere"
+msgstr "En todas partes"
+
+#. menu help
+msgid "Press B (sword) while swimming: Link ducks under water for a moment, as on the GBA, and nothing hits him. With A he swims without diving. Everywhere: outside too, which the SNES game does not have."
+msgstr "Pulsa B (espada) mientras nadas: Link se sumerge un momento, como en la GBA, y nada puede golpearlo. Con A, Link nada sin sumergirse. En todas partes: también en el exterior, algo que el juego de SNES no tiene."
+
+#. menu label
+msgid "Cutting signs"
+msgstr "Cortar letreros"
+
+#. menu help
+msgid "As on the GBA: from the Master Sword on, Link cuts signs with his sword, also while spinning or dashing. The Fighter's Sword is not enough. The SNES game does not have this."
+msgstr "Como en la GBA: a partir de la Espada Maestra, Link corta los letreros con la espada, también al girar o al correr. La Espada del Guerrero no basta. El juego de SNES no tiene esto."
+
+#. menu label
+msgid "Keep the shovel"
+msgstr "Conservar la pala"
+
+#. menu help
+msgid "As on the GBA, Link keeps the shovel when he gets the flute. If he already has the flute, the shovel is back at once. In the GBA inventory it has its own place; in the SNES game's inventory it is on the page after the last item. If the mod \"Keep The Shovel\" is running, that mod takes care of it."
+msgstr "Como en la GBA, Link conserva la pala cuando consigue la ocarina. Si ya tiene la ocarina, recupera la pala al instante. En el inventario de GBA tiene su propio lugar; en el inventario del juego de SNES está en la página que sigue al último objeto. Si el mod «Keep The Shovel» está activo, se encarga ese mod."
+
+#. menu label
+msgid "Digging in four directions"
+msgstr "Cavar en cuatro direcciones"
+
+#. menu help
+msgid "As on the GBA, Link also digs up and down, where he is looking, with pictures of his own from your ROM. In the SNES game he only ever digs to his left or right. If the mod \"Keep the Shovel\" is running, it takes over."
+msgstr "Como en la GBA, Link también cava hacia arriba y hacia abajo, allí donde mira, con imágenes propias sacadas de tu ROM. En el juego de SNES solo cava a su izquierda o a su derecha. Si el mod «Keep the Shovel» está activo, se encarga ese mod."
+
+#. menu label
+msgid "Finds while digging"
+msgstr "Hallazgos al cavar"
+
+#. menu help
+msgid "As on the GBA, a heart, a small magic jar or a rupee sometimes pops out of the earth, and in three places a whole pile of rupees lies buried once. In the SNES game only the digging game has finds. If the mod \"Keep the Shovel\" is running, its finds apply, plus our three piles."
+msgstr "Como en la GBA, a veces sale de la tierra un corazón, un frasco pequeño de magia o una rupia, y en tres lugares hay enterrado, una sola vez, un montón entero de rupias. En el juego de SNES solo se encuentra algo en el minijuego de cavar. Si el mod «Keep the Shovel» está activo, valen sus hallazgos, además de nuestros tres montones."
+
+#. menu label
+msgid "Digging as fast as on the GBA"
+msgstr "Cavar tan rápido como en la GBA"
+
+#. menu help
+msgid "Link finishes a hole a little faster, in 29 instead of 41 frames."
+msgstr "Link termina un hoyo un poco más rápido, en 29 fotogramas en vez de 41."
+
+#. menu label
+msgid "Items"
+msgstr "Objetos"
+
+#. menu help
+msgid "What Link's items do differently on the GBA."
+msgstr "Lo que los objetos de Link hacen de otra forma en la GBA."
+
+#. menu label
+msgid "Places and shops"
+msgstr "Lugares y tiendas"
+
+#. menu label
+msgid "Sparkling rocks"
+msgstr "Rocas centelleantes"
+
+#. menu help
+msgid "As on the GBA: when Link walks into a new area, a small light rock sometimes sparkles, in the Dark World a skull. Every sword strike makes rupees pop out, and after eleven hits lit bombs. The SNES game does not have this."
+msgstr "Como en la GBA: cuando Link entra en una zona nueva, a veces centellea una roca pequeña y clara; en el Mundo de las Tinieblas, una calavera. Cada golpe de espada hace saltar rupias y, tras once golpes, bombas encendidas. El juego de SNES no tiene esto."
+
+#. menu label
+msgid "Ninth flute landing place"
+msgstr "Noveno destino de la ocarina"
+
+#. menu help
+msgid "The flute's bird also takes Link to the mountain above Turtle Rock, as on the GBA. The place is on the map once Turtle Rock in the Dark World is open."
+msgstr "El pájaro de la ocarina también lleva a Link a la montaña que hay sobre la Roca de la Tortuga, como en la GBA. El lugar aparece en el mapa cuando la Roca de la Tortuga del Mundo de las Tinieblas está abierta."
+
+#. menu label
+msgid "Shield shop at the pyramid"
+msgstr "Tienda de escudos junto a la pirámide"
+
+#. menu help
+msgid "The shop beside the pyramid sells shields, as on the GBA: the small one for 50 rupees and the Red Shield for 500. If a Like Like has eaten your Mirror Shield, you get it back here for 100, and the Red Shield costs only 70. In the SNES game this shop has the Red Shield, a bee and arrows."
+msgstr "La tienda que hay junto a la pirámide vende escudos, como en la GBA: el pequeño por 50 rupias y el Escudo Rojo por 500. Si un Like Like se ha comido tu Escudo Espejo, aquí lo recuperas por 100, y el Escudo Rojo cuesta solo 70. En el juego de SNES, esta tienda tiene el Escudo Rojo, una abeja y flechas."
+
+#. menu label
+msgid "New shop in the Village of Outcasts"
+msgstr "Nueva tienda: Pueblo de los Desterrados"
+
+#. menu help
+msgid "As on the GBA, a house stands in the village where the SNES game has only ruins. It sells a bee for 8 and a fairy for 77 rupees. The owner sells the golden bee only after you have shown him one yourself, then for 88. House and furniture stand as in your ROM."
+msgstr "Como en la GBA, en el pueblo hay una casa donde el juego de SNES solo tiene ruinas. Allí se vende una abeja por 8 rupias y un hada por 77. El dueño solo vende la abeja dorada después de que tú le hayas mostrado una, y entonces por 88. La casa y los muebles están como en tu ROM."
+
+#. menu label
+msgid "Pond of Happiness: bomb or arrow"
+msgstr "Estanque de la Felicidad: bomba o flecha"
+
+#. menu help
+msgid "When the fairy at the Pond of Happiness lets Link carry more bombs or arrows, a bomb or an arrow rises from him after the talk, as on the GBA, with the item fanfare."
+msgstr "Cuando el hada del Estanque de la Felicidad permite a Link llevar más bombas o flechas, tras la conversación sale de él y se eleva una bomba o una flecha, como en la GBA, con la melodía de los objetos."
+
+#. menu label
+msgid "Rooms and areas"
+msgstr "Salas y zonas"
+
+#. menu help
+msgid "Rooms and spots that are built differently on the GBA. Each takes effect the next time you enter."
+msgstr "Salas y lugares que en la GBA están construidos de otra forma. Cada uno se aplica la próxima vez que entres."
+
+#. menu label
+msgid "People and enemies"
+msgstr "Personajes y enemigos"
+
+#. menu label
+msgid "Maple in the witch's hut"
+msgstr "Maple en la cabaña de la bruja"
+
+#. menu help
+msgid "Maple sits behind the counter of the witch's hut, as on the GBA. Her picture comes from your ROM; what is for sale and how it works stay the same. The switch also applies in Broadcast Mode. If that is not installed, the line below stays gray."
+msgstr "Maple está sentada tras el mostrador de la cabaña de la bruja, como en la GBA. Su imagen sale de tu ROM; lo que vende y el funcionamiento no cambian. La opción también se aplica en Broadcast Mode. Si este no está instalado, la línea de abajo queda en gris."
+
+#. menu label
+msgid "   Maple in the BS magic shop"
+msgstr "   Maple en la tienda de pociones de BS"
+
+#. menu help
+msgid "On: Maple also stands in the future's magic shop. Off: the broadcast's assistant stays there, and Maple is only in your time. Requires Broadcast Mode to be installed."
+msgstr "Activado: Maple también está en la tienda de pociones del futuro. Desactivado: allí se queda la ayudante de la emisión, y Maple solo está en tu época. Requiere que Broadcast Mode esté instalado."
+
+#. menu label
+msgid "Like Likes at the pyramid"
+msgstr "Like Likes junto a la pirámide"
+
+#. menu help
+msgid "Four Like Likes creep about to the left of the Dark World's pyramid, as on the GBA. They hold Link and eat his shield. Applies the next time you enter the area. The SNES game does not have them."
+msgstr "Cuatro Like Likes se arrastran a la izquierda de la pirámide del Mundo de las Tinieblas, como en la GBA. Atrapan a Link y se comen su escudo. Se aplica la próxima vez que entres en la zona. El juego de SNES no los tiene."
+
+#. menu label
+msgid "Enemy behavior"
+msgstr "Comportamiento de los enemigos"
+
+#. menu help
+msgid "What enemies and bosses do differently on the GBA."
+msgstr "Lo que los enemigos y los jefes hacen de otra forma en la GBA."
+
+#. menu label
+msgid "Saving and starting"
+msgstr "Guardar y empezar"
+
+#. menu label
+msgid "GBA file select"
+msgstr "Selección de partida de GBA"
+
+#. menu help
+msgid "Choose, copy, erase and name files on the GBA's screen. Right on a file opens Triforge's options. Saving, copying and erasing is still done by Triforge itself."
+msgstr "Elige, copia, borra y nombra partidas en la pantalla de la GBA. Pulsar derecha sobre una partida abre las opciones de Triforge. De guardar, copiar y borrar se sigue encargando el propio Triforge."
+
+#. menu label
+msgid "GBA save menu"
+msgstr "Menú de guardado de GBA"
+
+#. menu help
+msgid "Select opens three entries as on the GBA: continue, save, sleep. After saving you can go on or quit. Sleep turns the screen dark until you hold Select, L and R together. Triforge's options then open with Escape, or with Select in the item menu. Off: Select opens the options as usual."
+msgstr "Select abre tres opciones, como en la GBA: continuar, guardar y salvapantallas. Después de guardar puedes seguir jugando o salir. El salvapantallas oscurece la pantalla hasta que mantengas pulsados Select, L y R a la vez. Las opciones de Triforge se abren entonces con Escape, o con Select en el menú de objetos. Desactivado: Select abre las opciones como siempre."
+
+#. menu label
+msgid "GBA starting places"
+msgstr "Lugares de inicio de GBA"
+
+#. menu help
+msgid "When you go on, the game asks as on the GBA: where you saved, Link's house or the sanctuary; in the Dark World where you saved or the pyramid. Where you saved is the spot where you entered the area, in a dungeon its entrance. For games saved with version 0.11 or later. Off: house, sanctuary, mountain cave, and always the pyramid."
+msgstr "Al continuar, el juego pregunta dónde empezar, como en la GBA: último lugar guardado, casa de Link o Santuario; en el Mundo de las Tinieblas, último lugar guardado o pirámide. El último lugar guardado es el punto por el que entraste en la zona o, en una mazmorra, su entrada. Para partidas guardadas con la versión 0.11 o posterior. Desactivado: casa, Santuario, cueva de la montaña y siempre la pirámide."
+
+#. menu label
+msgid "Keep your hearts"
+msgstr "Conservar los corazones"
+
+#. menu help
+msgid "After saving and quitting Link starts with the hearts he had when he saved, as on the GBA. Off: the game sets them back as on the SNES, to ten at most."
+msgstr "Tras guardar y salir, Link empieza con los corazones que tenía al guardar, como en la GBA. Desactivado: el juego los restablece como en la SNES, a diez como máximo."
+
+#. menu label
+msgid "Side quests in the quest book"
+msgstr "Misiones secundarias en el libro"
+
+#. menu help
+msgid "The lumberjack's riddles and the palace are in the quest book as soon as they are open. You find the book on the mod's page, below \"Advance Mode\". There you can also show a quest on the HUD and the map."
+msgstr "Las adivinanzas del leñador y el palacio aparecen en el libro de misiones en cuanto están disponibles. El libro está en la página del mod, debajo de «Advance Mode». Allí también puedes mostrar una misión en el HUD y en el mapa."
+
+#. menu help
+msgid "Original: the HUD of the SNES game. GBA: magic, supplies, hearts without the word above them, item, in the GBA's order. The mod uses Triforge's option to move the HUD for this; afterwards your own positions come back."
+msgstr "Original: el HUD del juego de SNES. GBA: magia, provisiones, corazones sin la palabra encima y objeto, en el orden de la GBA. Para ello, el mod usa la opción de Triforge para mover el HUD; después vuelven tus propias posiciones."
+
+#. menu help
+msgid " Broadcast: the HUD from Broadcast Mode. That mod also sets in which time it applies; elsewhere your usual HUD stays."
+msgstr " Broadcast: el HUD de Broadcast Mode. Ese mod también define en qué época se aplica; en las demás queda tu HUD habitual."
+
+#. menu label
+msgid "   Width of the GBA HUD"
+msgstr "   Anchura del HUD de GBA"
+
+#. menu label
+msgid "As on the GBA"
+msgstr "Como en la GBA"
+
+#. menu label
+msgid "Wide"
+msgstr "Ancho"
+
+#. menu help
+msgid "As on the GBA: in the middle of the screen. 4:3: as wide as the SNES picture. Wide: out to the edges of the screen. Widescreen only."
+msgstr "Como en la GBA: en el centro de la pantalla. 4:3: tan ancho como la imagen de la SNES. Ancho: hasta los bordes de la pantalla. Solo con pantalla ancha."
+
+#. menu label
+msgid "Word above the hearts"
+msgstr "Palabra sobre los corazones"
+
+#. menu help
+msgid "Without it, the hearts move up. The GBA has none; for the GBA HUD, your choice is remembered separately."
+msgstr "Sin ella, los corazones suben. La GBA no tiene ninguna; para el HUD de GBA, tu elección se recuerda por separado."
+
+#. menu label
+msgid "GBA numbers"
+msgstr "Números de GBA"
+
+#. menu help
+msgid "The numbers for rupees, bombs, arrows and keys, straight and bold as on the GBA, plus the ½ above the magic meter. They come from your ROM and work with any HUD layout."
+msgstr "Los números de rupias, bombas, flechas y llaves, rectos y gruesos como en la GBA, además del ½ sobre el indicador de magia. Salen de tu ROM y funcionan con cualquier disposición del HUD."
+
+#. menu label
+msgid "GBA icons"
+msgstr "Iconos de GBA"
+
+#. menu help
+msgid "The colors of the items in the inventory and the HUD: hammer, Magic Powder and shovel yellow, the boots red, the arrow golden with blue feathers."
+msgstr "Los colores de los objetos en el inventario y el HUD: el martillo, los Polvos Mágicos y la pala en amarillo, las botas en rojo y la flecha dorada con plumas azules."
+
+#. menu label
+msgid "GBA inventory"
+msgstr "Inventario de GBA"
+
+#. menu help
+msgid "The inventory as on the GBA: shovel and flute have their own places, all four bottles stand in one column, green brackets mark your choice. Pictures, names and words come from your ROM. The letters on the left are the buttons you press in this game. Off: the inventory of the SNES game."
+msgstr "El inventario como en la GBA: la pala y la ocarina tienen su propio lugar, las cuatro botellas están en una columna y unos corchetes verdes marcan tu selección. Las imágenes, los nombres y las palabras salen de tu ROM. Las letras de la izquierda son los botones que pulsas en este juego. Desactivado: el inventario del juego de SNES."
+
+#. menu label
+msgid "   GBA cursor in the SNES inventory"
+msgstr "   Cursor de GBA (inventario SNES)"
+
+#. menu help
+msgid "In the inventory of the SNES game, the GBA's green brackets mark your choice instead of the circle. The GBA inventory always has them."
+msgstr "En el inventario del juego de SNES, los corchetes verdes de la GBA marcan tu selección en vez del círculo. El inventario de GBA siempre los tiene."
+
+#. menu label
+msgid "Nameplates"
+msgstr "Nombres de las mazmorras"
+
+#. menu help
+msgid "When you enter a dungeon, its name appears on screen, as on the GBA. The text comes from your ROM."
+msgstr "Al entrar en una mazmorra, su nombre aparece en pantalla, como en la GBA. El texto sale de tu ROM."
+
+#. menu label
+msgid "GBA screen size"
+msgstr "Tamaño de pantalla de GBA"
+
+#. menu label
+msgid "New (336 x 224)"
+msgstr "Nuevo (336 x 224)"
+
+#. menu help
+msgid "The GBA's aspect ratio (3:2) with black bars. Original: exactly what the GBA shows. New: you see more of the world. Together with the GBA HUD (GBA), the HUD sits where it does there."
+msgstr "La relación de aspecto de la GBA (3:2) con franjas negras. Original: exactamente lo que muestra la GBA. Nuevo: se ve más del mundo. Junto con el HUD de GBA (GBA), el HUD queda en el mismo lugar que allí."
+
+#. menu label
+msgid "Fill Space Outside Dungeon (Optional)"
+msgstr "Rellenar fuera de la mazmorra (opcional)"
+
+#. menu help
+msgid "In widescreen, everything beside narrow dungeon rooms is black, in the regular game too. On: the space is filled with the graphics at the room's edge and takes on its light. With a screen effect (CRT etc.) it stays black."
+msgstr "Con pantalla ancha, todo lo que queda a los lados de las salas estrechas de las mazmorras es negro, también en el juego normal. Activado: el espacio se rellena con los gráficos del borde de la sala y toma su luz. Con un efecto de pantalla (CRT, etc.) sigue en negro."
+
+#. menu label
+msgid "GBA colors"
+msgstr "Colores de GBA"
+
+#. menu label
+msgid "Off (SNES)"
+msgstr "Desactivado (SNES)"
+
+#. menu label
+msgid "GBA, vivid"
+msgstr "GBA, vivos"
+
+#. menu help
+msgid "The GBA brightens every color. GBA: the level it is set to by default. Vivid: the third level in the GBA's menu. Applies to the whole game, fully from the next room or area on."
+msgstr "La GBA aclara todos los colores. GBA: el nivel que trae por defecto. Vivos: el tercer nivel del menú de la GBA. Se aplica a todo el juego; por completo, a partir de la siguiente sala o zona."
+
+#. menu label
+msgid "Dark World dungeons"
+msgstr "Mazmorras del Mundo de las Tinieblas"
+
+#. menu help
+msgid "In the dungeons and caves of the Dark World, enemies have the colors of the Dark World: Baris and Kyamerons are green there instead of blue."
+msgstr "En las mazmorras y cuevas del Mundo de las Tinieblas, los enemigos tienen los colores de ese mundo: los Baris y los Kyamerons son allí verdes en vez de azules."
+
+#. menu label
+msgid "Link's hands stay bare"
+msgstr "Manos de Link de color piel"
+
+#. menu help
+msgid "With the gloves, Link's hands turn gray or golden on the SNES, but not on the GBA."
+msgstr "Con los guantes, las manos de Link se vuelven grises o doradas en la SNES, pero no en la GBA."
+
+#. menu label
+msgid "Enemies flash light gray when hit"
+msgstr "Enemigos golpeados en gris claro"
+
+#. menu help
+msgid "In the whole game outside the palace: enemies briefly turn light gray when hit, instead of flashing in many colors. The palace has its own switch for this."
+msgstr "En todo el juego, fuera del palacio: los enemigos se vuelven gris claro por un instante al recibir un golpe, en vez de parpadear en muchos colores. El palacio tiene su propia opción para esto."
+
+#. menu label
+msgid "Sparks keep their color"
+msgstr "Las chispas conservan su color"
+
+#. menu help
+msgid "In the whole game outside the palace: a spark is turquoise or orange and stays that way, instead of changing quickly. The palace has its own switch for this."
+msgstr "En todo el juego, fuera del palacio: una chispa es turquesa o naranja y así se queda, en vez de cambiar rápidamente. El palacio tiene su propia opción para esto."
+
+#. menu label
+msgid "Bird flaps in three frames"
+msgstr "El pájaro aletea en tres fotogramas"
+
+#. menu help
+msgid "The flute's bird flaps in three frames, as on the GBA. The SNES game shows only two of them, although it has all three."
+msgstr "El pájaro de la ocarina aletea en tres fotogramas, como en la GBA. El juego de SNES solo muestra dos, aunque tiene los tres."
+
+#. menu label
+msgid "Wishing well: item floats"
+msgstr "Cascada de los Deseos: el objeto flota"
+
+#. menu help
+msgid "The item shown by the fairy at the wishing well slowly floats up and down, as on the GBA. In the SNES game it stays still."
+msgstr "El objeto que muestra el hada de la Cascada de los Deseos sube y baja flotando lentamente, como en la GBA. En el juego de SNES se queda quieto."
+
+#. menu label
+msgid "Pond fairies appear lower"
+msgstr "Las hadas del agua salen más abajo"
+
+#. menu help
+msgid "The fairy at the wishing well, at the Pond of Happiness and in the pyramid appears 10 pixels lower than in the SNES game, as on the GBA."
+msgstr "El hada de la Cascada de los Deseos, la del Estanque de la Felicidad y la de la pirámide aparecen 10 píxeles más abajo que en el juego de SNES, como en la GBA."
+
+#. menu label
+msgid "Ganon's trident arm"
+msgstr "Brazo del tridente de Ganon"
+
+#. menu help
+msgid "When Ganon holds his trident, his hand and forearm are drawn as on the GBA. His phantoms keep the old arm, on the GBA too."
+msgstr "Cuando Ganon sostiene su tridente, la mano y el antebrazo están dibujados como en la GBA. Sus fantasmas conservan el brazo antiguo, también en la GBA."
+
+#. menu label
+msgid "   Fixed staff"
+msgstr "   Corrección del asta"
+
+#. menu help
+msgid "On the GBA, the staff already disappears behind Ganon's shoulder in this pose. On: it passes in front of it, down to his fist. Only together with the GBA's trident arm."
+msgstr "En la GBA, el asta ya desaparece tras el hombro de Ganon en esta postura. Activado: pasa por delante de él, hasta llegar al puño. Solo junto con el brazo del tridente de GBA."
+
+#. menu label
+msgid "Witch's chin fix"
+msgstr "Corrección de la barbilla de la bruja"
+
+#. menu help
+msgid "On: two white dots below the witch's face are brown, as her chin. Off: white, as in the SNES and GBA games. Applies when you next enter the area. The switch also applies in Broadcast Mode."
+msgstr "Activado: dos puntos blancos bajo la cara de la bruja son marrones y forman su barbilla. Desactivado: blancos, como en los juegos de SNES y GBA. Se aplica la próxima vez que entres en la zona. La opción también se aplica en Broadcast Mode."
+
+#. menu label
+msgid "Small visual differences"
+msgstr "Pequeñas diferencias visuales"
+
+#. menu help
+msgid "Light, flashes, bombs and the intro."
+msgstr "Luz, destellos, bombas e introducción."
+
+#. menu label
+msgid "GBA music"
+msgstr "Música de GBA"
+
+#. menu help
+msgid "Every track in its GBA version. The first time, they are made from your ROM in the background; until a track is ready, the SNES one plays. They take about 150 MB."
+msgstr "Todas las piezas en su versión de GBA. La primera vez se crean en segundo plano a partir de tu ROM; hasta que una pieza está lista, suena la de SNES. Ocupan unos 150 MB."
+
+#. menu label
+msgid "   Only in the Palace of the Four Sword"
+msgstr "   Solo: Palacio de la Espada Cuádruple"
+
+#. menu help
+msgid "On: outside, the music of the SNES game stays."
+msgstr "Activado: fuera del palacio se mantiene la música del juego de SNES."
+
+#. menu label
+msgid "GBA sound effects"
+msgstr "Efectos de sonido de GBA"
+
+#. menu help
+msgid "Sword, doors, enemies, menu and everything else sound as on the GBA. Continuous sounds such as rain stay as on the SNES."
+msgstr "La espada, las puertas, los enemigos, el menú y todo lo demás suenan como en la GBA. Los sonidos continuos, como la lluvia, siguen siendo los de la SNES."
+
+#. menu label
+msgid "Link's voice"
+msgstr "Voz de Link"
+
+#. menu help
+msgid "Link shouts as on the GBA: when he strikes, spins, jumps, falls or gets hit. The shouts are made from your ROM."
+msgstr "Link grita como en la GBA: al golpear, girar, saltar, caer o recibir un golpe. Los gritos se crean a partir de tu ROM."
+
+#. menu label
+msgid "Music by place"
+msgstr "Música según el lugar"
+
+#. menu label
+msgid "Overworld music at the library"
+msgstr "Música exterior: biblioteca"
+
+#. menu help
+msgid "On the GBA, the overworld theme plays at the library from the start. In the SNES game it is the Kakariko theme until Agahnim is beaten."
+msgstr "En la GBA, el tema del mundo exterior suena junto a la biblioteca desde el principio. En el juego de SNES suena el de Kakariko hasta que se derrota a Agahnim."
+
+#. menu label
+msgid "Overworld music south of Kakariko"
+msgstr "Música exterior: sur de Kakariko"
+
+#. menu help
+msgid "The same for the area with the race against time."
+msgstr "Lo mismo para la zona de la carrera contrarreloj."
+
+#. menu label
+msgid "Overworld music at the smithy"
+msgstr "Música exterior: fragua"
+
+#. menu help
+msgid "The same for the smithy's area east of Kakariko."
+msgstr "Lo mismo para la zona de la fragua, al este de Kakariko."
+
+#. menu label
+msgid "File select music"
+msgstr "Música de la selección de partida"
+
+#. menu help
+msgid "The file select's song as the GBA plays it there: the fairy fountain's melody in another arrangement. Heard only together with \"GBA music\"; with the SNES sound nothing changes."
+msgstr "El tema de la selección de partida tal como lo toca la GBA: la melodía de la fuente de las hadas con otro arreglo. Solo se oye junto con «Música de GBA»; con el sonido de la SNES no cambia nada."
+
+#. menu label
+msgid "Fairy theme keeps playing"
+msgstr "El tema del hada sigue sonando"
+
+#. menu help
+msgid "When Link makes another wish at the wishing well or the Pond of Happiness, the fairy's theme keeps playing, as on the GBA. In the SNES game it starts over every time."
+msgstr "Cuando Link pide otro deseo en la Cascada de los Deseos o en el Estanque de la Felicidad, el tema del hada sigue sonando, como en la GBA. En el juego de SNES vuelve a empezar cada vez."
+
+#. menu label
+msgid "Small differences"
+msgstr "Pequeñas diferencias"
+
+#. menu label
+msgid "Jingle for portals under rocks"
+msgstr "Melodía de portales bajo rocas"
+
+#. menu help
+msgid "When a portal appears under a rock, the secret jingle always plays, as on the GBA. In the SNES game it is missing once something else in the area has been uncovered."
+msgstr "Cuando aparece un portal bajo una roca, siempre suena la melodía de los secretos, como en la GBA. En el juego de SNES falta si ya se ha descubierto otra cosa en la zona."
+
+#. menu label
+msgid "Sound for items from trees"
+msgstr "Sonido de objetos de los árboles"
+
+#. menu help
+msgid "When Link dashes into a tree and something drops out, you hear it, as on the GBA. In the SNES game the bump covers the sound."
+msgstr "Cuando Link corre contra un árbol y cae algo, se oye, como en la GBA. En el juego de SNES, el choque tapa el sonido."
+
+#. menu label
+msgid "Sound of falling into a pit"
+msgstr "Sonido al caer en un hoyo"
+
+#. menu help
+msgid "When a bomb or the red cane's block falls into a pit, you hear it, as on the GBA. The SNES game is silent there."
+msgstr "Cuando una bomba o el bloque de la vara roja cae en un hoyo, se oye, como en la GBA. En el juego de SNES no suena nada."
+
+#. menu label
+msgid "Swamp sounds like water"
+msgstr "El pantano suena como agua"
+
+#. menu help
+msgid "In the Dark World's swamp, Link's steps sound like shallow water, as on the GBA. The SNES game has a sound of its own there."
+msgstr "En el pantano del Mundo de las Tinieblas, los pasos de Link suenan como en agua poco profunda, igual que en la GBA. El juego de SNES tiene allí un sonido propio."
+
+#. menu label
+msgid "GBA texts"
+msgstr "Textos de GBA"
+
+#. menu label
+msgid "New content only"
+msgstr "Solo lo nuevo"
+
+#. menu label
+msgid "Whole game"
+msgstr "Todo el juego"
+
+#. menu help
+msgid "New content only: whatever the SNES game did not have speaks with the GBA's texts: the palace, the lumberjack, the dungeon names. Whole game: also every other conversation, sign and hint. In your game's language if your ROM has it: Europe has English, German, French, Spanish and Italian, USA has English. Otherwise the game's own texts stay."
+msgstr "Solo lo nuevo: todo lo que no existía en el juego de SNES habla con los textos de la GBA: el palacio, el leñador, los nombres de las mazmorras. Todo el juego: también las demás conversaciones, letreros y pistas. En el idioma de tu juego, si tu ROM lo tiene: la de Europa tiene inglés, alemán, francés, español e italiano; la de Estados Unidos, inglés. Si no, quedan los textos propios del juego."
+
+#. menu label
+msgid "Changed names"
+msgstr "Nombres cambiados"
+
+#. menu help
+msgid "Some people, places and items have other names on the GBA: the wise men become the sages, the Good Bee becomes the Golden Bee. Works in German and English conversations and signs and for the names in the inventory. You can choose them independently of the other texts. As long as you leave this alone, the names go with the GBA texts."
+msgstr "Algunos personajes, lugares y objetos tienen otro nombre en la GBA: en inglés, los «wise men» pasan a ser los «sages», y la «Good Bee», la «Golden Bee». Funciona en las conversaciones y los letreros en alemán e inglés, y en los nombres del inventario. Puedes elegirlos independientemente de los demás textos. Mientras no toques esta opción, los nombres van con los textos de GBA."
+
+#. menu label
+msgid "Text box in the middle"
+msgstr "Cuadro de texto en el centro"
+
+#. menu help
+msgid "When the text box is in its upper place, a wide picture shows it exactly in the middle of the screen. Off: as in the SNES game, slightly up and to the right. Boxes at the bottom stay where they are."
+msgstr "Cuando el cuadro de texto está arriba, con pantalla ancha aparece exactamente en el centro de la pantalla. Desactivado: como en el juego de SNES, un poco más arriba y a la derecha. Los cuadros de abajo se quedan donde están."
+
+#. menu label
+msgid "GBA text speed"
+msgstr "Velocidad de texto de GBA"
+
+#. menu help
+msgid "Texts appear letter by letter as on the GBA; pressing A shows the rest of the page at once. Off: most texts are there at once, as on the SNES."
+msgstr "Los textos aparecen letra por letra, como en la GBA; al pulsar A se muestra de una vez el resto de la página. Desactivado: la mayoría de los textos aparecen completos al instante, como en la SNES."
+
+#. menu label
+msgid "   Speed"
+msgstr "   Velocidad"
+
+#. menu label
+msgid "Slow"
+msgstr "Lenta"
+
+#. menu label
+msgid "Normal"
+msgstr "Normal"
+
+#. menu label
+msgid "Fast"
+msgstr "Rápida"
+
+#. menu help
+msgid "Slow takes four times as long as Normal. Fast shows most texts at once."
+msgstr "Lenta tarda cuatro veces lo que tarda Normal. Rápida muestra la mayoría de los textos al instante."
+
+#. menu label
+msgid "Golden subtitle"
+msgstr "Subtítulo dorado"
+
+#. menu help
+msgid "\"A Link to the Past\" is golden on the title screen, as on the GBA, with the GBA's copyright line below. It also shows you right at the start that the mod is running."
+msgstr "«A Link to the Past» aparece en dorado en la pantalla de título, como en la GBA, con la línea de copyright de la GBA debajo. Así ves también, desde el primer momento, que el mod está activo."
+
+#. menu label
+msgid "GBA sword"
+msgstr "Espada de GBA"
+
+#. menu help
+msgid "The blue sword of the GBA title screen."
+msgstr "La espada azul de la pantalla de título de la GBA."
+
+#. menu label
+msgid "\"Press Start\""
+msgstr "«Pulsa Start»"
+
+#. menu help
+msgid "The GBA's blinking line, in your language if your ROM has it. Also works on the SNES title screen."
+msgstr "La línea parpadeante de la GBA, en tu idioma si tu ROM lo tiene. También funciona en la pantalla de título de la SNES."
+
+#. menu label
+msgid "Red lettering and background"
+msgstr "Letras rojas y fondo"
+
+#. menu help
+msgid "The rest of the title screen as on the GBA: \"The Legend of Zelda\" in red, the background and the copyright line."
+msgstr "El resto de la pantalla de título como en la GBA: «The Legend of Zelda» en rojo, el fondo y la línea de copyright."
+
+#. menu label
+msgid "Mod name and version"
+msgstr "Nombre y versión del mod"
+
+#. menu help
+msgid "Small in the lower left corner of the title screen. It shows you at a glance whether you have the latest version."
+msgstr "En pequeño, en la esquina inferior izquierda de la pantalla de título. Te muestra de un vistazo si tienes la última versión."
+
+#. menu label
+msgid "GBA set (62 achievements)"
+msgstr "Conjunto de GBA (62 logros)"
+
+#. menu help
+msgid "Titles and texts come from RetroAchievements; the conditions are rebuilt from them. Triforge has many of these goals itself, then two cards appear. Only with Triforge's own achievements; they rest if your profile uses RetroAchievements."
+msgstr "Los títulos y los textos vienen de RetroAchievements y aquí están traducidos; las condiciones se han recreado a partir de ellos. Muchos de estos objetivos también los tiene el propio Triforge, y entonces aparecen dos avisos. Solo con los logros propios de Triforge; quedan inactivos si tu perfil usa RetroAchievements."
+
+#. menu label
+msgid "Bonus set (19 achievements)"
+msgstr "Conjunto extra (19 logros)"
+
+#. menu help
+msgid "For experts: dungeons with as little equipment as possible, beating the game without swinging the sword and a few oddities. Eleven more of the set are missing: they need glitches of the original game or could not be rebuilt reliably."
+msgstr "Para expertos: mazmorras con el menor equipo posible, completar el juego sin blandir la espada y algunas curiosidades. Faltan otros once del conjunto: necesitan fallos del juego original o no se podían recrear de forma fiable."
+
+#. menu label
+msgid "Advance Mode achievements (27)"
+msgstr "Logros de Advance Mode (27)"
+
+#. menu help
+msgid "Achievements made for the new content, from jumping over a tombstone to the four swords. They exist only here. Three need their switch under Game content: the rebuilt Ice Palace, the trees of the Dark World and the lamp. Test options unlock nothing."
+msgstr "Logros creados para el contenido nuevo, desde saltar sobre una lápida hasta las cuatro espadas. Solo existen aquí. Tres necesitan su opción en «Contenido del juego»: el Palacio del Hielo reformado, los árboles del Mundo de las Tinieblas y la linterna. Las «Opciones de prueba» no desbloquean nada."
+
+#. menu label
+msgid "Doorkeeper lets everyone pass"
+msgstr "El portero deja pasar a todos"
+
+#. menu help
+msgid "On: he only asks for his 20 rupees. Off: he lets Link pass only once Ganon is beaten and the lumberjack's ten riddles are solved."
+msgstr "Activado: solo pide sus 20 rupias. Desactivado: no deja pasar a Link hasta que Ganon ha sido derrotado y las diez adivinanzas del leñador están resueltas."
+
+#. menu label
+msgid "Put the answer in the basket"
+msgstr "Poner la respuesta en la cesta"
+
+#. menu help
+msgid "Puts the right answer to the current riddle in the basket. Then talk to the lumberjack."
+msgstr "Pone en la cesta la respuesta correcta a la adivinanza actual. Después, habla con el leñador."
+
+#. menu label
+msgid "Start the riddles over"
+msgstr "Reiniciar las adivinanzas"
+
+#. menu help
+msgid "The lumberjack starts again with the first riddle. The statues and the Hurricane Spin are gone again too."
+msgstr "El leñador vuelve a empezar por la primera adivinanza. Las estatuillas y la Estocada Maestra también desaparecen de nuevo."
+
+#. menu label
+msgid "To the palace entrance"
+msgstr "A la entrada del palacio"
+
+#. menu help
+msgid "Takes Link to the first room of the Palace of the Four Sword."
+msgstr "Lleva a Link a la primera sala del Palacio de la Espada Cuádruple."
+
+#. menu label
+msgid "To the great hall"
+msgstr "A la gran sala"
+
+#. menu help
+msgid "All wings start here."
+msgstr "Todas las alas parten de aquí."
+
+#. menu label
+msgid "To the final fight"
+msgstr "Al combate final"
+
+#. menu help
+msgid "Straight to the four Links, without bosses and swords. As in the original, the Master Sword only harms them with the spin attack; the Tempered and Golden Swords also work with normal strikes."
+msgstr "Directo a los cuatro Links, sin jefes ni espadas. Como en el original, la Espada Maestra solo los daña con el ataque giratorio; la Espada Templada y la Espada Dorada también funcionan con golpes normales."
+
+#. menu label
+msgid "Watch the ending"
+msgstr "Ver el final"
+
+#. menu help
+msgid "The Dark World ending with the list at the end, without the final fight. It starts as soon as you close the menu. Afterwards Link stands at the palace entrance."
+msgstr "El final del Mundo de las Tinieblas con la lista al terminar, sin el combate final. Empieza en cuanto cierras el menú. Después, Link está en la entrada del palacio."
+
+#. menu label
+msgid "Back to Link's house"
+msgstr "Volver a la casa de Link"
+
+#. menu help
+msgid "Takes Link home at once."
+msgstr "Lleva a Link a casa al instante."
+
+#. menu label
+msgid "Finding"
+msgstr "Al encontrar objetos"
+
+#. menu label
+msgid "Magic with magic items"
+msgstr "Magia con los objetos mágicos"
+
+#. menu help
+msgid "Finding the lamp, the Fire Rod, the Ice Rod, a cane or the cape refills magic. The Master Sword refills hearts too."
+msgstr "Encontrar la linterna, el Cetro de Fuego, el Cetro de Hielo, una vara o la capa rellena la magia. La Espada Maestra rellena también los corazones."
+
+#. menu label
+msgid "Bow comes with ten arrows"
+msgstr "El arco trae diez flechas"
+
+#. menu help
+msgid "Link gets ten arrows along with the bow."
+msgstr "Link recibe diez flechas junto con el arco."
+
+#. menu label
+msgid "Pots, grass and bushes"
+msgstr "Vasijas, hierba y arbustos"
+
+#. menu label
+msgid "Spin attack cuts the grass under Link"
+msgstr "El giro corta la hierba bajo Link"
+
+#. menu help
+msgid "In the SNES game the very spot Link spins on is left standing."
+msgstr "En el juego de SNES queda en pie justo la casilla sobre la que gira Link."
+
+#. menu label
+msgid "Hammer smashes bushes and rocks"
+msgstr "El martillo aplasta arbustos y rocas"
+
+#. menu help
+msgid "The skulls of the Dark World too. Heavy rocks stay."
+msgstr "También las calaveras del Mundo de las Tinieblas. Las rocas pesadas resisten."
+
+#. menu label
+msgid "Golden sword breaks pots"
+msgstr "La Espada Dorada rompe vasijas"
+
+#. menu help
+msgid "When swinging, poking, dashing and spinning, the skulls in Dark World dungeons too."
+msgstr "Al blandirla, al pinchar, al correr y al girar; también las calaveras de las mazmorras del Mundo de las Tinieblas."
+
+#. menu label
+msgid "Arrows break pots"
+msgstr "Las flechas rompen vasijas"
+
+#. menu help
+msgid "The arrow is gone afterwards, a silver arrow flies on."
+msgstr "La flecha desaparece después; una flecha de plata sigue volando."
+
+#. menu label
+msgid "Magic powder breaks pots"
+msgstr "Los Polvos Mágicos rompen vasijas"
+
+#. menu help
+msgid "As on the GBA only once Link has the golden sword."
+msgstr "Como en la GBA, solo cuando Link ya tiene la Espada Dorada."
+
+#. menu label
+msgid "Red boomerang cuts"
+msgstr "El bumerán rojo corta"
+
+#. menu help
+msgid "Grass, bushes and signs on its way, pots too with the golden sword. The blue one cannot."
+msgstr "Hierba, arbustos y letreros a su paso; con la Espada Dorada, también vasijas. El azul no puede."
+
+#. menu label
+msgid "Fire burns grass and bushes"
+msgstr "El fuego quema hierba y arbustos"
+
+#. menu help
+msgid "The Fire Rod's shot burns down a whole row, the lamp the bush in front of Link."
+msgstr "El disparo del Cetro de Fuego quema una hilera entera; la linterna, el arbusto que Link tiene delante."
+
+#. menu label
+msgid "Combat and travel"
+msgstr "Combate y desplazamiento"
+
+#. menu label
+msgid "Lamp hurts enemies"
+msgstr "La linterna daña a los enemigos"
+
+#. menu help
+msgid "Its flame is as strong as the first sword."
+msgstr "Su llama es tan fuerte como la primera espada."
+
+#. menu label
+msgid "GBA weapon damage"
+msgstr "Daño de las armas de GBA"
+
+#. menu help
+msgid "About twenty enemies react differently to some magic, the Ether Medallion for instance hurts a Tektite instead of freezing it. In the Palace of the Four Sword this always holds."
+msgstr "Unos veinte enemigos reaccionan de otra forma a algunas magias; por ejemplo, el Medallón de la Helada hiere a un Tektite en vez de congelarlo. En el Palacio de la Espada Cuádruple esto se aplica siempre."
+
+#. menu label
+msgid "Hurricane Spin jumps off ledges"
+msgstr "Estocada Maestra: saltar por los bordes"
+
+#. menu help
+msgid "On the GBA Link hops off a ledge even during the lumberjack's Hurricane Spin, probably an oversight. Off: he stays up."
+msgstr "En la GBA, Link salta por un borde incluso en plena Estocada Maestra del leñador, probablemente por un descuido. Desactivado: se queda arriba."
+
+#. menu label
+msgid "Cancel the flute flight"
+msgstr "Cancelar el vuelo de la ocarina"
+
+#. menu help
+msgid "On the flute's map the B button cancels the flight. The bird puts Link down where he was."
+msgstr "En el mapa de la ocarina, el botón B cancela el vuelo. El pájaro deja a Link donde estaba."
+
+#. menu label
+msgid "Outdoors"
+msgstr "Exteriores"
+
+#. menu label
+msgid "Graveyard: hop over graves"
+msgstr "Cementerio: saltar sobre las tumbas"
+
+#. menu help
+msgid "On the GBA there is a ledge above the two gravestones left and right of the big grave: Link hops over the stone from above."
+msgstr "En la GBA hay un borde por encima de las dos lápidas a izquierda y derecha de la tumba grande: Link salta por encima de la lápida desde arriba."
+
+#. menu label
+msgid "Ganon's Tower stairs: even pace"
+msgstr "Torre de Ganon: subida uniforme"
+
+#. menu help
+msgid "In the SNES game Link speeds up for a moment halfway along the stairs to Ganon's Tower. On the GBA he climbs them at an even pace."
+msgstr "En el juego de SNES, Link acelera un momento a mitad de la escalera de la Torre de Ganon. En la GBA la sube a ritmo constante."
+
+#. menu label
+msgid "Ledges beside treetops"
+msgstr "Bordes junto a las copas de los árboles"
+
+#. menu help
+msgid "In eight places the ledge runs on behind a treetop on the GBA. Link can jump where the tree stops him otherwise, for example to the lower left of the Dark World's pyramid."
+msgstr "En la GBA, en ocho lugares el borde continúa por detrás de la copa de un árbol. Link puede saltar donde de otro modo lo detiene el árbol, por ejemplo abajo a la izquierda de la pirámide del Mundo de las Tinieblas."
+
+#. menu label
+msgid "Closer behind statues and hedges"
+msgstr "Más cerca tras estatuas y setos"
+
+#. menu help
+msgid "On the GBA Link can step half a tile closer behind statues, the hedge by the castle and the bone arches in Skull Woods. Their top edge then covers him."
+msgstr "En la GBA, Link puede acercarse media casilla más por detrás de las estatuas, el seto del castillo y los arcos de hueso del Bosque de Osamentas. El borde superior lo tapa entonces."
+
+#. menu label
+msgid "Broken bridge by the pyramid"
+msgstr "Puente roto junto a la pirámide"
+
+#. menu help
+msgid "On the GBA Link can step onto the broken bridge to the right of the pyramid and jump into the water from it."
+msgstr "En la GBA, Link puede pisar el puente roto que hay a la derecha de la pirámide y saltar al agua desde él."
+
+#. menu label
+msgid "Tree at the witch's hut higher up"
+msgstr "Árbol de la bruja más arriba"
+
+#. menu help
+msgid "The red tree in front of the witch's hut stands one tile higher on the GBA."
+msgstr "El árbol rojo que hay frente a la cabaña de la bruja está una casilla más arriba en la GBA."
+
+#. menu label
+msgid "Hen in the Village of Outcasts"
+msgstr "Cuco en el Pueblo de los Desterrados"
+
+#. menu help
+msgid "The hen stands further down in the village, as on the GBA. Takes effect when you enter the village again. It always moves there while the new shop stands."
+msgstr "El Cuco está más abajo en el pueblo, como en la GBA. Se aplica cuando vuelvas a entrar en el pueblo. Mientras está la tienda nueva, siempre se aparta a ese lugar."
+
+#. menu label
+msgid "King Zora's spot"
+msgstr "Lugar del Rey Zora"
+
+#. menu help
+msgid "King Zora rises one tile lower. Takes effect when you enter the area again."
+msgstr "El Rey Zora emerge una casilla más abajo. Se aplica cuando vuelvas a entrar en la zona."
+
+#. menu label
+msgid "Fewer red rupees from trees"
+msgstr "Menos rupias rojas de los árboles"
+
+#. menu help
+msgid "After Agahnim is beaten in the castle, three trees in and near Kakariko no longer drop a red rupee on the GBA. The tree for the lumberjacks' riddle keeps its one."
+msgstr "En la GBA, tras derrotar a Agahnim en el castillo, tres árboles de Kakariko y sus alrededores ya no sueltan una rupia roja. El árbol de la adivinanza de los leñadores conserva la suya."
+
+#. menu label
+msgid "Dungeons and caves"
+msgstr "Mazmorras y cuevas"
+
+#. menu label
+msgid "Ice Palace: rebuilt block puzzle"
+msgstr "Palacio del Hielo: puzle de bloques"
+
+#. menu help
+msgid "On the GBA Link lifts a big block off the pit upstairs. Below there are three pegs and three blocks instead of the floor switch, and the south exit is open. Takes effect when you enter the Ice Palace again."
+msgstr "En la GBA, Link levanta en el piso de arriba un gran bloque que tapa el hoyo. Abajo hay tres estacas y tres bloques en vez del interruptor del suelo, y la salida sur está abierta. Se aplica cuando vuelvas a entrar en el Palacio del Hielo."
+
+#. menu label
+msgid "Ganon's Tower: Moldorm's ledge"
+msgstr "Torre de Ganon: borde de Moldorm"
+
+#. menu help
+msgid "The ledge with the chest behind Moldorm is one row longer, and the chest stands higher up."
+msgstr "La plataforma del cofre que hay detrás de Moldorm es una fila más larga, y el cofre está más arriba."
+
+#. menu label
+msgid "Ganon's Tower: room with the pots"
+msgstr "Torre de Ganon: sala de las vasijas"
+
+#. menu help
+msgid "The left half of the room with the pits and conveyor belts is built differently, and three pots stand elsewhere."
+msgstr "La mitad izquierda de la sala con los hoyos y las cintas transportadoras está construida de otra forma, y tres vasijas están en otro lugar."
+
+#. menu label
+msgid "Swamp Palace: alcove with two pots"
+msgstr "Ruinas del Pantano: dos vasijas"
+
+#. menu help
+msgid "In the big room the alcove in the top left is larger and holds two more pots."
+msgstr "En la sala grande, el nicho de arriba a la izquierda es más grande y tiene dos vasijas más."
+
+#. menu label
+msgid "Turtle Rock: crystal switches"
+msgstr "Roca de la Tortuga: interruptores"
+
+#. menu help
+msgid "Two crystal switches stand one tile lower."
+msgstr "Dos interruptores de cristal están una casilla más abajo."
+
+#. menu label
+msgid "Turtle Rock cave: Eyegores"
+msgstr "Roca de la Tortuga: Eyegores (cueva)"
+
+#. menu help
+msgid "The cave with the mirror puzzle holds Eyegores on the GBA. In the SNES game they are Goriyas that copy Link."
+msgstr "En la GBA, la cueva del puzle del espejo tiene Eyegores. En el juego de SNES son Goriyas que imitan a Link."
+
+#. menu label
+msgid "Secret room as on the GBA"
+msgstr "Sala secreta como en GBA"
+
+#. menu help
+msgid "In the secret room full of rupees the GBA has no tile where a voice speaks to Link, and the floor is brown. The Chris Houlihan Room Fix below brings the tile back."
+msgstr "En la sala secreta llena de rupias, la GBA no tiene la casilla en la que una voz le habla a Link, y el suelo es marrón. Chris Houlihan Room Fix, justo debajo, recupera la casilla."
+
+#. menu label
+msgid "Bosses"
+msgstr "Jefes"
+
+#. menu label
+msgid "Mothula: golden sword works"
+msgstr "Mothula: la Espada Dorada funciona"
+
+#. menu help
+msgid "In the SNES game the golden sword does no damage to Mothula at all. The GBA fixed that."
+msgstr "En el juego de SNES, la Espada Dorada no le hace ningún daño a Mothula. La GBA lo corrigió."
+
+#. menu label
+msgid "Ganon: both torches go out"
+msgstr "Ganon: se apagan las dos antorchas"
+
+#. menu help
+msgid "In the first SNES versions (USA, Japan 1.0 and 1.1) the right torch in the fight against Ganon can stay lit forever. Fixed on the GBA and in later versions."
+msgstr "En las primeras versiones de SNES (Estados Unidos, Japón 1.0 y 1.1), la antorcha derecha del combate contra Ganon puede quedarse encendida para siempre. Corregido en la GBA y en versiones posteriores."
+
+#. menu label
+msgid "No items while a boss dies"
+msgstr "Sin objetos mientras muere un jefe"
+
+#. menu help
+msgid "While a boss dies, such as a Lanmola, Link can't use any item on the GBA until it is over. In the SNES game arrows get stuck in the dying Lanmola."
+msgstr "En la GBA, mientras muere un jefe, como un Lanmola, Link no puede usar ningún objeto hasta que todo termina. En el juego de SNES, las flechas se quedan clavadas en el Lanmola moribundo."
+
+#. menu label
+msgid "Enemies"
+msgstr "Enemigos"
+
+#. menu label
+msgid "Geldmen come back faster"
+msgstr "Los Geldman reaparecen más rápido"
+
+#. menu help
+msgid "Once a Geldman has sunk into the sand, he looks for his next spot at once, without the short pause."
+msgstr "Cuando un Geldman se ha hundido en la arena, busca su próximo lugar al instante, sin la breve pausa."
+
+#. menu label
+msgid "Goriyas walk on while Link pushes"
+msgstr "Goriyas: caminan aunque Link empuje"
+
+#. menu help
+msgid "In the SNES game the Goriyas that mimic Link stop when he pushes against something. On the GBA they keep walking then, and only stop for a moment when his sword hits something or bounces off."
+msgstr "En el juego de SNES, los Goriyas que imitan a Link se detienen cuando él empuja algo. En la GBA siguen caminando entonces, y solo se detienen un momento cuando la espada de Link golpea algo o rebota."
+
+#. menu label
+msgid "Rising skeletons can't be hit"
+msgstr "Esqueletos invulnerables al surgir"
+
+#. menu help
+msgid "The skeletons that appear out of nowhere in the Eastern Palace can only be hit on the GBA once they are visible."
+msgstr "En la GBA, los esqueletos que aparecen de la nada en el Palacio del Este solo pueden recibir golpes cuando ya son visibles."
+
+#. menu label
+msgid "Light World crows don't give up"
+msgstr "Mundo de la Luz: cuervos insistentes"
+
+#. menu help
+msgid "On the GBA every other crow of the Light World keeps chasing Link; in the SNES game all of them fly off after one attack. In the Dark World it is the other way round."
+msgstr "En la GBA, uno de cada dos cuervos del Mundo de la Luz no deja de perseguir a Link; en el juego de SNES, todos se alejan tras un ataque. En el Mundo de las Tinieblas es al revés."
+
+#. menu label
+msgid "Trees spit only when spoken to"
+msgstr "Los árboles solo escupen si les hablas"
+
+#. menu help
+msgid "The trees of the Dark World no longer spit a bomb when Link merely touches them."
+msgstr "Los árboles del Mundo de las Tinieblas ya no escupen una bomba cuando Link simplemente los toca."
+
+#. menu label
+msgid "Light and flashes"
+msgstr "Luz y destellos"
+
+#. menu label
+msgid "GBA light cone in dark rooms"
+msgstr "Cono de luz de GBA en salas oscuras"
+
+#. menu help
+msgid "In dark rooms only what lies in the lamp's dotted cone can be seen. Triforge's HD light takes priority when it is on."
+msgstr "En las salas oscuras solo se ve lo que queda dentro del cono punteado de la linterna. La luz HD de Triforge tiene prioridad cuando está activada."
+
+#. menu label
+msgid "Cone stays until the room is bright"
+msgstr "El cono dura hasta iluminar la sala"
+
+#. menu help
+msgid "In the SNES game the cone is gone with the first torch, on the GBA only once the room is bright."
+msgstr "En el juego de SNES, el cono desaparece con la primera antorcha; en la GBA, solo cuando la sala está iluminada."
+
+#. menu label
+msgid "Kodongo fire only in the cone"
+msgstr "Fuego de los Kodongos solo en el cono"
+
+#. menu help
+msgid "Their fireballs don't glow in the dark on the GBA: outside the cone you can't see them coming. Not with Triforge's HD light."
+msgstr "En la GBA, sus bolas de fuego no brillan en la oscuridad: fuera del cono no las ves venir. No se aplica con la luz HD de Triforge."
+
+#. menu label
+msgid "Agahnim's lightning darkens the room"
+msgstr "Los rayos de Agahnim oscurecen la sala"
+
+#. menu help
+msgid "As on the GBA the room turns dark for a moment when he casts lightning, instead of flickering white. Easier on the eyes."
+msgstr "Como en la GBA, la sala se oscurece un momento cuando lanza sus rayos, en vez de parpadear en blanco. Más agradable para la vista."
+
+#. menu label
+msgid "White flash of the Ether medallion"
+msgstr "Destello blanco: Medallón de la Helada"
+
+#. menu help
+msgid "On: the screen flickers white as in the SNES game. Off: only the bolt itself glows. The medallion still reveals invisible floors."
+msgstr "Activado: la pantalla parpadea en blanco, como en el juego de SNES. Desactivado: solo brilla el propio rayo. El medallón sigue revelando los suelos invisibles."
+
+#. menu label
+msgid "Agahnim's barrier doesn't flicker"
+msgstr "La barrera de Agahnim no parpadea"
+
+#. menu help
+msgid "The fence in front of Agahnim's tower is always there as on the GBA, instead of flickering on and off."
+msgstr "La barrera que hay frente a la torre de Agahnim está siempre ahí, como en la GBA, en vez de aparecer y desaparecer."
+
+#. menu label
+msgid "Bombs and rocks"
+msgstr "Bombas y rocas"
+
+#. menu label
+msgid "Octorok rocks in GBA color"
+msgstr "Rocas de Octorok con color de GBA"
+
+#. menu help
+msgid "When an Octorok's rock breaks, its pieces have the GBA's color."
+msgstr "Cuando se rompe la roca de un Octorok, sus trozos tienen el color de la GBA."
+
+#. menu label
+msgid "Soldiers' bombs blink faster"
+msgstr "Bombas de soldados parpadean antes"
+
+#. menu help
+msgid "Just before the blast the color changes every frame as on the GBA instead of every four. This flickers a lot."
+msgstr "Justo antes de la explosión, el color cambia en cada fotograma, como en la GBA, en vez de cada cuatro. Parpadea mucho."
+
+#. menu label
+msgid "No water rings around bombs"
+msgstr "Bombas sin ondas en el agua"
+
+#. menu help
+msgid "On the GBA bombs only have their shadow, even in shallow water and tall grass."
+msgstr "En la GBA, las bombas solo tienen su sombra, incluso en agua poco profunda y hierba alta."
+
+#. menu label
+msgid "Super bomb pulses and grows"
+msgstr "La Superbomba late y crece"
+
+#. menu help
+msgid "As on the GBA the super bomb from the bomb shop grows and shrinks while it follows Link, and swells to twice its size just before it goes off."
+msgstr "Como en la GBA, la Superbomba de la Tienda de Bombas crece y se encoge mientras sigue a Link, y se hincha hasta el doble de su tamaño justo antes de explotar."
+
+#. menu label
+msgid "No dust after blasting a wall"
+msgstr "Sin polvo tras volar una pared"
+
+#. menu help
+msgid "When a wall is blown open, the GBA doesn't show the cloud of dust in the gap."
+msgstr "Cuando se abre una pared con una explosión, la GBA no muestra la nube de polvo en el hueco."
+
+#. menu label
+msgid "Map, rooms and intro"
+msgstr "Mapa, salas e introducción"
+
+#. menu label
+msgid "Eastern Palace symbol"
+msgstr "Símbolo del Palacio del Este"
+
+#. menu help
+msgid "The symbol on floors and walls: a star in the Japanese SNES game, an octagon in the western one, a line cross on the GBA. The SNES symbols can be chosen if you have the matching ROM in Triforge. Takes effect in the next room."
+msgstr "El símbolo de suelos y paredes: una estrella en el juego de SNES japonés, un octágono en el occidental y una cruz de líneas en la GBA. Los símbolos de SNES se pueden elegir si tienes la ROM correspondiente en Triforge. Se aplica en la siguiente sala."
+
+#. menu label
+msgid "World map doesn't tilt at the edge"
+msgstr "Mapa del mundo: bordes sin inclinación"
+
+#. menu help
+msgid "The classic world map stays straight at its left and right edge when zoomed in, as on the GBA."
+msgstr "El mapa del mundo clásico se mantiene recto en los bordes izquierdo y derecho al acercarlo, como en la GBA."
+
+#. menu label
+msgid "Dark World map: GBA clouds"
+msgstr "Mapa de las Tinieblas: nubes de GBA"
+
+#. menu help
+msgid "At the edge of the classic Dark World map a few clouds look different on the GBA. Takes effect the next time you open the map."
+msgstr "En el borde del mapa clásico del Mundo de las Tinieblas, algunas nubes son distintas en la GBA. Se aplica la próxima vez que abras el mapa."
+
+#. menu label
+msgid "Intro: all soldiers carry spears"
+msgstr "Intro: todos los soldados con lanza"
+
+#. menu help
+msgid "In the intro the soldiers in the dungeon and at Agahnim's altar carry spears, too."
+msgstr "En la introducción, los soldados de las mazmorras y los del altar de Agahnim también llevan lanza."
+
+#. menu label
+msgid "Legend: bar instead of shadow"
+msgstr "Leyenda: franja en vez de sombra"
+
+#. menu help
+msgid "The pictures of the legend have no shadow as on the GBA, and the first one has a black bar below it."
+msgstr "Las imágenes de la leyenda no tienen sombra, como en la GBA, y la primera tiene una franja negra debajo."
+
+#. menu label
+msgid "Dungeon name"
+msgstr "Nombre de la mazmorra"
+
+#. achievement title
+msgid "Thriller"
+msgstr "Thriller"
+
+#. achievement text
+msgid "Jump over a tombstone in the graveyard."
+msgstr "Salta sobre una lápida del cementerio."
+
+#. achievement title
+msgid "Shield Yourself"
+msgstr "¡Escúdate bien!"
+
+#. achievement text
+msgid "Buy every kind of shield again after a Like Like has run off with yours."
+msgstr "Vuelve a comprar cada tipo de escudo cuando un Like Like te haya robado el tuyo."
+
+#. achievement title
+msgid "Winged Goods"
+msgstr "Mercancía con alas"
+
+#. achievement text
+msgid "Buy a bee, a fairy and a golden bee."
+msgstr "Compra una abeja, un hada y una abeja dorada."
+
+#. achievement title
+msgid "Move a Block!"
+msgstr "¡Mueve ese bloque!"
+
+#. achievement text
+msgid "Solve the block puzzle in the rebuilt Ice Palace."
+msgstr "Resuelve el puzle de bloques del Palacio del Hielo reformado."
+
+#. achievement title
+msgid "A Familiar Face"
+msgstr "Una cara conocida"
+
+#. achievement text
+msgid "Meet Maple in the witch's hut."
+msgstr "Encuentra a Maple en la cabaña de la bruja."
+
+#. achievement title
+msgid "Bark and Bite"
+msgstr "A buen árbol te arrimas"
+
+#. achievement text
+msgid "Talk to a tree in the Dark World and get a bomb as thanks."
+msgstr "Habla con un árbol del Mundo de las Tinieblas y recibe una bomba a cambio."
+
+#. achievement title
+msgid "Light 'Em Up"
+msgstr "¡Dales candela!"
+
+#. achievement text
+msgid "Defeat an enemy with the flame of your lamp."
+msgstr "Derrota a un enemigo con la llama de tu linterna."
+
+#. achievement title
+msgid "Clay Pigeons"
+msgstr "Tiro al plato"
+
+#. achievement text
+msgid "Shatter a row of three pots with a single silver arrow."
+msgstr "Rompe una hilera de tres vasijas con una sola flecha de plata."
+
+#. achievement title
+msgid "Signing Off"
+msgstr "Mala señal"
+
+#. achievement text
+msgid "Cut down 20 signs with your sword, in either world."
+msgstr "Corta 20 letreros con la espada, en cualquiera de los dos mundos."
+
+#. achievement title
+msgid "Flat Plant"
+msgstr "Planta baja"
+
+#. achievement text
+msgid "Flatten a bush with the magic hammer."
+msgstr "Aplasta un arbusto con el Martillo Mágico."
+
+#. achievement title
+msgid "Deep Diver"
+msgstr "Inmersión total"
+
+#. achievement text
+msgid "Dodge an enemy attack by diving."
+msgstr "Esquiva un ataque enemigo buceando."
+
+#. achievement title
+msgid "First-Class Ticket"
+msgstr "Vuelo en primera clase"
+
+#. achievement text
+msgid "Call the bird with your flute and fly to Turtle Rock."
+msgstr "Llama al pájaro con tu ocarina y vuela hasta la Roca de la Tortuga."
+
+#. achievement title
+msgid "Rock Bottom"
+msgstr "Menos da una piedra"
+
+#. achievement text
+msgid "Hit a sparkling rock or skull until it has no more rupees to give."
+msgstr "Golpea una roca o una calavera centelleante hasta que no le queden más rupias."
+
+#. achievement title
+msgid "True Hero"
+msgstr "Un auténtico héroe"
+
+#. achievement text
+msgid "Prove yourself to the doorkeeper of the Palace of the Four Sword."
+msgstr "Demuestra tu valía ante el portero del Palacio de la Espada Cuádruple."
+
+#. achievement title
+msgid "Four of a Kind"
+msgstr "Póker de espadas"
+
+#. achievement text
+msgid "Collect all four swords in the Palace of the Four Sword."
+msgstr "Reúne las cuatro espadas del Palacio de la Espada Cuádruple."
+
+#. achievement title
+msgid "Know-It-All"
+msgstr "Sabelotodo"
+
+#. achievement text
+msgid "Solve all ten riddles without a single wrong answer."
+msgstr "Resuelve las diez adivinanzas sin una sola respuesta equivocada."
+
+#. achievement title
+msgid "Give That Back!"
+msgstr "¡Devuélvemelo!"
+
+#. achievement text
+msgid "Defeat a Like Like that has your shield before it flies away."
+msgstr "Derrota a un Like Like que tenga tu escudo antes de que salga volando."
+
+#. achievement title
+msgid "Smooth Sailing"
+msgstr "Viento en popa"
+
+#. achievement text
+msgid "Cross the flooded room of the Palace of the Four Sword unhurt."
+msgstr "Cruza la sala inundada del Palacio de la Espada Cuádruple sin recibir daño."
+
+#. achievement title
+msgid "Mind the Gap"
+msgstr "Mira dónde pisas"
+
+#. achievement text
+msgid "Clear the room with the crumbling floor without falling."
+msgstr "Supera sin caerte la sala del suelo que se derrumba."
+
+#. achievement title
+msgid "Dizzy Spell"
+msgstr "Todo me da vueltas"
+
+#. achievement text
+msgid "Keep a single Hurricane Spin going for 20 rounds."
+msgstr "Mantén una misma Estocada Maestra durante 20 vueltas."
+
+#. achievement title
+msgid "En Garde"
+msgstr "En guardia"
+
+#. achievement text
+msgid "Cross blades with each of the four Links."
+msgstr "Cruza espadas con cada uno de los cuatro Links."
+
+#. achievement title
+msgid "Jack of All Trades"
+msgstr "Aprendiz de todo"
+
+#. achievement text
+msgid "Use 20 different items at least once."
+msgstr "Usa 20 objetos distintos al menos una vez."
+
+#. achievement title
+msgid "Fresh Coat of Paint"
+msgstr "Una mano de pintura"
+
+#. achievement text
+msgid "Bring color to all three little statues in Link's house."
+msgstr "Da color a las tres estatuillas de la casa de Link."
+
+#. achievement title
+msgid "Catch and Release"
+msgstr "Captura y suelta"
+
+#. achievement text
+msgid "Catch an answer to a riddle with your net, then let it go."
+msgstr "Atrapa con la red la respuesta a una adivinanza y luego suéltala."
+
+#. achievement title
+msgid "No Refunds"
+msgstr "No se admiten devoluciones"
+
+#. achievement text
+msgid "Pay the doorkeeper of the palace five times."
+msgstr "Paga cinco veces al portero del palacio."
+
+#. achievement title
+msgid "Speed Reading"
+msgstr "Lectura rápida"
+
+#. achievement text
+msgid "Cut through a sign at full dash."
+msgstr "Corta un letrero corriendo a toda velocidad."
+
+#. achievement title
+msgid "Throw Yourself Into It"
+msgstr "¡Lánzate!"
+
+#. achievement text
+msgid "Throw the little statue of Link in his own house."
+msgstr "Lanza la estatuilla de Link en su propia casa."
+
+#. quest book
+msgid "Solved"
+msgstr "Resueltas"
+
+#. quest book
+msgid "Lumberjacks' house"
+msgstr "Cabaña de los Leñadores"
+
+#. quest book
+msgid "Swords"
+msgstr "Espadas"
+
+#. quest book
+msgid "Hole in the pyramid"
+msgstr "Abertura de la pirámide"
+
+#. quest book
+msgid "Side quest"
+msgstr "Misión secundaria"
+
+#. quest book
+msgid "No quests yet."
+msgstr "Aún no hay misiones."
+
+#. achievement title
+msgid "Safe and Sound"
+msgstr "Sana y salva"
+
+#. achievement text
+msgid "Smuggle Princess Zelda out of the Hyrule Castle dungeons and to safety at the Sanctuary"
+msgstr "Lleva a la princesa Zelda de las mazmorras del castillo a salvo al Santuario"
+
+#. achievement title
+msgid "Courage of Your Convictions"
+msgstr "El valor de tus convicciones"
+
+#. achievement text
+msgid "Obtain the Pendant of Courage from the Eastern Palace"
+msgstr "Consigue el Colgante del Valor en el Palacio del Este"
+
+#. achievement title
+msgid "Power of the Earth"
+msgstr "La fuerza de la tierra"
+
+#. achievement text
+msgid "Obtain the Pendant of Power from the Desert Palace"
+msgstr "Consigue el Colgante de la Fuerza en el Palacio del Desierto"
+
+#. achievement title
+msgid "Wisdom Atop the Mountain"
+msgstr "Sabiduría en lo alto de la montaña"
+
+#. achievement text
+msgid "Obtain the Pendant of Wisdom from the Tower of Hera"
+msgstr "Consigue el Colgante de la Sabiduría en la Torre de Hera"
+
+#. achievement title
+msgid "Dishonorable Duel"
+msgstr "Duelo deshonroso"
+
+#. achievement text
+msgid "Enter the Dark World for the first time"
+msgstr "Entra por primera vez en el Mundo de las Tinieblas"
+
+#. achievement title
+msgid "Slayer of Darkness"
+msgstr "Verdugo de la oscuridad"
+
+#. achievement text
+msgid "Free a maiden from the Palace of Darkness"
+msgstr "Libera a una doncella del Palacio Oscuro"
+
+#. achievement title
+msgid "Swamp Seeker"
+msgstr "Explorador del pantano"
+
+#. achievement text
+msgid "Free a maiden from the Swamp Palace"
+msgstr "Libera a una doncella de las Ruinas del Pantano"
+
+#. achievement title
+msgid "Skull Survivor"
+msgstr "Con los huesos intactos"
+
+#. achievement text
+msgid "Free a maiden from Skull Woods"
+msgstr "Libera a una doncella del Bosque de Osamentas"
+
+#. achievement title
+msgid "Thief in the Night"
+msgstr "Ladrón en la noche"
+
+#. achievement text
+msgid "Free a maiden from the Thieves' Hideout"
+msgstr "Libera a una doncella de la Cueva de los Bandidos"
+
+#. achievement title
+msgid "Icy Reception"
+msgstr "Un recibimiento glacial"
+
+#. achievement text
+msgid "Free a maiden from the Ice Palace"
+msgstr "Libera a una doncella del Palacio del Hielo"
+
+#. achievement title
+msgid "Miserable in the Muck"
+msgstr "Con el fango al cuello"
+
+#. achievement text
+msgid "Free a maiden from Misery Mire"
+msgstr "Libera a una doncella de la Gruta de las Marismas"
+
+#. achievement title
+msgid "Slow and Steady Does It"
+msgstr "Sin prisa, pero sin pausa"
+
+#. achievement text
+msgid "Free Princess Zelda from Turtle Rock"
+msgstr "Libera a la princesa Zelda de la Roca de la Tortuga"
+
+#. achievement title
+msgid "Eternal Evil"
+msgstr "El mal eterno"
+
+#. achievement text
+msgid "Discover the true entity behind the plot to capture all of the maidens"
+msgstr "Descubre quién está realmente detrás del plan para capturar a todas las doncellas"
+
+#. achievement title
+msgid "The Golden Age"
+msgstr "La Edad Dorada"
+
+#. achievement text
+msgid "Return the Golden Land to its former glory"
+msgstr "Devuelve a la Tierra Dorada su antiguo esplendor"
+
+#. achievement title
+msgid "Unbroken Link"
+msgstr "Link inquebrantable"
+
+#. achievement text
+msgid "Beat the game without getting a Game Over screen"
+msgstr "Completa el juego sin ver la pantalla de Game Over"
+
+#. achievement title
+msgid "Armos Annihilator"
+msgstr "Aniquilador de Armos"
+
+#. achievement text
+msgid "Defeat all of the Armos Knights without being harmed"
+msgstr "Derrota a todos los Caballeros Armos sin recibir daño"
+
+#. achievement title
+msgid "Lanmola Lancer"
+msgstr "Látigo de Lanmolas"
+
+#. achievement text
+msgid "Defeat all three Lanmolas without being harmed"
+msgstr "Derrota a los tres Lanmolas sin recibir daño"
+
+#. achievement title
+msgid "Moldorm Mangler"
+msgstr "Machacador de Moldorm"
+
+#. achievement text
+msgid "Defeat Moldorm without being harmed"
+msgstr "Derrota a Moldorm sin recibir daño"
+
+#. achievement title
+msgid "Agahnim Agonizer"
+msgstr "Agonía para Agahnim"
+
+#. achievement text
+msgid "Defeat Agahnim without being harmed in Hyrule Castle"
+msgstr "Derrota a Agahnim en el Castillo de Hyrule sin recibir daño"
+
+#. achievement title
+msgid "Kingkiller"
+msgstr "Matarreyes"
+
+#. achievement text
+msgid "Defeat the Helmasaur King without being harmed"
+msgstr "Derrota al Rey Helmasaur sin recibir daño"
+
+#. achievement title
+msgid "The Answer to Arrghus"
+msgstr "La respuesta a Arrghus"
+
+#. achievement text
+msgid "Defeat Arrghus without being harmed"
+msgstr "Derrota a Arrghus sin recibir daño"
+
+#. achievement title
+msgid "Mothula Murderer"
+msgstr "Matamothulas"
+
+#. achievement text
+msgid "Defeat Mothula without being harmed"
+msgstr "Derrota a Mothula sin recibir daño"
+
+#. achievement title
+msgid "Blind, Deaf, and Dumb"
+msgstr "Ciego, sordomudo"
+
+#. achievement text
+msgid "Defeat Blind without being harmed"
+msgstr "Derrota a Cegatox sin recibir daño"
+
+#. achievement title
+msgid "Kholdstare Conquerer"
+msgstr "Conquistador de Kholdstare"
+
+#. achievement text
+msgid "Defeat Kholdstare without being harmed"
+msgstr "Derrota a Kholdstare sin recibir daño"
+
+#. achievement title
+msgid "Vitreous Vivisector"
+msgstr "Vivisector de Vitreous"
+
+#. achievement text
+msgid "Defeat Vitreous without being harmed"
+msgstr "Derrota a Vitreous sin recibir daño"
+
+#. achievement title
+msgid "Triumph Over Trinexx"
+msgstr "Triunfo sobre Trinexx"
+
+#. achievement text
+msgid "Defeat Trinexx without being harmed"
+msgstr "Derrota a Trinexx sin recibir daño"
+
+#. achievement title
+msgid "Boar Hunter"
+msgstr "Cazador de jabalíes"
+
+#. achievement text
+msgid "Defeat Ganon without being harmed"
+msgstr "Derrota a Ganon sin recibir daño"
+
+#. achievement title
+msgid "Fighting Fit"
+msgstr "En pie de guerra"
+
+#. achievement text
+msgid "Obtain the Fighter's Sword and the Fighter's Shield"
+msgstr "Consigue la Espada del Guerrero y el Escudo del Guerrero"
+
+#. achievement title
+msgid "Master of Hyrule"
+msgstr "Maestro de Hyrule"
+
+#. achievement text
+msgid "Obtain the Master Sword"
+msgstr "Consigue la Espada Maestra"
+
+#. achievement title
+msgid "Dwarven Craftsmanship"
+msgstr "Artesanía de enanos"
+
+#. achievement text
+msgid "Obtain the Tempered Sword"
+msgstr "Consigue la Espada Templada"
+
+#. achievement title
+msgid "Golden Wish"
+msgstr "Deseo dorado"
+
+#. achievement text
+msgid "Obtain the Golden Sword"
+msgstr "Consigue la Espada Dorada"
+
+#. achievement title
+msgid "Free Protection from Fire"
+msgstr "Protección gratis contra el fuego"
+
+#. achievement text
+msgid "Obtain the Red Shield without spending rupees on it"
+msgstr "Consigue el Escudo Rojo sin gastar rupias en él"
+
+#. achievement title
+msgid "Firestarter"
+msgstr "Incendiario"
+
+#. achievement text
+msgid "Obtain the Lamp"
+msgstr "Consigue la linterna"
+
+#. achievement title
+msgid "Demolitionist"
+msgstr "Dinamitero"
+
+#. achievement text
+msgid "Acquire some Bombs"
+msgstr "Consigue algunas bombas"
+
+#. achievement title
+msgid "What's Inside?"
+msgstr "¿Qué hay dentro?"
+
+#. achievement text
+msgid "Obtain your first Bottle"
+msgstr "Consigue tu primera botella"
+
+#. achievement title
+msgid "All Your Bottles Belong to Us"
+msgstr "Todas tus botellas nos pertenecen"
+
+#. achievement text
+msgid "Obtain all four Bottles"
+msgstr "Consigue las cuatro botellas"
+
+#. achievement title
+msgid "The Toughest Shall Now Tremble"
+msgstr "¡Que tiemblen los más duros!"
+
+#. achievement text
+msgid "Obtain the Bug Catching Net"
+msgstr "Consigue la red cazamariposas"
+
+#. achievement title
+msgid "Magically Delicious"
+msgstr "Mágicamente deliciosos"
+
+#. achievement text
+msgid "Obtain the Magic Powder"
+msgstr "Consigue los Polvos Mágicos"
+
+#. achievement title
+msgid "Ancient Tome"
+msgstr "Un tomo ancestral"
+
+#. achievement text
+msgid "Obtain the Book of Mudora"
+msgstr "Consigue el Libro de Mudora"
+
+#. achievement title
+msgid "Rime and Ruin"
+msgstr "Escarcha y ruina"
+
+#. achievement text
+msgid "Obtain the Ice Rod"
+msgstr "Consigue el Cetro de Hielo"
+
+#. achievement title
+msgid "Overpriced Merchandise"
+msgstr "Mercancía a precio de oro"
+
+#. achievement text
+msgid "Obtain the Zora's Flippers"
+msgstr "Consigue las Aletas de Zora"
+
+#. achievement title
+msgid "Red Goes Faster"
+msgstr "El rojo corre más"
+
+#. achievement text
+msgid "Obtain the Magical Boomerang"
+msgstr "Consigue el Bumerán Mágico"
+
+#. achievement title
+msgid "Mirror World"
+msgstr "Al otro lado del espejo"
+
+#. achievement text
+msgid "Obtain the Magic Mirror"
+msgstr "Consigue el Espejo Mágico"
+
+#. achievement title
+msgid "You Can't See Me"
+msgstr "¡No puedes verme!"
+
+#. achievement text
+msgid "Obtain the Magic Cape"
+msgstr "Consigue la Capa Mágica"
+
+#. achievement title
+msgid "Sorcerer's Protection"
+msgstr "Protección de hechicero"
+
+#. achievement text
+msgid "Obtain the Cane of Byrna"
+msgstr "Consigue la Vara de Byrna"
+
+#. achievement title
+msgid "Keeping Your Promise"
+msgstr "Lo prometido es deuda"
+
+#. achievement text
+msgid "Free the bird from the center of Kakariko Village"
+msgstr "Libera al pájaro del centro del Pueblo Kakariko"
+
+#. achievement title
+msgid "Thunderstruck"
+msgstr "Rayo fulminante"
+
+#. achievement text
+msgid "Obtain the Ether Medallion"
+msgstr "Consigue el Medallón de la Helada"
+
+#. achievement title
+msgid "Faultline"
+msgstr "Falla sísmica"
+
+#. achievement text
+msgid "Obtain the Quake Medallion"
+msgstr "Consigue el Medallón del Temblor"
+
+#. achievement title
+msgid "Ring of Fire"
+msgstr "Anillo de fuego"
+
+#. achievement text
+msgid "Obtain the Bombos Medallion"
+msgstr "Consigue el Medallón de la Llamarada"
+
+#. achievement title
+msgid "A True Curse"
+msgstr "Toda una maldición"
+
+#. achievement text
+msgid "Have a spooky critter curse your magic bar!"
+msgstr "¡Haz que un bicho espeluznante maldiga tu indicador de magia!"
+
+#. achievement title
+msgid "More! More! More!"
+msgstr "¡Más! ¡Más! ¡Más!"
+
+#. achievement text
+msgid "Have a maximum bomb capacity of 50 and a maximum arrow capacity of 70 after donating at the Pond of Happiness"
+msgstr "Dona en el Estanque de la Felicidad hasta poder llevar 50 bombas y 70 flechas"
+
+#. achievement title
+msgid "Rupee Hunter"
+msgstr "Cazador de rupias"
+
+#. achievement text
+msgid "Have more than 100 rupees"
+msgstr "Reúne más de 100 rupias"
+
+#. achievement title
+msgid "Rupee Collector"
+msgstr "Coleccionista de rupias"
+
+#. achievement text
+msgid "Have more than 400 rupees"
+msgstr "Reúne más de 400 rupias"
+
+#. achievement title
+msgid "Rupee Hoarder"
+msgstr "Acaparador de rupias"
+
+#. achievement text
+msgid "Have 999 rupees"
+msgstr "Reúne 999 rupias"
+
+#. achievement title
+msgid "Love the Past, Again"
+msgstr "Volver a amar el pasado"
+
+#. achievement text
+msgid "Have all 20 Heart Containers"
+msgstr "Reúne los 20 Contenedores de Corazón"
+
+#. achievement title
+msgid "Riddle of Life"
+msgstr "El enigma de la vida"
+
+#. achievement text
+msgid "Complete the Riddle Quest and earn a new move"
+msgstr "Completa la misión de las adivinanzas y aprende un movimiento nuevo"
+
+#. achievement title
+msgid "Eye of the Zombie"
+msgstr "El ojo del zombi"
+
+#. achievement text
+msgid "Defeat Arrghus II without being harmed and without using the Cane of Byrna or the Magic Cape"
+msgstr "Derrota a Arrghus II sin recibir daño y sin usar la Vara de Byrna ni la Capa Mágica"
+
+#. achievement title
+msgid "Moth to a Flame"
+msgstr "Como polilla a la llama"
+
+#. achievement text
+msgid "Defeat Mothula II without being harmed and without using the Cane of Byrna or the Magic Cape"
+msgstr "Derrota a Mothula II sin recibir daño y sin usar la Vara de Byrna ni la Capa Mágica"
+
+#. achievement title
+msgid "Green Eyed Monster Girl"
+msgstr "Chica monstruo de ojos verdes"
+
+#. achievement text
+msgid "Defeat Blind II without being harmed and without using the Cane of Byrna or the Magic Cape"
+msgstr "Derrota a Cegatox II sin recibir daño y sin usar la Vara de Byrna ni la Capa Mágica"
+
+#. achievement title
+msgid "Ironhead"
+msgstr "Cabeza de hierro"
+
+#. achievement text
+msgid "Defeat Helmasaur King II without being harmed and without using the Cane of Byrna or the Magic Cape"
+msgstr "Derrota al Rey Helmasaur II sin recibir daño, sin Vara de Byrna ni Capa Mágica"
+
+#. achievement title
+msgid "Dark Side of Me"
+msgstr "Mi lado oscuro"
+
+#. achievement text
+msgid "Defeat all of the Dark Links without being harmed and without using the Cane of Byrna or the Magic Cape."
+msgstr "Derrota a todos los Links Oscuros sin daño, sin Vara de Byrna ni Capa Mágica."
+
+#. achievement title
+msgid "Four Swords Are Better Than One"
+msgstr "Cuatro espadas valen más que una"
+
+#. achievement text
+msgid "Complete the Palace of the Four Sword"
+msgstr "Completa el Palacio de la Espada Cuádruple"
+
+#. achievement title
+msgid "Slash-Free Hero"
+msgstr "Héroe sin espadazos"
+
+#. achievement text
+msgid "Beat the game without using the B button. May use dash attacks, but no sword swinging."
+msgstr "Completa el juego sin usar el botón B. Se permite embestir al correr."
+
+#. achievement title
+msgid "Legendary Hero"
+msgstr "Héroe legendario"
+
+#. achievement text
+msgid "Beat the game without dying or using the B button. May use dash attacks, but no sword swinging."
+msgstr "Completa el juego sin morir ni usar el botón B. Se permite embestir al correr."
+
+#. achievement title
+msgid "Eastern Hymn"
+msgstr "Himno del Este"
+
+#. achievement text
+msgid "Beat the Eastern Palace with the bare minimum equipment."
+msgstr "Supera el Palacio del Este con el equipo mínimo indispensable."
+
+#. achievement title
+msgid "Desert Raven"
+msgstr "Cuervo del desierto"
+
+#. achievement text
+msgid "Beat the Desert Palace with the bare minimum equipment."
+msgstr "Supera el Palacio del Desierto con el equipo mínimo indispensable."
+
+#. achievement title
+msgid "Eiffel Tower High"
+msgstr "Alta como la Torre Eiffel"
+
+#. achievement text
+msgid "Beat the Tower of Hera with the bare minimum equipment."
+msgstr "Supera la Torre de Hera con el equipo mínimo indispensable."
+
+#. achievement title
+msgid "Hyrule's Angel"
+msgstr "El ángel de Hyrule"
+
+#. achievement text
+msgid "Beat Agahnim in Hyrule Castle with the bare minimum equipment."
+msgstr "Derrota a Agahnim en el Castillo de Hyrule con el equipo mínimo indispensable."
+
+#. achievement title
+msgid "A Shout in the Dark"
+msgstr "Un grito en la oscuridad"
+
+#. achievement text
+msgid "Beat the Dark Palace with the bare minimum equipment."
+msgstr "Supera el Palacio Oscuro con el equipo mínimo indispensable."
+
+#. achievement title
+msgid "In the Green Swamp"
+msgstr "En el pantano verde"
+
+#. achievement text
+msgid "Beat the Swamp Palace with the bare minimum equipment."
+msgstr "Supera las Ruinas del Pantano con el equipo mínimo indispensable."
+
+#. achievement title
+msgid "Dragon's Skull"
+msgstr "La calavera del dragón"
+
+#. achievement text
+msgid "Beat the Skull Woods with the bare minimum equipment."
+msgstr "Supera el Bosque de Osamentas con el equipo mínimo indispensable."
+
+#. achievement title
+msgid "Rusty Cage"
+msgstr "Jaula oxidada"
+
+#. achievement text
+msgid "Beat the Thieve's Hideout with the bare minimum equipment."
+msgstr "Supera la Cueva de los Bandidos con el equipo mínimo indispensable."
+
+#. achievement title
+msgid "Fire and Ice"
+msgstr "Fuego y hielo"
+
+#. achievement text
+msgid "Beat the Ice Palace with the bare minimum equipment."
+msgstr "Supera el Palacio del Hielo con el equipo mínimo indispensable."
+
+#. achievement title
+msgid "Back in the Swamp"
+msgstr "De vuelta en el pantano"
+
+#. achievement text
+msgid "Beat the Misery Mire with the bare minimum equipment."
+msgstr "Supera la Gruta de las Marismas con el equipo mínimo indispensable."
+
+#. achievement title
+msgid "Khnoro Aamar Fossil"
+msgstr "Fósil de Khnoro Aamar"
+
+#. achievement text
+msgid "Beat Turtle Rock with the bare minimum equipment."
+msgstr "Supera la Roca de la Tortuga con el equipo mínimo indispensable."
+
+#. achievement title
+msgid "Blood of Ganon"
+msgstr "Sangre de Ganon"
+
+#. achievement text
+msgid "Beat Ganon's Tower with the bare minimum equipment."
+msgstr "Supera la Torre de Ganon con el equipo mínimo indispensable."
+
+#. achievement title
+msgid "Hidden Dungeon"
+msgstr "Mazmorra oculta"
+
+#. achievement text
+msgid "Beat the Palace of the Four Swords with the bare minimum equipment."
+msgstr "Supera el Palacio de la Espada Cuádruple con el equipo mínimo indispensable."
+
+#. achievement title
+msgid "Boomerang Love"
+msgstr "Amor de ida y vuelta"
+
+#. achievement text
+msgid "Have the boomerang come back to you again, and again, and again."
+msgstr "Haz que el bumerán vuelva a ti una vez, y otra, y otra más."
+
+#. achievement title
+msgid "Uranium Rock"
+msgstr "Roca de uranio"
+
+#. achievement text
+msgid "Get rid of a rock without throwing it."
+msgstr "Deshazte de una roca sin lanzarla."
+
+#. achievement title
+msgid "I Fought the Law"
+msgstr "Yo luché contra la ley"
+
+#. achievement text
+msgid "Get past the guards at the beginning of the game before getting your sword."
+msgstr "Burla a los guardias al principio del juego antes de conseguir tu espada."
+
+#. achievement title
+msgid "Dirty Little Secret"
+msgstr "Un pequeño y sucio secreto"
+
+#. achievement text
+msgid "Find the legendary Chris Houlihan room that's inaccessible to most."
+msgstr "Encuentra la legendaria sala de Chris Houlihan, inaccesible para la mayoría."
+
+#. menu label
+msgid "Text box"
+msgstr "Cuadro de texto"
+
+#. quest book
+msgid "The Lumberjack's Riddles"
+msgstr "Las adivinanzas del leñador"
+
+#. quest book
+msgid "One of the lumberjacks has ten riddles for Link. The answers are caught with the bug-catching net."
+msgstr "Uno de los leñadores tiene diez adivinanzas para Link. Las respuestas se atrapan con la red cazamariposas."
+
+#. quest book
+msgid "Visit the lumberjacks' house"
+msgstr "Visita la Cabaña de los Leñadores"
+
+#. quest book
+msgid "Solve the riddles"
+msgstr "Resuelve las adivinanzas"
+
+#. quest book
+msgid "The Palace of the Four Sword"
+msgstr "Palacio de la Espada Cuádruple"
+
+#. quest book
+msgid "A hole in the pyramid of the Dark World leads to a palace where four swords are waiting."
+msgstr "Una abertura en la pirámide del Mundo de las Tinieblas lleva a un palacio donde aguardan cuatro espadas."
+
+#. quest book
+msgid "Go through the hole in the pyramid"
+msgstr "Entra por la abertura de la pirámide"
+
+#. quest book
+msgid "Beat the bosses and take the swords"
+msgstr "Derrota a los jefes y consigue las espadas"
+
+#. quest book
+msgid "Break the barrier and win the final fight"
+msgstr "Rompe la barrera y gana el combate final"
+
+#. quest book
+msgid "Side quest done"
+msgstr "Misión secundaria completada"
+
+#. quest book
+msgid "New side quest"
+msgstr "Nueva misión secundaria"
+
+#. menu label
+msgid "Europe"
+msgstr "Europa"
+
+#. menu label
+msgid "Japan"
+msgstr "Japón"
+
+#. menu label
+msgid "USA"
+msgstr "EE. UU."
+
+msgid "GBA floor sign"
+msgstr "Cartel de piso de GBA"
+
+msgid "Floor names as on the GBA"
+msgstr "Pisos como en GBA"
+
+msgid "The GBA removed Chris Houlihan's message from the secret room full of rupees. On: the tile with the message is back, with the text of the SNES game. The English version gives his name, the German one does not."
+msgstr "La GBA quitó el mensaje de Chris Houlihan de la sala secreta llena de rupias. Activado: la casilla con el mensaje vuelve, con el texto del juego de SNES. La versión inglesa dice su nombre; la alemana, no."
+
+msgid "When Link changes floors in a dungeon, the top right shows the GBA's name for it, such as B1F instead of B1. Letters and spelling come from your ROM."
+msgstr "Cuando Link cambia de piso en una mazmorra, arriba a la derecha aparece el nombre que usa la GBA, por ejemplo B1F en lugar de B1. Las letras y la forma de escribirlo salen de tu ROM."
+
+msgid "With the German SNES game, Triforge shows wrong floor names, such as SK instead of 1S. On: the floor sign and the dungeon map are right again. Only with the German ROM."
+msgstr "Con el juego alemán de SNES, Triforge muestra mal los pisos, por ejemplo SK en lugar de 1S. Activado: el cartel y el mapa de la mazmorra vuelven a ser correctos. Solo con la ROM alemana."

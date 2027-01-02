@@ -57,11 +57,27 @@ internal sealed class GbaSounds(ModContext ctx)
     /// <summary>Unterpunkt der Musik: nur im Palast der vier Schwerter und im Ende, das auf ihn folgt.</summary>
     public bool OnlyPalace { get => Get("GbaMusicPalace"); set => Put("GbaMusicPalace", value); }
 
+    /// <summary>Die Spielstand-Auswahl hat auf dem GBA ihr eigenes Lied (Nummer 193 des Startprogramms), die Melodie des Feenbrunnens neu gesetzt; das SNES spielt dort das Lied des Brunnens.</summary>
+    public Func<bool> Select { get; set; }
+    public void Again() => Prepare();
+    private const int Fairy = 0x0B, SelectFrom = 142, SelectRound = 1440;       // 72 Takte Anlauf bei wechselndem Tempo, dann 768 Takte bei Tempo 80 (150 Takte je Bild)
+    private const string SelectName = "auswahl";
+    private bool _select;
+
+    // welches der beiden Stuecke gerade hinter dem Lied des Feenbrunnens steht; gewechselt wird nur, wenn es nicht laeuft
+    private bool Selecting()
+    {
+        int module = Game.Memory.main_module_index;
+        bool wanted = Music && !OnlyPalace && Select?.Invoke() == true && _done.ContainsKey(SelectName) && module <= 4;
+        if (wanted != _select && ((int)Game.Sound.LastMusic != Fairy || module <= 4)) _select = wanted;
+        return _select;
+    }
+
     private bool Get(string key) => ctx.Settings.Get(key, false) || Game.Launch.Has("GBA_KLANG") && Game.Launch.Get("GBA_KLANG").Split(',').Contains(key);      // Testschalter: GbaVoice,GbaEffects,GbaMusic,GbaMusicPalace
     private void Put(string key, bool on) { ctx.Settings.Set(key, on); Prepare(); }
 
     /// <summary>Fuer das Menue: solange noch etwas entsteht, wie weit es ist.</summary>
-    public string Progress => _pack != null && _asked.Count > _done.Count ? Say.Two($"Die GBA-Töne entstehen aus deiner ROM: {_done.Count} von {_asked.Count}", $"Making the GBA sounds from your ROM: {_done.Count} of {_asked.Count}") : "";
+    public string Progress => _pack != null && _asked.Count > _done.Count ? Say.Two("Die GBA-Töne entstehen aus deiner ROM: {0} von {1}", "Making the GBA sounds from your ROM: {0} of {1}", _done.Count, _asked.Count) : "";
 
     public void Start() => Game.Events.Sound.EffectPlaying.Subscribe(Heard);
 
@@ -89,6 +105,7 @@ internal sealed class GbaSounds(ModContext ctx)
         }
         if (Effects) names.AddRange(_first.Concat(_second).Where(n => n != 0xFF).Select(n => Name(n)));
         if (Music) names.AddRange((OnlyPalace ? s_palace : s_palace.Concat(s_music.Keys)).Select(Track));
+        if (Music && !OnlyPalace && Select?.Invoke() == true) names.Insert(0, SelectName);
         foreach (string name in names.Distinct()) if (_asked.Add(name)) { if (File.Exists(_pack.Tone(name))) _done[name] = true; else _todo.Enqueue(name); }
         // nebenher, damit das Spiel nicht wartet; hoechstens die Haelfte der Kerne
         for (int most = Math.Clamp(Environment.ProcessorCount / 2, 1, 4); _workers < most && _workers < _todo.Count;) { Interlocked.Increment(ref _workers); var pack = _pack; Task.Run(() => Work(pack)); }
@@ -114,7 +131,8 @@ internal sealed class GbaSounds(ModContext ctx)
 
     private static void Make(GbaPack pack, byte[] rom, string name)
     {
-        if (name[0] == 'm')
+        if (name == SelectName) pack.Write(name, GbaSound.RenderSelect(rom, SelectFrom + Settle + SelectRound), GbaSound.Rate * GbaSound.MusicFineness);
+        else if (name[0] == 'm')
         {
             var (_, from, round) = s_music.Values.First(m => m.Piece == Convert.ToInt32(name[1..], 16));
             pack.Write(name, GbaSound.Render(rom, Convert.ToInt32(name[1..], 16), GbaSound.Kind.Music, round == 0 ? from : from + Settle + round, 0, GbaSound.MusicFineness), GbaSound.Rate * GbaSound.MusicFineness);
@@ -218,15 +236,18 @@ internal sealed class GbaSounds(ModContext ctx)
         bool all = Music && !OnlyPalace;
         _here = palace;
         SecondHalf();
+        bool select = Selecting();
         foreach (var (track, (piece, from, round)) in s_music)
         {
             string name = Track(track);
             if (track == Title && Game.Memory.main_module_index == 0 && (int)Game.Sound.LastMusic == Title) continue;       // nicht mitten im Titel: der zweite Teil faenge sonst mit dem ersten an
             bool wanted = (all || Music && _here && s_palace.Contains(track)) && _done.ContainsKey(name) && (track != Title || _done.ContainsKey(Track(TitleSword)));
             string path = wanted ? _pack.Tone(name) : null;
+            int start = from;
+            if (track == Fairy && select) (name, path, start) = (SelectName, _pack.Tone(SelectName), SelectFrom);
             if (_playing.GetValueOrDefault(track) == path) continue;
             if (path == null) Game.Sound.ResetMusic((MusicTrack)track);
-            else if (!Game.Sound.ReplaceMusic((MusicTrack)track, path, round == 0 ? -1 : (from + Settle) * GbaSound.FrameSeconds, 1f)) ctx.LogWarning($"Musik {name} fehlt");
+            else if (!Game.Sound.ReplaceMusic((MusicTrack)track, path, round == 0 ? -1 : (start + Settle) * GbaSound.FrameSeconds, 1f)) ctx.LogWarning($"Musik {name} fehlt");
             _playing[track] = path;
             if (Game.Launch.Has("GBA_KLANG")) ctx.Log($"KLANG Musik {track:X2} -> {(path == null ? "SNES" : name)}");
         }

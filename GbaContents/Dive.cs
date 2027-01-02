@@ -47,6 +47,7 @@ internal sealed class Dive(ModContext ctx)
         if (_under > 0 && (m.link_give_damage != 0 || m.link_incapacitated_timer != 0))
         {
             _hits++;
+            Deeds.Tell("dodge");
             m.link_give_damage = m.link_auxiliary_state = m.link_incapacitated_timer = 0;
         }
         Show(_under > 0);

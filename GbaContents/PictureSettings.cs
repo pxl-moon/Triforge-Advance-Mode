@@ -10,6 +10,7 @@ internal static class PictureSettings
     private static readonly PropertyInfo s_general = Find("Triforge.Engine.Settings.SettingsStore")?.GetProperty("General", All);
     private static readonly MethodInfo s_effect = typeof(UiPainter).Assembly.GetType("Triforge.Presentation.Shaders")?.GetMethod("EffectIndex", All, new[] { typeof(string) });
     private static readonly Dictionary<(string, string), (PropertyInfo Group, PropertyInfo Value)> s_known = new();
+    private static readonly MethodInfo s_redraw = typeof(UiPainter).Assembly.GetType("Triforge.Presentation.Ui.HudPlaces")?.GetMethod("Redraw", All, Type.EmptyTypes);
 
     private static Type Find(string name) => AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType(name)).FirstOrDefault(t => t != null);
 
@@ -40,6 +41,18 @@ internal static class PictureSettings
     internal readonly struct HudPlaces
     {
         public string HudLayout { get => Get("Display", "HudLayout", ""); set => Put("Display", "HudLayout", value); }
+        /// <summary>Triforges "HUD layout": 0 wie das Original, 1 Herzen links, 2 Zaehler unten. Gibt es die Einstellung in dieser Version nicht, 0.</summary>
+        public int HudStyle
+        {
+            get { var (g, v) = At("Display", "HudStyle"); return v?.PropertyType.IsEnum == true && g.GetValue(s_general.GetValue(null)) is { } from ? Convert.ToInt32(v.GetValue(from)) : 0; }
+            set
+            {
+                var (_, v) = At("Display", "HudStyle");
+                if (v?.PropertyType.IsEnum != true || HudStyle == value) return;
+                Put("Display", "HudStyle", Enum.ToObject(v.PropertyType, value));
+                s_redraw?.Invoke(null, null);
+            }
+        }
         public int HudSize { get => Get("Display", "HudSize", 100); set => Put("Display", "HudSize", value); }
     }
 

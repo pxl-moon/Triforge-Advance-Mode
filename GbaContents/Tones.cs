@@ -8,8 +8,8 @@ namespace GbaContents;
 /// </summary>
 internal static class Tones
 {
-    /// <summary>Was es nur auf dem GBA gibt, beim Entpacken aus der ROM des Spielers erzeugt (GbaPack.Sound): 18 ein Schild zerbricht, 4E ein Schwert steigt auf, 4F sie werden eins, Dauertoene d2 sie fliegen aus, d1 sie kreisen, m21 die Musik zur Liste am Ende.</summary>
-    public static readonly string[] Files = { "18", "4E", "4F", "d1", "d2", "m21" };
+    /// <summary>Was es nur auf dem GBA gibt, beim Entpacken aus der ROM des Spielers erzeugt (GbaPack.Sound): 18 ein Schild zerbricht, 2F den Flug abbrechen, 4E ein Schwert steigt auf, 4F sie werden eins, Dauertoene d2 sie fliegen aus, d1 sie kreisen, m21 die Musik zur Liste am Ende.</summary>
+    public static readonly string[] Files = { "18", "2F", "4E", "4F", "d1", "d2", "m21" };       // 2F
 
     /// <summary>Musik im Palast: die ROM spielt 10 (steht am Eingang 85), 0D bei Bossen, 1F am Ende. Es sind dieselben Stuecke wie diese des SNES.</summary>
     public const MusicTrack Palace = (MusicTrack)0x16, Boss = (MusicTrack)0x15, Ending = (MusicTrack)0x21, Silent = (MusicTrack)0xF1, Stop = (MusicTrack)0xF0;

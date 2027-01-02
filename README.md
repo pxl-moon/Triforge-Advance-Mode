@@ -42,24 +42,31 @@ This is an **early test version**. Please back up your save before you use it. T
 | **Shovel** | Link keeps it when he gets the flute and digs in all four directions. Sometimes he finds a heart, a small magic jar or a rupee, and three treasures are buried out there. |
 | **Sparkling rocks** | When you walk into a new area, a small rock sometimes sparkles, in the Dark World a skull. Strike it with your sword and rupees pop out, but after eleven hits it throws lit bombs. |
 | **Diving** | Press the sword button while swimming to duck under water for a moment. |
+| **Items** | The hammer smashes bushes and small rocks. Arrows and the golden sword break pots. The red boomerang cuts grass, bushes and signs, and the Fire Rod and the lamp burn grass and bushes. Link finds the bow with ten arrows, and you can cancel a flight with the flute. |
+| **Rooms and areas** | The rebuilt block puzzle in the Ice Palace, the changed spots in Ganon's Tower, the Swamp Palace and Turtle Rock, and outdoors the gravestones Link can hop over, the broken bridge by the pyramid and more. |
+| **Enemies and bosses** | The golden sword hurts Mothula, and both torches go out in Ganon's fight. Geldmen, Goriyas, crows, the skeletons of the Eastern Palace and the spitting trees behave as on the GBA. |
+| **Saving and starting** | The GBA's file select with its music, its save menu with a third entry, its starting places, and you go on with the hearts you saved with. |
 | **Quest book** | The riddles and the palace as two side quests in Triforge's quest book, with your progress and the next step. This is an extra of this mod, the GBA version has nothing like it. |
-| **Achievements** | The 62 achievements of the GBA version on RetroAchievements, rebuilt in Triforge's own achievement list, with the same titles and texts. If you like, there is a bonus set with 19 hard ones. This is not an official set, and there are no RetroAchievements points. |
+| **Achievements** | The 62 achievements of the GBA version on RetroAchievements, rebuilt in Triforge's own achievement list, with the same titles and texts. If you like, there is a bonus set with 19 hard ones. This is not an official set, and there are no RetroAchievements points. The mod also has 27 achievements of its own, from hopping over a gravestone to the four swords. |
 | **Sound** | Link's voice, the GBA sound effects and the GBA music. |
-| **Graphics** | The GBA's colors, icons, numbers, HUD layout, dungeon names and screen size. At 240 x 160, the picture stands still in most boss fights, as on the GBA. |
+| **Graphics** | The GBA's colors, icons, numbers, HUD layout, dungeon names and screen size. At 240 x 160, the picture stands still in most boss fights, as on the GBA. Dark rooms get the GBA's light cone, and Agahnim's lightning darkens the room instead of flashing white. |
 | **Small details** | The item at the wishing well floats up and down, the pond fairies appear a little lower, a bomb or an arrow rises from Link at the Pond of Happiness, and Ganon's hand and forearm are drawn as on the GBA when he holds his trident. His staff can also pass in front of his shoulder, which is an extra of this mod. Another extra: the two white dots below the witch's face are brown, as her chin. |
 | **Inventory** | The GBA's item menu: green brackets, all four bottles at once, shovel and flute in separate places, and the four swords when you are in the palace. |
 | **Title screen** | The golden subtitle with the GBA's copyright line, the blue sword, the red lettering with its background, and the blinking "Press Start" line. |
 | **Texts** | The GBA's texts for the whole game, in English, French, German, Spanish or Italian. |
 | **Names** | Some people, places and items have other names on the GBA: the wise men are sages, and the Hook Shot is the Hookshot. |
-| **Extras** | A ninth landing place for the flute above Turtle Rock, four Like Likes beside the pyramid, Maple in the witch's hut, signs you can cut down with the Master Sword, and a flute bird that flaps its wings in three frames instead of two. |
+| **Extras** | A ninth landing place for the flute above Turtle Rock, four Like Likes beside the pyramid, Maple in the witch's hut, signs you can cut down with the Master Sword, and a flute bird that flaps its wings in three frames instead of two. Two fixes of this mod: the message in the secret room full of rupees is back, which the GBA had removed (**Chris Houlihan Room Fix**), and the floor names are right with the German SNES ROM (**German Floor Fix**). |
 
 **Pick what you like.** At the top of the mod's menu, a preset sets all switches at once:
 
-- **Only New Content** (default): the palace, the lumberjack's riddles, the quest book, the two shops, the Like Likes beside the pyramid,
-  the shovel with its finds, the sparkling rocks, the bomb or arrow at the Pond of Happiness, diving, the ninth landing place, the
-  achievements, Maple, the bird, cutting signs, the witch's chin fix, and the golden subtitle on the title screen, with the mod's name and
-  version in the corner. In widescreen, the text box also moves to the middle. Everything else stays as in the Super Nintendo game.
-- **GBA Mode**: also the title screen, texts, names, colors, graphics, small details, inventory, HUD, screen size and sound of the GBA.
+- **Only New Content** (default): what the Super Nintendo game does not have, and what the GBA version fixed. That is the palace, the
+  lumberjack's riddles, the quest book, the two shops, the Like Likes beside the pyramid, the shovel with its finds, the sparkling rocks,
+  the bomb or arrow at the Pond of Happiness, diving, the ninth landing place, the achievements, Maple, the bird, cutting signs, hopping
+  over graves, the hammer on bushes and rocks, the golden sword on pots and on Mothula, Agahnim's darker lightning, the fixes of this mod,
+  and the golden subtitle on the title screen, with the mod's name and version in the corner. In widescreen, the text box also moves to the
+  middle. Everything else stays as in the Super Nintendo game.
+- **GBA Mode**: also the title screen, texts, names, colors, graphics, small details, items, rooms, enemies, saving, inventory, HUD, screen
+  size and sound of the GBA.
 - **Custom**: your own mix. The menu switches to it by itself as soon as you change a switch.
 
 The presets only change this mod's switches. Triforge's own HD effects stay the way you set them, so turn those off as well if you want the
@@ -104,8 +111,8 @@ do not have to choose the ROM a second time.
 > **Do not share the mod's folder once you have chosen your ROM.** Its `roms` folder contains a copy of your ROM and the data unpacked from
 > it.
 
-**Removing the mod:** if you used **GBA Mode** or the **GBA HUD** switch, choose the preset **Only New Content** first. That puts your own HUD
-layout back. If you remove the mod while the GBA HUD is still on, the HUD keeps the GBA layout.
+**Removing the mod:** if you used **GBA Mode** or set the **HUD** to GBA, choose the preset **Only New Content** first. That puts your own
+HUD layout back. If you remove the mod while the GBA HUD is still on, the HUD keeps the GBA layout.
 
 ## How to get into the palace
 
@@ -124,7 +131,10 @@ straight into the palace.
 
 ## Settings
 
-The mod's menu is in English, or in German if your game is in German. All switches are grouped as they are here:
+The mod's menu, its quests and its achievements are in English, German, Spanish, Russian or Simplified Chinese. They follow the language you
+have chosen in the Triforge launcher. If that is English, they follow the language of your game when that is German or Spanish.
+
+The switches are grouped as they are here, on nine pages:
 
 | Group | Setting | Only New Content (default) | GBA Mode |
 |---|---|---|---|
@@ -132,31 +142,44 @@ The mod's menu is in English, or in German if your game is in German. All switch
 | | Bosses: how they fight, their colors and graphics | On | On |
 | | Light gray flash on enemies and bosses, sparks that keep their color. When off, they flash in color as on the Super Nintendo | Off | On |
 | | Current in HD water (needs Triforge's HD water) | On | On |
-| **New abilities** | Diving with the flippers: off, in the palace, everywhere | Everywhere | Everywhere |
-| | Cutting signs, sparkling rocks, Maple in the witch's hut, bird with three frames, side quests in the quest book | On | On |
-| | Maple in the BS magic shop (gray: needs Broadcast Mode, which is not out yet) | – | – |
-| | Ninth flute landing place, keeping the shovel, digging in four directions, finds while digging | On | On |
+| **Game content** | Diving with the flippers: off, in the palace, everywhere | Everywhere | Everywhere |
+| | Cutting signs, keeping the shovel, digging in four directions, finds while digging | On | On |
 | | Digging as fast as on the GBA | Off | On |
-| | Like Likes and shield shop at the pyramid, new shop in the Village of Outcasts | On | On |
-| **Sound** | Link's voice, GBA sound effects, GBA music (everywhere, or only in the palace) | Off | On |
-| **Colors and graphics** | GBA colors, GBA icons, Dark World dungeon colors, Link's bare hands | Off | On |
+| | Sparkling rocks, ninth flute landing place, shield shop at the pyramid, new shop in the Village of Outcasts, bomb or arrow at the Pond of Happiness | On | On |
+| | Maple in the witch's hut, Like Likes at the pyramid, side quests in the quest book | On | On |
+| | Maple in the BS magic shop (gray: needs Broadcast Mode, which is not out yet) | – | – |
+| | File select, save menu and starting places of the GBA, and keeping your hearts | Off | On |
+| **Game content > Items** | Magic when you find a magic item, bow with ten arrows, spin attack cuts the grass under Link, hammer smashes bushes and rocks, golden sword breaks pots, canceling the flute flight | On | On |
+| | Arrows and magic powder break pots, red boomerang cuts, fire burns grass and bushes, lamp hurts enemies, GBA weapon damage, Hurricane Spin jumps off ledges | Off | On |
+| **Game content > Rooms and areas** | Graveyard: hop over graves, even pace on the stairs to Ganon's Tower, Chris Houlihan Room Fix | On | On |
+| | Rebuilt block puzzle in the Ice Palace; changes in Ganon's Tower, the Swamp Palace, Turtle Rock and the secret room; outdoors ledges beside treetops, the broken bridge by the pyramid, the witch's hut, the village hen, King Zora and the red rupees in trees | Off | On |
+| **Game content > Enemy behavior** | Mothula: golden sword works, Ganon: both torches go out | On | On |
+| | No items while a boss dies; Geldmen, Goriyas, rising skeletons, Light World crows and spitting trees as on the GBA | Off | On |
+| **Display** | **HUD**: Original or GBA (and Broadcast, once the upcoming Broadcast Mode is installed) | Original | GBA |
+| | GBA numbers, GBA icons, GBA inventory, dungeon names (**Nameplates**), floor names as on the GBA | Off | On |
+| | Word above the hearts | On | Off |
+| | German Floor Fix: right floor names with the German SNES ROM | On | On |
+| | GBA screen size: 240 x 160, or a larger 336 x 224 | Off | 240 x 160 |
+| | GBA cursor in the SNES inventory, filling the black space beside narrow rooms in widescreen | Off | Off |
+| **Graphics and colors** | GBA colors, Dark World dungeon colors, Link's bare hands | Off | On |
 | | Outside the palace: light gray flash on hit enemies, sparks that keep their color | Off | On |
-| | Bomb or arrow at the Pond of Happiness | On | On |
+| | Bird that flaps in three frames | On | On |
 | | Floating item at the wishing well, lower pond fairies, Ganon's trident arm | Off | On |
 | | Fixed staff for Ganon, only together with his trident arm | On as soon as the arm is on | Off |
 | | Witch's chin fix | On | Off |
+| **Graphics and colors > Small visual differences** | Agahnim's lightning darkens the room, his barrier doesn't flicker, the world map doesn't tilt at the edge | On | On |
+| | Light cone in dark rooms, super bomb that pulses and grows, clouds on the Dark World map, symbol in the Eastern Palace, spears in the intro and the other small differences | Off | On |
+| | White flash of the Ether Medallion | Off | Off |
+| **Music and sound** | Link's voice, GBA sound effects, GBA music (everywhere, or only in the palace) | Off | On |
+| | Fairy theme keeps playing; sounds for portals under rocks, items from trees and things falling into pits | On | On |
+| | Overworld music at the library, south of Kakariko and at the smithy; file select music; swamp steps that sound like water | Off | On |
+| **Texts and names** | GBA texts: new content only, or the whole game | New content only | Whole game |
+| | Changed names, whichever texts you use: in conversations and on signs in English and German, in the inventory in every language of your ROM | Off | On |
+| | Text box in the middle, in widescreen and in the tall picture | On | On |
+| | GBA text speed | Off | On |
 | **Title screen** | Golden subtitle with the GBA's copyright line, the mod's name and version in the lower left corner | On | On |
 | | GBA sword, "Press Start" line, red lettering and background | Off | On |
-| **Texts** | Text box in the middle, in widescreen and in the tall picture | On | On |
-| | GBA texts: new content only, or the whole game | New content only | Whole game |
-| | Changed names, whichever texts you use: in conversations and on signs in English and German, in the inventory in every language of your ROM | Off | On |
-| **HUD** | GBA HUD, GBA numbers, dungeon names (**Nameplates**) | Off | On |
-| | Word above the hearts | On | Off |
-| | GBA inventory | Off | On |
-| | Green GBA brackets in the SNES inventory instead of the circle | Off | Off |
-| **Screen** | GBA screen size: 240 x 160, or a larger 336 x 224 | Off | 240 x 160 |
-| | Filling the black space beside narrow rooms in widescreen | Off | Off |
-| **Achievements** | GBA set with 62 achievements | On | On |
+| **Achievements** | GBA set with 62 achievements, and this mod's own 27 achievements | On | On |
 | | Bonus set with 19 hard achievements | Off | Off |
 
 The GBA music needs about 150 MB. The mod makes it from your ROM in the background the first time you turn it on, or choose GBA Mode, so you
@@ -171,17 +194,17 @@ can keep playing.
 | Texts and dungeon names | The sequence of the ending, the sparkling rocks, and the small details at the ponds and on Ganon |
 | Sound effects, voice and music | The visible current in HD water, which does not exist on the GBA |
 | The house and the lines of the new shop, the inventory, Link's pictures while digging | How the shops and the digging work, and where the furniture stands in the new shop |
-| The icons of the achievements | The conditions of the achievements |
+| The changed rooms and areas, the file select, the floor names | How items and enemies behave, the save menu, the light cone in dark rooms |
+| The icons of the 62 + 19 achievements | The conditions of the achievements |
 
-The changed names in the inventory come from your ROM. For conversations and signs, the mod's code contains a short word list, such as
-"wise men" and "sages". It contains no dialogue from the game. The titles and texts of the achievements are not from the game either: they
-come from the set on RetroAchievements.
+The changed names in the inventory come from your ROM. For conversations and signs, the mod's code contains a short word list, such as "wise
+men" and "sages". It contains no dialogue from the game. The titles and texts of the achievements are not from the game either: they come
+from the set on RetroAchievements, and the 27 of the mod's own were written for it.
 
 ## Compatibility
 
 - Needs **Triforge 1.13.0 or newer**. Older versions cannot load the mod (it needs modding API 14.42).
-- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.10.6 with 1.13.0 and briefly with
-  1.14.0.
+- Only tested on **Windows**: during development mostly with Triforge 1.11.0, the current version 0.11.2 with 1.13.0, 1.14.0 and 1.15.2.
 - **Multiplayer** is untested.
 - Not tested yet on Linux, macOS and Android. If you try it there, please tell us how it goes in the [issues](../../issues).
 - Mostly tested with the European ROM. The US and Japanese ROMs have only been tested in parts, never through the whole quest.
@@ -190,14 +213,15 @@ come from the set on RetroAchievements.
 
 ## Known bugs
 
-These are the known problems of the current version, 0.10.6:
+These are the known problems of the current version, 0.11.2:
 
 - **Early test version:** the changes were checked in separate test runs, but this version has not been played through in one go yet. Please use
   a second save file.
 - The newest parts have only been checked in those test runs, not in normal play: everything new since 0.10.0, the achievements, the
   Hurricane Spin against the four Links, digging across the border to the next area, and the text box in the middle.
-- Only 22 of the 81 achievements have been unlocked in tests so far. If one does not unlock for you, please tell us.
-- Triforge cuts off ten long achievement texts in its list with "…".
+- Not all of the 108 achievements have been unlocked in tests so far. If one does not unlock for you, please tell us.
+- Triforge cuts off some long achievement texts in its list with "…".
+- With the GBA HUD, the "Y" of Triforge's option "A Y beside the first item" stays on the left instead of beside the item box.
 - GBA sound effects: things that happen off screen are as loud as on screen. On the GBA they get quieter there.
 
 ## Known limitations
@@ -211,13 +235,13 @@ These are the known problems of the current version, 0.10.6:
 - The list in the ending only counts what you do after installing the mod.
 - Continuous sounds such as rain and waterfalls stay as they are on the Super Nintendo.
 - With the GBA colors, the fog in the Skull Woods and the Lost Woods only gets brighter if Triforge's **Open world** option is off.
-- Lightning in boss fights and the Ether Medallion flash as on the Super Nintendo.
+- The GBA starting places only know where you saved if the game was saved with version 0.11 or later.
 - The achievements have no connection to RetroAchievements. If your profile uses RetroAchievements, they rest. Triforge has many of the same
   goals itself, so you sometimes see two cards.
 - Eleven achievements of the bonus set are missing. They need glitches of the original game or could not be rebuilt reliably.
 - The GBA inventory shows the buttons you use in Triforge (Y and A), not those of the GBA (A and R).
 - The palace is not available in Parallel Worlds and Parallel Remodel, because their pyramid is different.
-- Not included: Four Swords, and the changed room in the Ice Palace.
+- Not included: Four Swords.
 
 ## Reporting a problem
 

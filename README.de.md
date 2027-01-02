@@ -45,25 +45,32 @@ was in jeder Version neu ist.
 | **Schaufel** | Link behält sie, wenn er die Flöte bekommt, und gräbt in alle vier Richtungen. Manchmal findet er ein Herz, einen kleinen Zauberkrug oder einen Rubin, und drei Schätze liegen irgendwo vergraben. |
 | **Funkelnde Steine** | Kommst du draußen in ein neues Gebiet, funkelt manchmal ein kleiner Stein, in der Schattenwelt ein Schädel. Schlag mit dem Schwert darauf, dann springen Rubine heraus, nach elf Treffern aber brennende Bomben. |
 | **Tauchen** | Drück beim Schwimmen die Schwerttaste, dann taucht Link kurz unter. |
+| **Gegenstände** | Der Hammer zerschlägt Büsche und kleine Steine. Pfeile und das goldene Schwert zerschlagen Krüge. Der rote Bumerang schneidet Gras, Büsche und Schilder, Feuerstab und Lampe brennen Gras und Büsche ab. Link findet den Bogen mit zehn Pfeilen, und den Flug mit der Flöte kannst du abbrechen. |
+| **Räume und Gebiete** | Das umgebaute Blockrätsel im Eispalast, die geänderten Stellen in Ganons Turm, im Sumpfpalast und im Schildkrötenfelsen, und draußen die Grabsteine, über die Link springen kann, der Brückenrest neben der Pyramide und mehr. |
+| **Gegner und Bosse** | Das goldene Schwert verletzt Mothula, und im Kampf gegen Ganon gehen beide Fackeln aus. Sandkriecher, Goriyas, Krähen, die Skelette im Ostpalast und die spuckenden Bäume verhalten sich wie auf dem GBA. |
+| **Speichern und Starten** | Die Spielstandauswahl des GBA mit ihrer Musik, sein Speichermenü mit einem dritten Punkt, seine Startorte, und du spielst mit den Herzen weiter, mit denen du gespeichert hast. |
 | **Quest-Buch** | Die Rätsel und der Palast als zwei Nebenquests in Triforges Quest-Buch, mit deinem Stand und dem nächsten Schritt. Das ist eine Zugabe dieser Mod, auf dem GBA gibt es so etwas nicht. |
-| **Erfolge** | Die 62 Erfolge der GBA-Fassung auf RetroAchievements, nachgebaut in Triforges eigener Erfolgsliste, mit denselben Titeln und Texten. Auf Wunsch gibt es dazu einen Bonus-Satz mit 19 schweren. Das ist kein offizieller Satz, und es gibt keine Punkte bei RetroAchievements. |
+| **Erfolge** | Die 62 Erfolge der GBA-Fassung auf RetroAchievements, nachgebaut in Triforges eigener Erfolgsliste, mit denselben Titeln und Texten. Auf Wunsch gibt es dazu einen Bonus-Satz mit 19 schweren. Das ist kein offizieller Satz, und es gibt keine Punkte bei RetroAchievements. Dazu kommen 27 eigene Erfolge dieser Mod, vom Sprung über einen Grabstein bis zu den vier Schwertern. |
 | **Klang** | Links Stimme, die Geräusche und die Musik des GBA. |
-| **Grafik** | Farben, Symbole, Zahlen, Anordnung der Anzeige, Dungeon-Namen und Bildgröße des GBA. Bei 240 x 160 steht das Bild in den meisten Bosskämpfen still, wie auf dem GBA. |
+| **Grafik** | Farben, Symbole, Zahlen, Anordnung der Anzeige, Dungeon-Namen und Bildgröße des GBA. Bei 240 x 160 steht das Bild in den meisten Bosskämpfen still, wie auf dem GBA. Dunkle Räume bekommen den Lichtkegel des GBA, und Agahnims Blitze verdunkeln den Raum, statt weiß zu flackern. |
 | **Kleinigkeiten** | Am Wunschbrunnen schwebt der Gegenstand auf und ab, die Feen am Wasser erscheinen etwas tiefer, am Glücksteich steigt eine Bombe oder ein Pfeil aus Link auf, und hält Ganon seinen Dreizack, sind Hand und Unterarm wie auf dem GBA gezeichnet. Auf Wunsch läuft der Stab dabei vor seiner Schulter durch, das ist eine Zugabe dieser Mod. Ebenfalls eine Zugabe: Die zwei weißen Punkte unter dem Gesicht der Hexe sind braun, also ihr Kinn. |
 | **Inventar** | Das Gegenstandsmenü des GBA: grüne Klammern, alle vier Flaschen auf einmal, Schaufel und Flöte auf eigenen Plätzen und im Palast die vier Schwerter. |
 | **Titelbild** | Der goldene Schriftzug mit der Jahreszeile des GBA, das blaue Schwert, die rote Schrift mit ihrem Hintergrund und die blinkende Zeile „Drücke Start“. |
 | **Texte** | Die Texte des GBA für das ganze Spiel, auf Deutsch, Englisch, Französisch, Spanisch oder Italienisch. |
 | **Namen** | Einige Personen, Orte und Gegenstände heißen auf dem GBA anders: Der Zauberer ist der Magier, die Pegasus-Schuhe sind die Pegasus-Stiefel. |
-| **Extras** | Ein neunter Landeplatz der Flöte über dem Schildkrötenfelsen, vier Raubschleime neben der Pyramide, Maple in der Hexenhütte, Schilder, die du mit dem Master-Schwert zerschlagen kannst, und ein Flötenvogel, der mit drei statt zwei Bildern flattert. |
+| **Extras** | Ein neunter Landeplatz der Flöte über dem Schildkrötenfelsen, vier Raubschleime neben der Pyramide, Maple in der Hexenhütte, Schilder, die du mit dem Master-Schwert zerschlagen kannst, und ein Flötenvogel, der mit drei statt zwei Bildern flattert. Zwei Fixes dieser Mod: Die Nachricht im geheimen Raum voller Rubine, die das GBA entfernt hat, ist wieder da (**Chris Houlihan Room Fix**), und mit der deutschen SNES-ROM stimmen die Stockwerke (**German Floor Fix**). |
 
 **Such dir aus, was du willst.** Ganz oben im Menü der Mod stellt eine Voreinstellung alle Schalter auf einmal:
 
-- **Only New Content** (ab Werk): der Palast, die Rätsel des Holzfällers, das Quest-Buch, die zwei Läden, die Raubschleime neben der
-  Pyramide, die Schaufel mit ihren Funden, die funkelnden Steine, die Bombe oder der Pfeil am Glücksteich, Tauchen, der neunte Landeplatz,
-  die Erfolge, Maple, der Vogel, Schilder zerschlagen, der Hexenkinn-Fix und der goldene Schriftzug im Titelbild, mit Name und Version der
-  Mod in der Ecke. Im Breitbild rückt außerdem das Textfeld in die Mitte. Alles andere bleibt wie im Super-Nintendo-Spiel.
-- **GBA Mode**: dazu Titelbild, Texte, Namen, Farben, Grafik, Kleinigkeiten, Inventar, Anzeige, Bildgröße und Klang des GBA.
-- **Custom**: deine eigene Mischung. Das Menü wechselt von selbst dorthin, sobald du einen Schalter änderst.
+- **Only New Content** (ab Werk): was es im Super-Nintendo-Spiel nicht gibt und was die GBA-Fassung behoben hat. Das sind der Palast, die
+  Rätsel des Holzfällers, das Quest-Buch, die zwei Läden, die Raubschleime neben der Pyramide, die Schaufel mit ihren Funden, die funkelnden
+  Steine, die Bombe oder der Pfeil am Glücksteich, Tauchen, der neunte Landeplatz, die Erfolge, Maple, der Vogel, Schilder zerschlagen, der
+  Sprung über Grabsteine, der Hammer gegen Büsche und Steine, das goldene Schwert gegen Krüge und Mothula, Agahnims dunklere Blitze, die
+  Fixes dieser Mod und der goldene Schriftzug im Titelbild, mit Name und Version der Mod in der Ecke. Im Breitbild rückt außerdem das
+  Textfeld in die Mitte. Alles andere bleibt wie im Super-Nintendo-Spiel.
+- **GBA Mode**: dazu Titelbild, Texte, Namen, Farben, Grafik, Kleinigkeiten, Gegenstände, Räume, Gegner, Speichern, Inventar, Anzeige,
+  Bildgröße und Klang des GBA.
+- **Custom** („Benutzerdefiniert“): deine eigene Mischung. Das Menü wechselt von selbst dorthin, sobald du einen Schalter änderst.
 
 Die Voreinstellungen ändern nur die Schalter dieser Mod. Triforges eigene HD-Effekte bleiben, wie du sie eingestellt hast. Willst du es ganz
 wie auf dem GBA, schalte auch sie aus.
@@ -107,9 +114,9 @@ einmal. Die ROM musst du dafür nicht wieder auswählen.
 > **Gib den Ordner der Mod nicht weiter, sobald du deine ROM ausgewählt hast.** In seinem Unterordner `roms` liegen eine Kopie deiner ROM und
 > alles, was daraus entpackt wurde.
 
-**Mod entfernen:** Wenn du **GBA Mode** oder den Schalter **GBA HUD** benutzt hast, wähl vorher die Voreinstellung **Only New Content**. Dann
-bekommst du deine eigene Anordnung der Anzeige zurück. Entfernst du die Mod, während das GBA HUD noch an ist, bleibt die Anordnung des GBA
-stehen.
+**Mod entfernen:** Wenn du **GBA Mode** benutzt oder **HUD** auf GBA gestellt hast, wähl vorher die Voreinstellung **Only New Content**.
+Dann bekommst du deine eigene Anordnung der Anzeige zurück. Entfernst du die Mod, während das GBA HUD noch an ist, bleibt die Anordnung des
+GBA stehen.
 
 ## So kommst du in den Palast
 
@@ -129,7 +136,11 @@ springst direkt in den Palast.
 
 ## Einstellungen
 
-Das Menü der Mod ist deutsch, wenn dein Spiel deutsch ist, sonst englisch. Die Schalter sind so gruppiert wie hier:
+Das Menü der Mod, ihre Quests und ihre Erfolge gibt es auf Deutsch, Englisch, Spanisch, Russisch und vereinfachtem Chinesisch. Sie richten
+sich nach der Sprache, die du im Launcher von Triforge gewählt hast. Steht die auf Englisch, gilt die Sprache deines Spiels, wenn es deutsch
+oder spanisch ist.
+
+Die Schalter sind so gruppiert wie hier, auf neun Seiten:
 
 | Gruppe | Einstellung | Only New Content (ab Werk) | GBA Mode |
 |---|---|---|---|
@@ -137,31 +148,44 @@ Das Menü der Mod ist deutsch, wenn dein Spiel deutsch ist, sonst englisch. Die 
 | | Bosse: wie sie kämpfen, ihre Farben und Bilder | An | An |
 | | Gegner und Bosse blitzen hellgrau, Funken behalten ihre Farbe. Ist das aus, blitzen sie bunt wie auf dem Super Nintendo | Aus | An |
 | | Strömung im HD-Wasser (braucht Triforges HD-Wasser) | An | An |
-| **Neue Möglichkeiten** | Tauchen mit den Flossen: aus, im Palast, überall | Überall | Überall |
-| | Schilder zerschlagen, funkelnde Steine, Maple in der Hexenhütte, Vogel mit drei Flügelbildern, Nebenquests im Quest-Buch | An | An |
-| | Maple im BS-Zauberladen (grau: braucht Broadcast Mode, der noch nicht erschienen ist) | – | – |
-| | Neunter Landeplatz der Flöte, Schaufel behalten, Graben in vier Richtungen, Funde beim Graben | An | An |
+| **Spielinhalte** | Tauchen mit den Flossen: aus, im Palast, überall | Überall | Überall |
+| | Schilder zerschlagen, Schaufel behalten, Graben in vier Richtungen, Funde beim Graben | An | An |
 | | Graben so schnell wie auf dem GBA | Aus | An |
-| | Raubschleime und Schildladen an der Pyramide, neuer Laden im Dorf der Verstoßenen | An | An |
-| **Klang** | Links Stimme, GBA-Geräusche, GBA-Musik (überall oder nur im Palast) | Aus | An |
-| **Farben und Grafik** | GBA-Farben, Symbole vom GBA, Farben der Dungeons in der Schattenwelt, Links Hände hautfarben | Aus | An |
+| | Funkelnde Steine, neunter Landeplatz der Flöte, Schildladen an der Pyramide, neuer Laden im Dorf der Verstoßenen, Bombe oder Pfeil am Glücksteich | An | An |
+| | Maple in der Hexenhütte, Raubschleime an der Pyramide, Nebenquests im Quest-Buch | An | An |
+| | Maple im BS-Zauberladen (grau: braucht Broadcast Mode, der noch nicht erschienen ist) | – | – |
+| | Spielstandauswahl, Speichermenü und Startorte vom GBA, und deine Herzen behalten | Aus | An |
+| **Spielinhalte > Gegenstände** | Magie beim Fund magischer Gegenstände, Bogen mit zehn Pfeilen, Drehattacke mäht das Gras unter Link, Hammer zerschlägt Büsche und Steine, goldenes Schwert zerschlägt Krüge, Flötenflug abbrechen | An | An |
+| | Pfeile und Zauberpulver zerschlagen Krüge, roter Bumerang schneidet, Feuer verbrennt Gras und Büsche, Lampe verletzt Gegner, Waffenschaden vom GBA, mit der Wirbelattacke über Kanten springen | Aus | An |
+| **Spielinhalte > Räume und Gebiete** | Friedhof: über Grabsteine springen, gleichmäßige Treppe zu Ganons Turm, Chris Houlihan Room Fix | An | An |
+| | Umgebautes Blockrätsel im Eispalast; Änderungen in Ganons Turm, im Sumpfpalast, im Schildkrötenfelsen und im geheimen Raum; draußen Kanten neben Baumkronen, der Brückenrest neben der Pyramide, die Hexenhütte, das Huhn im Dorf, König Zora und die roten Rubine in Bäumen | Aus | An |
+| **Spielinhalte > Verhalten der Gegner** | Mothula: goldenes Schwert wirkt, Ganon: beide Fackeln gehen aus | An | An |
+| | Keine Gegenstände, während ein Boss stirbt; Sandkriecher, Goriyas, auftauchende Skelette, Krähen der Lichtwelt und spuckende Bäume wie auf dem GBA | Aus | An |
+| **Anzeige** | **HUD**: Original oder GBA (und Broadcast, sobald der kommende Broadcast Mode installiert ist) | Original | GBA |
+| | Zahlen, Symbole und Inventar vom GBA, Dungeon-Namen (**Nameplates**), Stockwerke wie auf dem GBA | Aus | An |
+| | Schriftzug über den Herzen | An | Aus |
+| | German Floor Fix: richtige Stockwerke mit der deutschen SNES-ROM | An | An |
+| | Bildgröße GBA: 240 x 160 oder größer mit 336 x 224 | Aus | 240 x 160 |
+| | Auswahl-Klammern vom GBA im SNES-Inventar, schwarze Fläche neben schmalen Räumen im Breitbild füllen | Aus | Aus |
+| **Grafik und Farben** | GBA-Farben, Farben der Dungeons in der Schattenwelt, Links Hände hautfarben | Aus | An |
 | | Außerhalb des Palasts: getroffene Gegner hellgrau, Funken behalten ihre Farbe | Aus | An |
-| | Bombe oder Pfeil am Glücksteich | An | An |
+| | Vogel mit drei Flügelbildern | An | An |
 | | Schwebender Gegenstand am Wunschbrunnen, tiefer stehende Feen am Wasser, Ganons Arm am Dreizack | Aus | An |
 | | Stab-Fix bei Ganon, nur zusammen mit seinem Arm am Dreizack | An, sobald der Arm an ist | Aus |
 | | Hexenkinn-Fix | An | Aus |
+| **Grafik und Farben > Kleine Unterschiede im Bild** | Agahnims Blitze verdunkeln den Raum, seine Sperre flackert nicht, die Weltkarte kippt nicht am Rand | An | An |
+| | Lichtkegel in dunklen Räumen, große Bombe pulsiert und wächst, Wolken der Schattenwelt-Karte, Zeichen im Ostpalast, Speere im Vorspann und die übrigen Kleinigkeiten | Aus | An |
+| | Weißes Flackern beim Ether-Medaillon | Aus | Aus |
+| **Musik und Ton** | Links Stimme, GBA-Geräusche, GBA-Musik (überall oder nur im Palast) | Aus | An |
+| | Feenlied läuft weiter; Töne für Portale unter Steinen, Gegenstände aus Bäumen und Dinge, die in Löcher fallen | An | An |
+| | Oberwelt-Musik an der Bücherei, südlich von Kakariko und an der Schmiede; Musik der Spielstandauswahl; Schritte im Sumpf klingen wie Wasser | Aus | An |
+| **Texte und Namen** | GBA-Texte: nur neue Inhalte oder ganzes Spiel | Nur neue Inhalte | Ganzes Spiel |
+| | Geänderte Namen, egal welche Texte du nimmst: in Gesprächen und auf Schildern auf Deutsch und Englisch, im Inventar in jeder Sprache deiner ROM | Aus | An |
+| | Textfeld in der Mitte, im Breitbild und im hohen Bild | An | An |
+| | Textgeschwindigkeit vom GBA | Aus | An |
 | **Titelbild** | Goldener Schriftzug mit der Jahreszeile des GBA, Name und Version der Mod unten links | An | An |
 | | Schwert vom GBA, „Drücke Start“, rote Schrift und Hintergrund | Aus | An |
-| **Texte** | Textfeld in der Mitte, im Breitbild und im hohen Bild | An | An |
-| | GBA-Texte: nur neue Inhalte oder ganzes Spiel | Nur neue Inhalte | Ganzes Spiel |
-| | Geänderte Namen, egal welche Texte du nimmst: in Gesprächen und auf Schildern auf Deutsch und Englisch, im Inventar in jeder Sprache deiner ROM | Aus | An |
-| **Anzeige** | GBA HUD, GBA-Zahlen, Dungeon-Namen (**Nameplates**) | Aus | An |
-| | Schriftzug über den Herzen | An | Aus |
-| | GBA-Inventar | Aus | An |
-| | Grüne GBA-Klammern im SNES-Inventar statt des Kreises | Aus | Aus |
-| **Bild** | Bildgröße GBA: 240 x 160 oder größer mit 336 x 224 | Aus | 240 x 160 |
-| | Schwarze Fläche neben schmalen Räumen im Breitbild füllen | Aus | Aus |
-| **Erfolge** | GBA-Satz mit 62 Erfolgen | An | An |
+| **Erfolge** | GBA-Satz mit 62 Erfolgen und die 27 eigenen Erfolge dieser Mod | An | An |
 | | Bonus-Satz mit 19 schweren Erfolgen | Aus | Aus |
 
 Die GBA-Musik braucht etwa 150 MB. Die Mod erzeugt sie im Hintergrund aus deiner ROM, wenn du sie das erste Mal einschaltest oder den GBA Mode
@@ -176,17 +200,18 @@ wählst. Du kannst dabei weiterspielen.
 | Texte und Dungeon-Namen | Der Ablauf des Abspanns, die funkelnden Steine und die Kleinigkeiten an Brunnen und Teich und bei Ganon |
 | Geräusche, Stimme und Musik | Die sichtbare Strömung im HD-Wasser, die es auf dem GBA nicht gibt |
 | Haus und Sätze des neuen Ladens, das Inventar, Links Bilder beim Graben | Wie die Läden und das Graben ablaufen und wo die Möbel im neuen Laden stehen |
-| Die Symbole der Erfolge | Die Bedingungen der Erfolge |
+| Die geänderten Räume und Gebiete, die Spielstandauswahl, die Stockwerke | Wie Gegenstände und Gegner sich verhalten, das Speichermenü, der Lichtkegel in dunklen Räumen |
+| Die Symbole der 62 + 19 Erfolge | Die Bedingungen der Erfolge |
 
 Die geänderten Namen im Inventar kommen aus deiner ROM. Für Gespräche und Schilder steht im Code der Mod eine kurze Wortliste, zum Beispiel
 „Zauberer“ und „Magier“. Dialoge aus dem Spiel enthält sie nicht. Auch die Titel und Texte der Erfolge sind nicht aus dem Spiel: Sie kommen
-vom Satz auf RetroAchievements.
+vom Satz auf RetroAchievements, und die 27 eigenen sind für die Mod geschrieben.
 
 ## Verträglichkeit
 
 - Braucht **Triforge 1.13.0 oder neuer**. Ältere Fassungen können die Mod nicht laden (sie braucht die Mod-Schnittstelle 14.42).
-- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.10.6 mit 1.13.0 und kurz mit
-  1.14.0.
+- Nur unter **Windows** getestet: während der Entwicklung meistens mit Triforge 1.11.0, die aktuelle Version 0.11.2 mit 1.13.0, 1.14.0 und
+  1.15.2.
 - Der **Multiplayer** ist ungetestet.
 - Unter Linux, macOS und Android noch nicht getestet. Wenn du sie dort ausprobierst, schreib bitte bei den [Issues](../../issues), wie es
   läuft.
@@ -196,14 +221,15 @@ vom Satz auf RetroAchievements.
 
 ## Bekannte Fehler
 
-Das sind die bekannten Probleme der aktuellen Version 0.10.6:
+Das sind die bekannten Probleme der aktuellen Version 0.11.2:
 
 - **Früher Test:** Geprüft sind die Änderungen in einzelnen Testläufen, aber diese Version wurde noch nicht am Stück durchgespielt. Nimm bitte einen
   zweiten Spielstand.
 - Die neuesten Teile sind nur in diesen Testläufen geprüft, nicht beim normalen Spielen: alles Neue seit 0.10.0, die Erfolge, die
   Wirbelattacke gegen die vier Links, das Graben über die Grenze zum nächsten Gebiet und das Textfeld in der Mitte.
-- Erst 22 der 81 Erfolge sind in Tests freigeschaltet worden. Wenn einer bei dir nicht kommt, sag bitte Bescheid.
-- Triforge kürzt zehn lange Erfolgstexte in seiner Liste mit „…“.
+- Noch nicht alle der 108 Erfolge sind in Tests freigeschaltet worden. Wenn einer bei dir nicht kommt, sag bitte Bescheid.
+- Triforge kürzt einige lange Erfolgstexte in seiner Liste mit „…“.
+- Mit dem GBA HUD bleibt das „Y“ von Triforges Option „A Y beside the first item“ links stehen, statt neben dem Gegenstandsfeld.
 - GBA-Geräusche: Was außerhalb des Bilds passiert, ist so laut wie im Bild. Auf dem GBA wird es dort leiser.
 
 ## Bekannte Lücken
@@ -217,13 +243,13 @@ Das sind die bekannten Probleme der aktuellen Version 0.10.6:
 - Die Liste im Abspann zählt nur, was du nach dem Einrichten der Mod machst.
 - Dauergeräusche wie Regen und Wasserfälle bleiben wie auf dem Super Nintendo.
 - Mit den GBA-Farben wird der Nebel im Skelettwald und im Verlorenen Wald nur heller, wenn Triforges Option **Open world** aus ist.
-- Blitze in Bosskämpfen und das Ether-Medaillon flackern wie auf dem Super Nintendo.
+- Die Startorte vom GBA wissen nur dann, wo du gespeichert hast, wenn der Spielstand mit Version 0.11 oder neuer gespeichert wurde.
 - Die Erfolge haben keine Verbindung zu RetroAchievements. Benutzt dein Profil RetroAchievements, ruhen sie. Triforge hat viele der Ziele auch
   selbst, dann siehst du zwei Meldungen.
 - Elf Erfolge des Bonus-Satzes fehlen. Sie brauchen Fehler des Originalspiels oder ließen sich nicht sicher nachbauen.
 - Das GBA-Inventar zeigt die Knöpfe, die in Triforge gelten (Y und A), nicht die des GBA (A und R).
 - In Parallel Worlds und Parallel Remodel gibt es den Palast nicht, weil die Pyramide dort eine andere ist.
-- Nicht dabei: Four Swords und der geänderte Raum im Eispalast.
+- Nicht dabei: Four Swords.
 
 ## Einen Fehler melden
 

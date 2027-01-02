@@ -60,6 +60,9 @@ internal sealed class Texts(ModContext ctx)
         _wait = 993;
     }
 
+    /// <summary>Noch einmal einsetzen: eine Wahl hat sich geaendert.</summary>
+    public void Again() => Apply();
+
     private void Apply()
     {
         foreach (int n in _mine) Game.Texts.Find((MessageId)n)?.Reset();
@@ -72,6 +75,7 @@ internal sealed class Texts(ModContext ctx)
         int named = 0;
         for (int n = 0; n < (all?.Length ?? Game.Texts.GameCount); n++)
         {
+            if (n == RebuiltRooms.Message && ctx.Settings.Get("HoulihanFix", true)) continue;              // mit Chris Houlihans Namen, den nennt nur das SNES
             if (Game.Texts.Find((MessageId)n) is not { IsChanged: false } message) continue;       // was eine andere Mod schon geaendert hat, bleibt ihres
             string text = all == null ? message.Original : Written(all[n]);
             // Fragen und eingesetzte Zahlen wertet das Spiel selbst aus. Weichen sie ab, bleibt der Text des Spiels: so beim Speichern, wo das GBA einen dritten Punkt hat

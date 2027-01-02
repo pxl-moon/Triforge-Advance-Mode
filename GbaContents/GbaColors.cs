@@ -1,3 +1,4 @@
+using System.Reflection;
 using Triforge.Api;
 
 namespace GbaContents;
@@ -200,6 +201,7 @@ internal sealed class GbaColors(ModContext ctx, Action again)
         Woods(false);
         var all = Game.Graphics.Palettes;
         _own ??= Enum.GetValues<PaletteId>().ToDictionary(id => id, id => all[id].All.ToArray());
+        _looks ??= new[] { Look.Of("LinkColors", 15), Look.Of("LinkGear", 9) }.Where(l => l != null).ToArray();
         var curve = Curve(level);
         foreach (var (id, own) in _own)
         {
@@ -210,6 +212,7 @@ internal sealed class GbaColors(ModContext ctx, Action again)
             if (level != Level.Snes) for (int i = 0; i < next.Length; i++) next[i] = Color(Lift(Word(next[i]), curve));
             if (!next.SequenceEqual(all[id].All)) all[id].Set(0, next);
         }
+        foreach (var look in _looks) look.Same();
         if (level != Level.Snes || _ground)          // steht im Spiel nicht in einer Tafel
         {
             all.GroundColor = level == Level.Snes ? null : c => Color(Lift(Word(c), curve));
@@ -220,6 +223,32 @@ internal sealed class GbaColors(ModContext ctx, Action again)
         if (hands || _hands || level != Level.Snes || _shown != Level.Snes) Game.Graphics.Link.SetGloveColors(Glove(0), Glove(1));
         Now(level, dark, hands);
         (_shown, _dark, _hands) = (level, dark, hands);
+    }
+
+    private Look[] _looks;
+
+    /// <summary>Triforges "Link's look": die Farben, die der Spieler Link, den Schwertern und Schilden gibt, gelten nur, solange die Farbtafel die des Spiels ist. Die GBA-Farben zaehlen hier als die des Spiels, fremdes Aussehen (eine .zspr) nicht.</summary>
+    private sealed class Look
+    {
+        private MethodInfo _now; private ushort[] _known, _first; private bool[] _game; private int _each, _from, _used;
+
+        public static Look Of(string type, int each)
+        {
+            var now = Inner.Method(type, "Now", 2);
+            if (now == null || Inner.Field(type, "s_original")?.GetValue(null) is not ushort[] known || known.Length % each != 0) return null;
+            var l = new Look { _now = now, _known = known, _first = known.ToArray(), _each = each, _from = each == 9 ? 9 : 0, _used = each == 9 ? 7 : each };       // Schwert und Schild: Platz 9 bis 15, der Rest der Zeile ist leer
+            l._game = known.Select((c, i) => i % each < l._used && Enumerable.Range(i / each * each, l._used).All(k => l.Now(k) == known[k])).ToArray();       // eine Ruestung, ein Schwert oder Schild zaehlt nur als Ganzes: nimmt jemand die fremde Figur wieder weg, gelten die Farben des Spielers sofort
+            return l;
+        }
+
+        public void Same() { for (int i = 0; i < _known.Length; i++) _known[i] = _game[i] ? Now(i) : _first[i]; }
+
+        private ushort Now(int i)
+        {
+            var of = _now.GetParameters()[0].ParameterType;
+            object row = of.IsEnum ? Enum.ToObject(of, i / _each) : i / _each;
+            return Convert.ToUInt16(_now.Invoke(null, new[] { row, i % _each + _from }));
+        }
     }
 
     private static readonly ushort[] s_mitts = { 0x52F6, 0x0376 };          // die beiden Handschuhe, wie sie das Spiel in seinem Code hat (GBA 2A7378)

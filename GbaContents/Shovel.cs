@@ -19,7 +19,7 @@ internal sealed class Shovel(ModContext ctx, Icons icons, Digging digging) : Mod
     private ModImage _snes, _gba;
 
     public override string Id => "Shovel";
-    public override string Name => Say.Two("SCHAUFEL", "SHOVEL");
+    public override string Name => GbaContentsMod.Language.StartsWith("de") ? "SCHAUFEL" : "SHOVEL";
     public override ModImage Icon => icons.On ? _gba ??= icons.Picture(Picture) : _snes ??= Game.Items[ItemId.Flute].IconAt(1, true);
 
     /// <summary>Der Schalter im Menue: neuer Inhalt, ab Werk an.</summary>

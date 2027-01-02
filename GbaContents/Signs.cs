@@ -88,13 +88,29 @@ internal sealed class Signs(GbaContentsMod mod, ModContext ctx)
     private void Strike((int X, int Y) reach)
     {
         var m = Game.Memory;
-        int x = m.link_x_coord + reach.X & m.tilemap_location_calc_mask, y = m.link_y_coord + reach.Y & m.tilemap_location_calc_mask;
-        int place = (y - m.overworld_offset_base_y & m.overworld_offset_mask_y) * 8 + ((x >> 3) - m.overworld_offset_base_x & m.overworld_offset_mask_x);
-        if (m.Get_overworld_tileattr(place >> 1) != Sign) return;
+        if (Chop(m.link_x_coord + reach.X, m.link_y_coord + reach.Y)) Deeds.Tell("sign", m.link_player_handler_state == Dashing ? 1 : 0);      // nicht beim Bumerang
+    }
+
+    /// <summary>Wo eine Stelle der Welt in der Karte des Gebiets steht, mal zwei.</summary>
+    internal static int Place(int x, int y)
+    {
+        var m = Game.Memory;
+        (x, y) = (x & m.tilemap_location_calc_mask, y & m.tilemap_location_calc_mask);
+        return (y - m.overworld_offset_base_y & m.overworld_offset_mask_y) * 8 + ((x >> 3) - m.overworld_offset_base_x & m.overworld_offset_mask_x);
+    }
+
+    /// <summary>Steht an dieser Stelle der Welt ein Schild, zerbricht es (auch fuer den Bumerang).</summary>
+    internal bool Chop(int x, int y)
+    {
+        var m = Game.Memory;
+        int place = Place(x, y);
+        (x, y) = (x & m.tilemap_location_calc_mask, y & m.tilemap_location_calc_mask);
+        if (mod.Pack == null || m.Get_overworld_tileattr(place >> 1) != Sign) return false;
         Replace(place);
         _cuts.Add(new Cut { X = x & ~15, Y = y & ~15, Left = Shown });
         if (!Game.Sound.PlayEffectFile(ctx, mod.Pack.Sound("18"), 0, Loud)) ctx.LogWarning("Ton 18 fehlt");
         if (Test) ctx.Log($"SCHILD zerschlagen bei {x & ~15},{y & ~15}, Gebiet {m.overworld_screen_index:X2}, Link {m.link_x_coord},{m.link_y_coord}, Schwert {m.link_sword_type}, Zustand {m.link_player_handler_state}, Schlagbild {m.button_b_frames}");
+        return true;
     }
 
     // wie das Spiel, wenn Link ein Schild hochhebt (Overworld_LiftingSmallObj): Kachel, Merkliste fuer das Menue und die vier Stuecke im Bild
